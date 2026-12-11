@@ -1582,7 +1582,7 @@
           await new Promise((r) => setTimeout(r, 4000));
           const runsRes = await fetch(
             `https://api.github.com/repos/${GITHUB_REPO}/actions/workflows/${GITHUB_WORKFLOW}/runs?per_page=3`,
-            { headers }
+            { headers, cache: 'no-store' }
           );
           if (!runsRes.ok) continue;
           const runsJson = await runsRes.json();

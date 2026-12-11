@@ -1024,8 +1024,9 @@ body {
   z-index: 50;
 }
 
+[hidden],
 .modal-backdrop[hidden] {
-  display: none;
+  display: none !important;
 }
 
 .modal-dialog {
