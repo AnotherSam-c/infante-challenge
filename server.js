@@ -1,11 +1,6 @@
 const fs = require('fs');
 const path = require('path');
 const express = require('express');
-const dotenv = require('dotenv');
-
-// Load .env and optional .env.local (for UI-saved API keys)
-dotenv.config({ path: path.join(__dirname, '.env') });
-dotenv.config({ path: path.join(__dirname, '.env.local'), override: true });
 
 const {
   LOL_TIERS,
@@ -19,29 +14,15 @@ const {
   computePlayerMetrics
 } = require('./src/ranks');
 const { createSeedData } = require('./src/seedData');
-const { verifyRiotApiKey, syncPlayerFromApis } = require('./src/riotClient');
+const { OPGG_MCP_ENDPOINT, verifyOpggConnection, syncPlayerFromOpgg } = require('./src/opggClient');
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const DATA_PATH = path.join(__dirname, 'data', 'challenge.json');
-const ENV_LOCAL_PATH = path.join(__dirname, '.env.local');
+const PUBLIC_DATA_PATH = path.join(__dirname, 'public', 'data', 'challenge.json');
 
 app.use(express.json({ limit: '1mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
-
-function getApiKeys() {
-  return {
-    riotApiKey: (process.env.RIOT_API_KEY || '').trim(),
-    henrikApiKey: (process.env.HENRIK_API_KEY || '').trim(),
-    riotKeyUpdatedAt: (process.env.RIOT_KEY_UPDATED_AT || '').trim() || null
-  };
-}
-
-function maskKey(key) {
-  if (!key) return null;
-  if (key.length <= 10) return '••••••••';
-  return `${key.slice(0, 6)}••••••${key.slice(-4)}`;
-}
 
 function loadDatabase() {
   try {
@@ -57,9 +38,12 @@ function loadDatabase() {
   return seeded;
 }
 
-function saveDatabase(db) {
+function saveDatabase(dbObj) {
   fs.mkdirSync(path.dirname(DATA_PATH), { recursive: true });
-  fs.writeFileSync(DATA_PATH, JSON.stringify(db, null, 2), 'utf8');
+  fs.mkdirSync(path.dirname(PUBLIC_DATA_PATH), { recursive: true });
+  const serialized = JSON.stringify(dbObj, null, 2) + '\n';
+  fs.writeFileSync(DATA_PATH, serialized, 'utf8');
+  fs.writeFileSync(PUBLIC_DATA_PATH, serialized, 'utf8');
 }
 
 let db = loadDatabase();
@@ -104,11 +88,7 @@ function recordHistorySnapshot(labelOverride = null) {
 }
 
 function buildStatePayload() {
-  const { riotApiKey, henrikApiKey, riotKeyUpdatedAt } = getApiKeys();
   const scoringMode = db.challenge.scoringMode || 'combined';
-  const riotKeyExpiresAt = riotKeyUpdatedAt
-    ? new Date(new Date(riotKeyUpdatedAt).getTime() + 24 * 60 * 60 * 1000).toISOString()
-    : null;
 
   const enrichedPlayers = db.players.map((p) => ({
     ...p,
@@ -152,13 +132,17 @@ function buildStatePayload() {
     history: db.history,
     matches: sortedMatches,
     lastGlobalSyncAt: db.lastGlobalSyncAt,
+    syncStatus: db.syncStatus || {
+      source: 'OP.GG MCP',
+      endpoint: OPGG_MCP_ENDPOINT,
+      lastAttemptAt: db.lastGlobalSyncAt,
+      lastSuccessAt: db.lastGlobalSyncAt,
+      error: null
+    },
     apiStatus: {
-      hasRiotKey: Boolean(riotApiKey),
-      maskedRiotKey: maskKey(riotApiKey),
-      riotKeyUpdatedAt,
-      riotKeyExpiresAt,
-      hasHenrikKey: Boolean(henrikApiKey),
-      maskedHenrikKey: maskKey(henrikApiKey),
+      provider: 'OP.GG MCP',
+      endpoint: OPGG_MCP_ENDPOINT,
+      connected: true,
       syncInProgress,
       autoSyncMinutes: db.challenge.autoSyncMinutes || 5
     },
@@ -175,6 +159,16 @@ function buildStatePayload() {
 
 app.get('/api/state', (_req, res) => {
   res.json(buildStatePayload());
+});
+
+app.get('/api/opgg/health', async (_req, res) => {
+  const health = await verifyOpggConnection();
+  res.status(health.valid ? 200 : 503).json({
+    ok: health.valid,
+    provider: 'OP.GG MCP',
+    endpoint: OPGG_MCP_ENDPOINT,
+    error: health.error || null
+  });
 });
 
 app.put('/api/challenge', (req, res) => {
@@ -204,7 +198,7 @@ app.put('/api/players/:id', (req, res) => {
   if (typeof body.name === 'string' && body.name.trim()) player.name = body.name.trim();
   if (typeof body.riotId === 'string' && body.riotId.trim()) {
     if (player.riotId !== body.riotId.trim()) {
-      player.puuid = null; // Force fresh PUUID lookup if Riot ID changed
+      player.puuid = null;
     }
     player.riotId = body.riotId.trim();
   }
@@ -281,7 +275,7 @@ app.post('/api/reset-history', (_req, res) => {
       snapshots: zeroSnapshots
     }
   ];
-  db.matches = db.matches.filter((m) => m.source !== 'demo');
+  db.matches = (db.matches || []).filter((m) => m.source !== 'demo');
   db.challenge.isDemoData = false;
   db.challenge.startDate = new Date().toISOString().slice(0, 10);
   saveDatabase(db);
@@ -359,69 +353,22 @@ app.post('/api/matches/manual', (req, res) => {
   res.json({ ok: true, state: buildStatePayload() });
 });
 
-app.post('/api/settings/keys', async (req, res) => {
-  const { riotApiKey, henrikApiKey, syncNow } = req.body || {};
-  const current = getApiKeys();
-
-  const nextRiot =
-    typeof riotApiKey === 'string' ? riotApiKey.trim() : current.riotApiKey;
-  const nextHenrik =
-    typeof henrikApiKey === 'string' ? henrikApiKey.trim() : current.henrikApiKey;
-
-  let verificationMessage = 'Configuración guardada.';
-  let nextUpdatedAt = current.riotKeyUpdatedAt;
-
-  if (typeof riotApiKey === 'string' && riotApiKey.trim()) {
-    const check = await verifyRiotApiKey(nextRiot);
-    if (!check.valid) {
-      return res.status(400).json({
-        ok: false,
-        error: check.error
-      });
-    }
-    nextUpdatedAt = new Date().toISOString();
-    verificationMessage = 'Riot API Key del día verificada y activada por 24 horas.';
-  }
-
-  process.env.RIOT_API_KEY = nextRiot;
-  process.env.HENRIK_API_KEY = nextHenrik;
-  if (nextUpdatedAt) process.env.RIOT_KEY_UPDATED_AT = nextUpdatedAt;
-
-  const lines = [];
-  if (nextRiot) lines.push(`RIOT_API_KEY=${nextRiot}`);
-  if (nextHenrik) lines.push(`HENRIK_API_KEY=${nextHenrik}`);
-  if (nextUpdatedAt) lines.push(`RIOT_KEY_UPDATED_AT=${nextUpdatedAt}`);
-  fs.writeFileSync(ENV_LOCAL_PATH, lines.join('\n') + '\n', { mode: 0o600 });
-
-  let syncSummary = null;
-  if (syncNow && (nextRiot || nextHenrik)) {
-    syncSummary = await runSync(null);
-  }
-
-  res.json({
-    ok: true,
-    message: verificationMessage,
-    syncSummary,
-    state: buildStatePayload()
-  });
-});
-
 async function runSync(targetPlayerId = null) {
-  const keys = getApiKeys();
-  if (!keys.riotApiKey && !keys.henrikApiKey) {
-    return {
-      ok: false,
-      error:
-        'Aún no hay una Riot API Key configurada. Abre "Configurar Reto y API" para conectar tu clave RGAPI de developer.riotgames.com.'
-    };
-  }
-
   if (syncInProgress) {
     return { ok: false, error: 'Ya hay una sincronización en curso.' };
   }
 
   syncInProgress = true;
   const results = [];
+  const attemptAt = new Date().toISOString();
+  db.syncStatus = {
+    source: 'OP.GG MCP',
+    endpoint: OPGG_MCP_ENDPOINT,
+    lastAttemptAt: attemptAt,
+    lastSuccessAt: db.syncStatus?.lastSuccessAt || db.lastGlobalSyncAt || null,
+    error: null
+  };
+
   try {
     const targets = targetPlayerId
       ? db.players.filter((p) => p.id === targetPlayerId)
@@ -431,26 +378,22 @@ async function runSync(targetPlayerId = null) {
 
     for (const player of targets) {
       const prevMetrics = computePlayerMetrics(player, db.challenge.scoringMode);
-      const outcome = await syncPlayerFromApis(player, keys);
+      const outcome = await syncPlayerFromOpgg(player);
       const nextMetrics = computePlayerMetrics(player, db.challenge.scoringMode);
 
-      if (!outcome.ok && outcome.error) {
-        player.syncError = outcome.error;
-      }
-
       if (Array.isArray(outcome.discoveredMatches)) {
-        // Attach LP/RR delta to the newest match if rank changed during this sync
+        const newLol = outcome.discoveredMatches.filter((m) => m.game === 'lol' && !existingMatchIds.has(m.id));
+        const newVal = outcome.discoveredMatches.filter((m) => m.game === 'val' && !existingMatchIds.has(m.id));
+
         const lolDiff = nextMetrics.lolDelta - prevMetrics.lolDelta;
         const valDiff = nextMetrics.valDelta - prevMetrics.valDelta;
+        if (newLol.length === 1 && lolDiff !== 0) newLol[0].delta = lolDiff;
+        if (newVal.length === 1 && valDiff !== 0) newVal[0].delta = valDiff;
 
-        outcome.discoveredMatches.forEach((m, idx) => {
-          if (!existingMatchIds.has(m.id)) {
-            if (idx === 0 && m.game === 'lol' && lolDiff !== 0) m.delta = lolDiff;
-            if (idx === 0 && m.game === 'val' && valDiff !== 0) m.delta = valDiff;
-            db.matches.push(m);
-            existingMatchIds.add(m.id);
-          }
-        });
+        for (const m of [...newLol, ...newVal]) {
+          db.matches.push(m);
+          existingMatchIds.add(m.id);
+        }
       }
 
       results.push({
@@ -461,15 +404,18 @@ async function runSync(targetPlayerId = null) {
       });
     }
 
+    db.matches = (db.matches || []).filter((m) => m.source !== 'demo');
+    db.challenge.isDemoData = false;
+
     if (results.some((r) => r.ok)) {
-      // Remove demo matches once real API matches arrive
-      if (db.matches.some((m) => m.source === 'riot_api' || m.source === 'valorant_api')) {
-        db.matches = db.matches.filter((m) => m.source !== 'demo');
-      }
-      db.lastGlobalSyncAt = new Date().toISOString();
+      const syncedAt = new Date().toISOString();
+      db.lastGlobalSyncAt = syncedAt;
+      db.syncStatus.lastSuccessAt = syncedAt;
+      db.syncStatus.error = null;
       recordHistorySnapshot();
       saveDatabase(db);
     } else {
+      db.syncStatus.error = results.map((r) => `${r.name}: ${r.error || 'sin datos'}`).join(' · ');
       saveDatabase(db);
     }
 
@@ -500,23 +446,20 @@ app.post('/api/sync/:playerId', async (req, res) => {
   });
 });
 
-// Background automatic polling every minute (checks against autoSyncMinutes)
+// Background automatic polling via OP.GG MCP (no API key needed)
 setInterval(async () => {
-  const { riotApiKey, henrikApiKey } = getApiKeys();
-  if (!riotApiKey && !henrikApiKey) return;
   if (syncInProgress) return;
-
   const intervalMs = (db.challenge.autoSyncMinutes || 5) * 60 * 1000;
   const lastSyncMs = db.lastGlobalSyncAt ? new Date(db.lastGlobalSyncAt).getTime() : 0;
   if (Date.now() - lastSyncMs >= intervalMs) {
     try {
       await runSync(null);
     } catch (err) {
-      console.error('Auto-sync error:', err.message);
+      console.error('OP.GG MCP auto-sync error:', err.message);
     }
   }
 }, 60 * 1000);
 
 app.listen(PORT, () => {
-  console.log(`InfanteChallenge running on http://localhost:${PORT}`);
+  console.log(`InfanteChallenge (OP.GG MCP) running on http://localhost:${PORT}`);
 });

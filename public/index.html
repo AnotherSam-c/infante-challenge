@@ -56,13 +56,13 @@
           type="button"
           id="btn-api-status"
           class="api-status-btn"
-          title="Cambiar o renovar la Riot API Key diaria (24h) en un clic"
+          title="Estado de conexión con OP.GG MCP (sin API key)"
         >
-          <span class="status-dot" id="api-status-dot"></span>
+          <span class="status-dot connected" id="api-status-dot"></span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-          <span id="api-status-label">Cambiar API Key (24h)</span>
+          <span id="api-status-label">OP.GG MCP Activo</span>
         </button>
 
         <button type="button" id="btn-log-match" class="btn btn-secondary">
@@ -87,7 +87,7 @@
             <path d="M3 12a9 9 0 0 0 15.36 6.36L21 16" stroke-linecap="round" stroke-linejoin="round" />
             <path d="M16 16h5v5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-          <span id="sync-btn-text">Sincronizar Riot API</span>
+          <span id="sync-btn-text">Sincronizar OP.GG</span>
         </button>
       </div>
     </header>
@@ -361,7 +361,7 @@
           1. Los 4 Amigos &amp; Rangos
         </button>
         <button type="button" id="stab-api" class="stab-btn" data-stab="api">
-          2. Riot Games API (Auto-Sync)
+          2. OP.GG MCP (Auto-Sync)
         </button>
         <button type="button" id="stab-rules" class="stab-btn" data-stab="rules">
           3. Reglas y Temporada
@@ -375,56 +375,48 @@
           <form id="player-edit-form" class="form-stack"></form>
         </div>
 
-        <!-- Tab 2: Riot Games API Configuration -->
+        <!-- Tab 2: OP.GG MCP Connection Status -->
         <div id="spanel-api" class="stab-panel" hidden>
-          <form id="api-keys-form" class="form-stack">
+          <div class="form-stack">
             <div class="info-callout">
-              <strong>Cómo funciona la sincronización automática:</strong>
+              <strong>Conexión directa con OP.GG MCP (sin API Key ni vencimiento):</strong>
               <ul>
                 <li>
-                  <strong>League of Legends + Riot ID:</strong> Usa tu <code>RIOT_API_KEY</code> oficial
-                  (<code>RGAPI-...</code>) desde
-                  <a href="https://developer.riotgames.com" target="_blank" rel="noopener">developer.riotgames.com</a>.
-                  Consulta automáticamente PUUID, rango SoloQ, LP, victorias/derrotas y últimas partidas clasificatorias.
+                  <strong>Endpoint oficial:</strong> <code>https://mcp-api.op.gg/mcp</code> (<code>@opgginc/opgg-mcp</code>).
                 </li>
                 <li>
-                  <strong>Valorant Competitivo:</strong> Las claves personales de Riot no exponen el MMR de Valorant.
-                  Para sincronizar rango, RR y partidas de Valorant automáticamente con el mismo Riot ID, puedes añadir
-                  opcionalmente una clave gratuita de HenrikDev (<code>HDEV-...</code>).
+                  <strong>League of Legends SoloQ:</strong> Consulta automáticamente rango, división, LP, victorias/derrotas, campeón principal y partidas recientes por Riot ID y región.
+                </li>
+                <li>
+                  <strong>Valorant Competitivo:</strong> Consulta partidas competitivas públicas vía OP.GG MCP usando el mismo Riot ID.
+                </li>
+                <li>
+                  <strong>Sin renovar claves:</strong> Ya no necesitas pegar claves diarias de Riot ni secretos en GitHub.
                 </li>
               </ul>
             </div>
 
-            <label class="field-label">
-              <span>Riot Games API Key (<code>RGAPI-...</code>)</span>
-              <input
-                type="password"
-                id="input-riot-key"
-                class="input-control mono"
-                placeholder="RGAPI-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                autocomplete="off"
-              />
-              <small class="field-hint" id="riot-key-current-hint">Estado: Sin configurar</small>
-            </label>
-
-            <label class="field-label">
-              <span>HenrikDev Valorant API Key Opcional (<code>HDEV-...</code>)</span>
-              <input
-                type="password"
-                id="input-henrik-key"
-                class="input-control mono"
-                placeholder="HDEV-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx (opcional para Valorant)"
-                autocomplete="off"
-              />
-              <small class="field-hint" id="henrik-key-current-hint">Estado: Sin configurar</small>
-            </label>
+            <div class="stat-kv-row">
+              <span>Estado de OP.GG MCP</span>
+              <strong id="opgg-status-text">Conectado · Automático</strong>
+            </div>
+            <div class="stat-kv-row">
+              <span>Última sincronización</span>
+              <strong id="opgg-last-sync-text">—</strong>
+            </div>
 
             <div class="modal-footer">
-              <button type="submit" id="btn-save-api-keys" class="btn btn-primary">
-                Guardar y Verificar Claves API
-              </button>
+              <a
+                href="https://github.com/AnotherSam-c/infante-challenge/actions/workflows/deploy-pages.yml"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-secondary"
+                style="text-decoration:none"
+              >
+                Forzar Sync en GitHub Actions ↗
+              </a>
             </div>
-          </form>
+          </div>
         </div>
 
         <!-- Tab 3: Challenge Rules & Reset -->
@@ -492,14 +484,14 @@
     </div>
   </div>
 
-  <!-- Quick 1-Click Daily API Key Renewal Modal (24h) -->
+  <!-- OP.GG MCP Sync Status Modal -->
   <div class="modal-backdrop" id="quick-key-modal" hidden>
     <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="quick-key-title">
       <div class="modal-header">
         <div>
-          <h2 id="quick-key-title" class="modal-title">Cambiar Riot API Key Diaria (24h)</h2>
+          <h2 id="quick-key-title" class="modal-title">OP.GG MCP · Auto-Sync</h2>
           <p class="modal-subtitle" id="quick-key-expiry-text">
-            Las claves de desarrollo de Riot caducan cada 24 horas. Renuévala aquí en segundos.
+            Conectado directamente a <code>mcp-api.op.gg/mcp</code>. No requiere API Key ni renovaciones diarias.
           </p>
         </div>
         <button type="button" class="icon-close-btn" id="btn-close-quick-key" aria-label="Cerrar">
@@ -507,78 +499,31 @@
         </button>
       </div>
 
-      <!-- Mode A: Direct Server Paste & Sync (Local / Render / Railway) -->
-      <form id="quick-key-form" class="modal-body form-stack">
-        <div class="quick-steps-bar">
-          <a
-            href="https://developer.riotgames.com/"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-secondary"
-            style="width:100%;text-decoration:none"
-          >
-            1. Abrir developer.riotgames.com y copiar nueva RGAPI ↗
-          </a>
+      <div id="quick-key-form" class="modal-body form-stack">
+        <div class="info-callout">
+          <strong>Servidor local activo:</strong> Los rangos de LoL y Valorant se sincronizan automáticamente desde <strong>OP.GG MCP</strong> cada pocos minutos, o al instante con el botón de abajo.
         </div>
-
-        <label class="field-label">
-          <span>2. Pega aquí la nueva clave del día (<code>RGAPI-...</code>)</span>
-          <input
-            type="text"
-            id="quick-riot-key-input"
-            class="input-control mono"
-            placeholder="RGAPI-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-            autocomplete="off"
-            spellcheck="false"
-            required
-          />
-          <small class="field-hint" id="quick-key-active-hint">Clave actual: Sin configurar</small>
-        </label>
-
-        <div class="modal-footer" style="justify-content:space-between">
-          <button type="button" class="btn btn-secondary" id="btn-quick-more-api">
-            Opciones avanzadas (Valorant)
-          </button>
-          <button type="submit" class="btn btn-primary" id="btn-submit-quick-key">
-            Guardar y Sincronizar Ahora
+        <small class="field-hint" id="quick-key-active-hint">Estado: OP.GG MCP conectado</small>
+        <div class="modal-footer" style="justify-content:flex-end">
+          <button type="button" class="btn btn-primary" id="btn-submit-quick-key">
+            Sincronizar con OP.GG Ahora
           </button>
         </div>
-      </form>
+      </div>
 
-      <!-- Mode B: Direct 1-Click Links when hosted statically on GitHub Pages -->
       <div id="quick-key-ghpages" class="modal-body form-stack" hidden>
         <div class="info-callout">
-          En la versión pública de <strong>GitHub Pages</strong>, la clave diaria se guarda cifrada en tu repositorio para que nadie pueda verla en el navegador. Renuévala en 3 clics directos:
+          En <strong>GitHub Pages</strong>, GitHub Actions consulta <strong>OP.GG MCP</strong> automáticamente cada 30 minutos y actualiza los rangos para los 4 amigos sin necesidad de API Keys.
         </div>
-
-        <a
-          href="https://developer.riotgames.com/"
-          target="_blank"
-          rel="noopener"
-          class="btn btn-secondary"
-          style="width:100%;justify-content:flex-start;text-decoration:none"
-        >
-          <span>1. Regenerar y copiar clave de 24h en Riot Portal ↗</span>
-        </a>
-
-        <a
-          href="https://github.com/AnotherSam-c/infante-challenge/settings/secrets/actions/RIOT_API_KEY"
-          target="_blank"
-          rel="noopener"
-          class="btn btn-primary"
-          style="width:100%;justify-content:flex-start;text-decoration:none"
-        >
-          <span>2. Pegar nueva clave directo en GitHub (RIOT_API_KEY) ↗</span>
-        </a>
 
         <a
           href="https://github.com/AnotherSam-c/infante-challenge/actions/workflows/deploy-pages.yml"
           target="_blank"
           rel="noopener"
-          class="btn btn-secondary"
-          style="width:100%;justify-content:flex-start;text-decoration:none"
+          class="btn btn-primary"
+          style="width:100%;justify-content:center;text-decoration:none"
         >
-          <span>3. Actualizar rangos ahora (Run workflow) ↗</span>
+          <span>Actualizar rangos ahora (Run workflow) ↗</span>
         </a>
       </div>
     </div>

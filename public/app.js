@@ -22,7 +22,7 @@
     PLATINUM: 'Platino', DIAMOND: 'Diamante', ASCENDANT: 'Ascendente', IMMORTAL: 'Inmortal', RADIANT: 'Radiante'
   };
 
-  const LOCAL_STORAGE_KEY = 'infante_challenge_static_db_v1';
+  const LOCAL_STORAGE_KEY = 'infante_challenge_opgg_v2';
   let isStaticHost = false;
   let staticDb = null;
 
@@ -122,11 +122,17 @@
       history: db.history || [],
       matches: [...(db.matches || [])].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)).slice(0, 24),
       lastGlobalSyncAt: db.lastGlobalSyncAt,
+      syncStatus: db.syncStatus || {
+        source: 'OP.GG MCP',
+        endpoint: 'https://mcp-api.op.gg/mcp',
+        lastAttemptAt: db.lastGlobalSyncAt,
+        lastSuccessAt: db.lastGlobalSyncAt,
+        error: null
+      },
       apiStatus: {
-        hasRiotKey: Boolean(db.lastGlobalSyncAt),
-        maskedRiotKey: db.lastGlobalSyncAt ? 'GitHub Actions Auto-Sync' : null,
-        hasHenrikKey: false,
-        maskedHenrikKey: null,
+        provider: 'OP.GG MCP',
+        endpoint: 'https://mcp-api.op.gg/mcp',
+        connected: true,
         syncInProgress: false,
         autoSyncMinutes: 30,
         isStaticPages: true
@@ -146,7 +152,7 @@
       const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        // Prefer remote if GitHub Actions synced more recently
+        // Prefer remote whenever GitHub Actions has synced more recently
         if (!remoteDb.lastGlobalSyncAt || (parsed._savedAt && parsed._savedAt > remoteDb.lastGlobalSyncAt)) {
           staticDb = parsed;
           return staticDb;
@@ -362,9 +368,9 @@
       }
       return { ok: true, state: buildClientState(db) };
     }
-    if (url.startsWith('/api/sync') || url === '/api/settings/keys') {
+    if (url.startsWith('/api/sync')) {
       throw new Error(
-        'En GitHub Pages la Riot API se sincroniza automáticamente cada 30m mediante GitHub Actions (agrega RIOT_API_KEY en Settings > Secrets > Actions del repositorio).'
+        'En GitHub Pages los rangos se actualizan automáticamente cada 30m vía OP.GG MCP (GitHub Actions). Abre "OP.GG MCP Activo" para forzar un sync ahora.'
       );
     }
     return buildClientState(db);
@@ -403,43 +409,30 @@
     }
   }
 
-  function formatKeyRemaining(expiresIso) {
-    if (!expiresIso) return null;
-    const diffMs = new Date(expiresIso).getTime() - Date.now();
-    if (diffMs <= 0) return { expired: true, text: 'Clave 24h vencida · Cambiar' };
-    const hrs = Math.floor(diffMs / (1000 * 60 * 60));
-    const mins = Math.floor((diffMs / (1000 * 60)) % 60);
-    return { expired: false, text: `API Key (${hrs}h ${String(mins).padStart(2, '0')}m) · Cambiar` };
-  }
-
   function openQuickKeyModal() {
-    const { apiStatus } = appState;
-    const serverForm = document.getElementById('quick-key-form');
+    const { apiStatus, lastGlobalSyncAt } = appState;
+    const serverBox = document.getElementById('quick-key-form');
     const ghPagesBox = document.getElementById('quick-key-ghpages');
-    const expirySubtitle = document.getElementById('quick-key-expiry-text');
+    const hint = document.getElementById('quick-key-active-hint');
 
     if (apiStatus.isStaticPages) {
-      serverForm.hidden = true;
+      serverBox.hidden = true;
       ghPagesBox.hidden = false;
-      expirySubtitle.textContent =
-        'Renueva la clave diaria de 24h de Riot para mantener actualizada la web pública.';
     } else {
-      serverForm.hidden = false;
+      serverBox.hidden = false;
       ghPagesBox.hidden = true;
-      const rem = formatKeyRemaining(apiStatus.riotKeyExpiresAt);
-      document.getElementById('quick-key-active-hint').textContent = apiStatus.hasRiotKey
-        ? `Clave actual: ${apiStatus.maskedRiotKey}${rem ? (rem.expired ? ' (Expirada — pega una nueva)' : ` · Vence en ${rem.text.split('(')[1]?.split(')')[0]}`) : ''}`
-        : 'Clave actual: Sin configurar';
+      if (hint) {
+        hint.textContent = lastGlobalSyncAt
+          ? `OP.GG MCP conectado · Último sync: ${timeAgo(lastGlobalSyncAt)}`
+          : 'OP.GG MCP conectado · Listo para sincronizar';
+      }
     }
     document.getElementById('quick-key-modal').hidden = false;
-    if (!apiStatus.isStaticPages) {
-      setTimeout(() => document.getElementById('quick-riot-key-input')?.focus(), 40);
-    }
   }
 
   // Render Header & Summary Strip
   function renderHeaderAndSummary() {
-    const { challenge, players, leaderboards, apiStatus, lastGlobalSyncAt } = appState;
+    const { challenge, players, leaderboards, lastGlobalSyncAt } = appState;
 
     document.getElementById('challenge-title').textContent = challenge.name || 'InfanteChallenge';
     document.getElementById('challenge-subtitle').textContent =
@@ -450,29 +443,12 @@
 
     const statusDot = document.getElementById('api-status-dot');
     const statusLabel = document.getElementById('api-status-label');
-    if (apiStatus.isStaticPages) {
-      statusDot.classList.add('connected');
-      statusLabel.textContent = 'Cambiar API Key (24h)';
-    } else if (apiStatus.hasRiotKey) {
-      const rem = formatKeyRemaining(apiStatus.riotKeyExpiresAt);
-      if (rem && rem.expired) {
-        statusDot.classList.remove('connected');
-        statusLabel.textContent = rem.text;
-      } else if (rem) {
-        statusDot.classList.add('connected');
-        statusLabel.textContent = rem.text;
-      } else {
-        statusDot.classList.add('connected');
-        statusLabel.textContent = 'API Key Activa · Cambiar';
-      }
-    } else {
-      statusDot.classList.remove('connected');
-      statusLabel.textContent = 'Pegar API Key (24h)';
-    }
+    statusDot.classList.add('connected');
+    statusLabel.textContent = 'OP.GG MCP Activo';
 
     document.getElementById('last-sync-label').textContent = lastGlobalSyncAt
-      ? `Último sync: ${timeAgo(lastGlobalSyncAt)}`
-      : 'Datos de ejemplo editables';
+      ? `Último sync OP.GG: ${timeAgo(lastGlobalSyncAt)}`
+      : 'Sin sincronizar aún';
 
     // Mode switch buttons
     document
@@ -1279,14 +1255,12 @@
     switchSettingsTab(initialTab);
     renderSettingsPlayerEditor();
 
-    // Populate API key status hints
-    const { apiStatus, challenge } = appState;
-    document.getElementById('riot-key-current-hint').textContent = apiStatus.hasRiotKey
-      ? `Clave activa en servidor: ${apiStatus.maskedRiotKey}`
-      : 'Estado: Sin configurar (pega tu clave RGAPI-... para activar el auto-sync)';
-    document.getElementById('henrik-key-current-hint').textContent = apiStatus.hasHenrikKey
-      ? `Clave activa en servidor: ${apiStatus.maskedHenrikKey}`
-      : 'Estado: Sin configurar (opcional para Valorant MMR)';
+    // Populate OP.GG MCP status
+    const { challenge, lastGlobalSyncAt } = appState;
+    const statusEl = document.getElementById('opgg-status-text');
+    const lastSyncEl = document.getElementById('opgg-last-sync-text');
+    if (statusEl) statusEl.textContent = 'Conectado · Sin API Key';
+    if (lastSyncEl) lastSyncEl.textContent = lastGlobalSyncAt ? timeAgo(lastGlobalSyncAt) : 'Sin sincronizar aún';
 
     // Populate Rules form
     document.getElementById('rule-name').value = challenge.name || '';
@@ -1465,31 +1439,37 @@
     document.getElementById('feed-game-filter').addEventListener('change', renderMatchesFeed);
     document.getElementById('feed-player-filter').addEventListener('change', renderMatchesFeed);
 
-    // Sync Now Button
-    document.getElementById('btn-sync-now').addEventListener('click', async (ev) => {
-      const btn = ev.currentTarget;
-      if (!appState.apiStatus.hasRiotKey && !appState.apiStatus.hasHenrikKey) {
-        openSettingsModal('api');
-        showToast('Conecta primero tu Riot API Key (RGAPI-...) para sincronizar automáticamente.', 'info');
+    // Sync Now Button (OP.GG MCP)
+    async function triggerOpggSync(btnEl) {
+      if (appState.apiStatus.isStaticPages) {
+        openQuickKeyModal();
         return;
       }
-
-      btn.disabled = true;
-      btn.classList.add('spinning');
-      document.getElementById('sync-btn-text').textContent = 'Sincronizando…';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.classList.add('spinning');
+      }
+      const syncText = document.getElementById('sync-btn-text');
+      if (syncText) syncText.textContent = 'Sincronizando OP.GG…';
       try {
         const res = await apiRequest('/api/sync', { method: 'POST' });
         appState = res.state;
         renderAll();
         const okCount = (res.results || []).filter((r) => r.ok).length;
-        showToast(`Sincronización completada (${okCount}/${appState.players.length} perfiles actualizados).`, 'success');
+        showToast(`OP.GG MCP sincronizado (${okCount}/${appState.players.length} perfiles actualizados).`, 'success');
       } catch (err) {
         showToast(err.message, 'error');
       } finally {
-        btn.disabled = false;
-        btn.classList.remove('spinning');
-        document.getElementById('sync-btn-text').textContent = 'Sincronizar Riot API';
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.classList.remove('spinning');
+        }
+        if (syncText) syncText.textContent = 'Sincronizar OP.GG';
       }
+    }
+
+    document.getElementById('btn-sync-now').addEventListener('click', (ev) => {
+      triggerOpggSync(ev.currentTarget);
     });
 
     // Header Modals Open/Close
@@ -1500,36 +1480,13 @@
     document.getElementById('btn-close-quick-key').onclick = () => {
       document.getElementById('quick-key-modal').hidden = true;
     };
-    document.getElementById('btn-quick-more-api').onclick = () => {
-      document.getElementById('quick-key-modal').hidden = true;
-      openSettingsModal('api');
-    };
-    document.getElementById('quick-key-form').addEventListener('submit', async (ev) => {
-      ev.preventDefault();
-      const input = document.getElementById('quick-riot-key-input');
-      const riotVal = input.value.trim();
-      if (!riotVal) return;
-
-      const submitBtn = document.getElementById('btn-submit-quick-key');
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Verificando y sincronizando…';
-      try {
-        const res = await apiRequest('/api/settings/keys', {
-          method: 'POST',
-          body: JSON.stringify({ riotApiKey: riotVal, syncNow: true })
-        });
-        appState = res.state;
-        input.value = '';
+    const quickSyncBtn = document.getElementById('btn-submit-quick-key');
+    if (quickSyncBtn) {
+      quickSyncBtn.addEventListener('click', async () => {
         document.getElementById('quick-key-modal').hidden = true;
-        renderAll();
-        showToast('¡API Key diaria actualizada y perfiles sincronizados!', 'success');
-      } catch (err) {
-        showToast(err.message, 'error');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Guardar y Sincronizar Ahora';
-      }
-    });
+        await triggerOpggSync(document.getElementById('btn-sync-now'));
+      });
+    }
 
     document.getElementById('btn-close-player-modal').onclick = () => {
       document.getElementById('player-modal').hidden = true;
@@ -1607,43 +1564,6 @@
         showToast(`Perfil de ${payload.name} actualizado.`, 'success');
       } catch (err) {
         showToast(err.message, 'error');
-      }
-    });
-
-    // Save API Keys Form
-    document.getElementById('api-keys-form').addEventListener('submit', async (ev) => {
-      ev.preventDefault();
-      const btn = document.getElementById('btn-save-api-keys');
-      const riotVal = document.getElementById('input-riot-key').value.trim();
-      const henrikVal = document.getElementById('input-henrik-key').value.trim();
-
-      const body = {};
-      if (riotVal) body.riotApiKey = riotVal;
-      if (henrikVal) body.henrikApiKey = henrikVal;
-
-      if (!riotVal && !henrikVal) {
-        showToast('Ingresa al menos una clave API antes de guardar.', 'error');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = 'Verificando con Riot Games…';
-      try {
-        const res = await apiRequest('/api/settings/keys', {
-          method: 'POST',
-          body: JSON.stringify(body)
-        });
-        appState = res.state;
-        document.getElementById('input-riot-key').value = '';
-        document.getElementById('input-henrik-key').value = '';
-        openSettingsModal('api');
-        renderAll();
-        showToast(res.message || 'Claves API guardadas.', 'success');
-      } catch (err) {
-        showToast(err.message, 'error');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Guardar y Verificar Claves API';
       }
     });
 

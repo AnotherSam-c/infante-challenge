@@ -1,11 +1,12 @@
-name: Sync Riot API & Deploy InfanteChallenge
+name: Sincronizar OP.GG MCP y desplegar InfanteChallenge
 
 on:
   push:
-    branches: [main]
+    branches: ["main"]
   workflow_dispatch:
   schedule:
-    - cron: '*/30 * * * *'
+    # Sincroniza rangos automáticamente vía OP.GG MCP cada 30 minutos (sin API key)
+    - cron: "*/30 * * * *"
 
 permissions:
   contents: write
@@ -13,55 +14,49 @@ permissions:
   id-token: write
 
 concurrency:
-  group: 'pages-and-riot-sync'
+  group: "pages"
   cancel-in-progress: false
 
 jobs:
-  sync-and-build:
+  build_and_deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    outputs:
-      page_ready: 'true'
     steps:
-      - name: Checkout repository
+      - name: Checkout repositorio
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Setup Node.js 22
+      - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
 
-      - name: Run Riot Games API sync & generate public/data/challenge.json
-        env:
-          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
-          HENRIK_API_KEY: ${{ secrets.HENRIK_API_KEY }}
+      - name: Sincronizar rangos vía OP.GG MCP
         run: node scripts/sync-github.js
 
-      - name: Commit updated ranks if changed during scheduled/manual sync
+      - name: Guardar cambios de sincronización en el repo
         if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/challenge.json public/data/challenge.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(sync): actualizar rangos de InfanteChallenge via Riot API [skip ci]"
+          if ! git diff --quiet data/challenge.json public/data/challenge.json; then
+            git add data/challenge.json public/data/challenge.json
+            git commit -m "chore(sync): actualizar rangos vía OP.GG MCP [skip ci]"
+            git pull --rebase origin main
             git push
           fi
 
-      - name: Configure GitHub Pages
+      - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload static site artifact
+      - name: Subir artefacto estático
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './public'
+          path: ./public
 
-  deploy:
-    needs: sync-and-build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
+      - name: Desplegar en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

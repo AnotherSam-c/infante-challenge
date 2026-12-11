@@ -19,13 +19,13 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": 4,
+      "streak": 0,
       "roleTag": "Mid / Duelista",
       "lol": {
         "initial": {
-          "tier": "GOLD",
-          "division": "II",
-          "lp": 24
+          "tier": "UNRANKED",
+          "division": "IV",
+          "lp": 0
         },
         "current": {
           "tier": "UNRANKED",
@@ -33,38 +33,42 @@
           "lp": 0
         },
         "peak": {
-          "tier": "PLATINUM",
-          "division": "I",
-          "lp": 72
+          "tier": "UNRANKED",
+          "division": "IV",
+          "lp": 0
         },
-        "wins": 28,
-        "losses": 17,
-        "hotStreak": true,
-        "mainChamp": "Sylas"
+        "wins": 0,
+        "losses": 0,
+        "hotStreak": false,
+        "mainChamp": ""
       },
       "val": {
         "initial": {
-          "tier": "PLATINUM",
+          "tier": "UNRANKED",
           "division": 1,
-          "rr": 30
+          "rr": 0
         },
         "current": {
-          "tier": "PLATINUM",
-          "division": 3,
-          "rr": 94
+          "tier": "UNRANKED",
+          "division": 1,
+          "rr": 0
         },
         "peak": {
-          "tier": "PLATINUM",
-          "division": 3,
-          "rr": 94
+          "tier": "UNRANKED",
+          "division": 1,
+          "rr": 0
         },
-        "wins": 19,
-        "losses": 11,
-        "mainAgent": "Jett"
+        "wins": 0,
+        "losses": 0,
+        "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-11T21:44:49.209Z",
+      "lastSyncedAt": "2026-12-11T21:57:22.148Z",
       "syncError": null,
-      "puuid": "2kUBgut9RSgWw-4eX0QUf3QG7cMjRjluW5WWkqz9ToeTLrA35O3qxhDmq3oVHFsh49dqV8aORNLlIg"
+      "syncWarnings": [
+        "Rafa (Râfa#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN).",
+        "OP.GG no tiene perfil público de Valorant disponible para Râfa#LAN."
+      ],
+      "puuid": "2Ro_jEnLH522hRboUuSreRIowS2BwQkNtGD19RFpODFVGqQpPOlBTZDao815ZDpTDxWtNCNmSJQeDA"
     },
     {
       "id": "p2",
@@ -75,13 +79,13 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": 3,
+      "streak": 0,
       "roleTag": "Jungla / Iniciador",
       "lol": {
         "initial": {
-          "tier": "PLATINUM",
+          "tier": "UNRANKED",
           "division": "IV",
-          "lp": 15
+          "lp": 0
         },
         "current": {
           "tier": "UNRANKED",
@@ -89,38 +93,42 @@
           "lp": 0
         },
         "peak": {
-          "tier": "PLATINUM",
-          "division": "I",
-          "lp": 12
+          "tier": "UNRANKED",
+          "division": "IV",
+          "lp": 0
         },
-        "wins": 24,
-        "losses": 19,
+        "wins": 0,
+        "losses": 0,
         "hotStreak": false,
-        "mainChamp": "Lee Sin"
+        "mainChamp": ""
       },
       "val": {
         "initial": {
-          "tier": "GOLD",
-          "division": 3,
-          "rr": 40
+          "tier": "UNRANKED",
+          "division": 1,
+          "rr": 0
         },
         "current": {
-          "tier": "DIAMOND",
+          "tier": "UNRANKED",
           "division": 1,
-          "rr": 45
+          "rr": 0
         },
         "peak": {
-          "tier": "DIAMOND",
+          "tier": "UNRANKED",
           "division": 1,
-          "rr": 45
+          "rr": 0
         },
-        "wins": 23,
-        "losses": 12,
-        "mainAgent": "Sova"
+        "wins": 0,
+        "losses": 0,
+        "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-11T21:44:49.493Z",
+      "lastSyncedAt": "2026-12-11T21:57:24.585Z",
       "syncError": null,
-      "puuid": "SjseJ7ZTCcFhI9ZLJ9ryIayzN5TH3EzoL-fic_hF7tlSArwGZCAJwQHrgWGPL5KSPfqRnQ4-mg3Y7Q"
+      "syncWarnings": [
+        "Infante (infante#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN).",
+        "OP.GG no tiene perfil público de Valorant disponible para infante#LAN."
+      ],
+      "puuid": "MZUqRc-GszGYtLhWiPNu9_QOfEqyI-Xu9fU_wQWQkELzlDkONnW09DCfASuKZqC8rByKIbOblEcK7g"
     },
     {
       "id": "p3",
@@ -131,13 +139,13 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": -3,
+      "streak": 0,
       "roleTag": "ADC / Controlador",
       "lol": {
         "initial": {
-          "tier": "SILVER",
-          "division": "I",
-          "lp": 50
+          "tier": "GOLD",
+          "division": "IV",
+          "lp": 0
         },
         "current": {
           "tier": "GOLD",
@@ -146,37 +154,40 @@
         },
         "peak": {
           "tier": "GOLD",
-          "division": "III",
-          "lp": 64
+          "division": "IV",
+          "lp": 0
         },
         "wins": 18,
         "losses": 30,
         "hotStreak": false,
-        "mainChamp": "Leona"
+        "mainChamp": "Nautilus"
       },
       "val": {
         "initial": {
-          "tier": "GOLD",
-          "division": 2,
-          "rr": 18
+          "tier": "UNRANKED",
+          "division": 1,
+          "rr": 0
         },
         "current": {
-          "tier": "PLATINUM",
+          "tier": "UNRANKED",
           "division": 1,
-          "rr": 66
+          "rr": 0
         },
         "peak": {
-          "tier": "PLATINUM",
+          "tier": "UNRANKED",
           "division": 1,
-          "rr": 66
+          "rr": 0
         },
-        "wins": 20,
-        "losses": 14,
-        "mainAgent": "Omen"
+        "wins": 0,
+        "losses": 0,
+        "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-11T21:44:50.012Z",
+      "lastSyncedAt": "2026-12-11T21:57:26.993Z",
       "syncError": null,
-      "puuid": "DqrZg1nzttFSRO_VNl0dxoN5AH6v65-ibKtQXrJhS7KhMpXgN4uIFd8hqYpCVqYhbX1vFDaa8VoYVg"
+      "syncWarnings": [
+        "OP.GG no tiene perfil público de Valorant disponible para Menor#LAN."
+      ],
+      "puuid": "MdcSnJ3MW59Vi2hWf9a_etVYb91R1IHnDEXnx-xH-GYIUIXpzFps71p96_rb3nj-tnqsx1uZLbfCbw"
     },
     {
       "id": "p4",
@@ -187,13 +198,13 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": -1,
+      "streak": 0,
       "roleTag": "Top / Centinela",
       "lol": {
         "initial": {
-          "tier": "GOLD",
+          "tier": "UNRANKED",
           "division": "IV",
-          "lp": 10
+          "lp": 0
         },
         "current": {
           "tier": "UNRANKED",
@@ -201,44 +212,48 @@
           "lp": 0
         },
         "peak": {
-          "tier": "GOLD",
-          "division": "III",
-          "lp": 98
+          "tier": "UNRANKED",
+          "division": "IV",
+          "lp": 0
         },
-        "wins": 19,
-        "losses": 17,
+        "wins": 0,
+        "losses": 0,
         "hotStreak": false,
-        "mainChamp": "Aatrox"
+        "mainChamp": ""
       },
       "val": {
         "initial": {
-          "tier": "SILVER",
-          "division": 3,
-          "rr": 55
+          "tier": "UNRANKED",
+          "division": 1,
+          "rr": 0
         },
         "current": {
-          "tier": "GOLD",
+          "tier": "UNRANKED",
           "division": 1,
-          "rr": 65
+          "rr": 0
         },
         "peak": {
-          "tier": "GOLD",
+          "tier": "UNRANKED",
           "division": 1,
-          "rr": 83
+          "rr": 0
         },
-        "wins": 16,
-        "losses": 15,
-        "mainAgent": "Cypher"
+        "wins": 0,
+        "losses": 0,
+        "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-11T21:44:50.484Z",
+      "lastSyncedAt": "2026-12-11T21:57:29.385Z",
       "syncError": null,
-      "puuid": "DkmB0kgp9TyvQkfh2rifsoPH52u9PhJaxnxV4AEjxdISl1HBa3SKCpheyYXi_8F_dk-Ku4gbdJxRlA"
+      "syncWarnings": [
+        "Godie (Godie#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN).",
+        "OP.GG no tiene perfil público de Valorant disponible para Godie#LAN."
+      ],
+      "puuid": "OC2K8Te4-vaKu5zdDz57g5aZM3EQBPbjdz9z-neJEqohm7ewsgFBA-2g82d9Eqbi-NOPmZLsDH2jOA"
     }
   ],
   "history": [
     {
-      "timestamp": "2026-12-01T21:41:18.234Z",
-      "label": "Día 1",
+      "timestamp": "2026-12-11T21:57:19.591Z",
+      "label": "2026-12-11",
       "snapshots": {
         "p1": {
           "lolDelta": 0,
@@ -255,289 +270,17 @@
         "p4": {
           "lolDelta": 0,
           "valDelta": 0
-        }
-      }
-    },
-    {
-      "timestamp": "2026-12-02T21:41:18.234Z",
-      "label": "Día 2",
-      "snapshots": {
-        "p1": {
-          "lolDelta": 44,
-          "valDelta": 19
-        },
-        "p2": {
-          "lolDelta": 32,
-          "valDelta": -16
-        },
-        "p3": {
-          "lolDelta": -18,
-          "valDelta": 22
-        },
-        "p4": {
-          "lolDelta": 20,
-          "valDelta": 18
-        }
-      }
-    },
-    {
-      "timestamp": "2026-12-03T21:41:18.234Z",
-      "label": "Día 3",
-      "snapshots": {
-        "p1": {
-          "lolDelta": 98,
-          "valDelta": 42
-        },
-        "p2": {
-          "lolDelta": 74,
-          "valDelta": 28
-        },
-        "p3": {
-          "lolDelta": 15,
-          "valDelta": 64
-        },
-        "p4": {
-          "lolDelta": -12,
-          "valDelta": 40
-        }
-      }
-    },
-    {
-      "timestamp": "2026-12-04T21:41:18.234Z",
-      "label": "Día 4",
-      "snapshots": {
-        "p1": {
-          "lolDelta": 165,
-          "valDelta": 85
-        },
-        "p2": {
-          "lolDelta": 128,
-          "valDelta": 84
-        },
-        "p3": {
-          "lolDelta": 48,
-          "valDelta": 108
-        },
-        "p4": {
-          "lolDelta": -34,
-          "valDelta": 22
-        }
-      }
-    },
-    {
-      "timestamp": "2026-12-05T21:41:18.234Z",
-      "label": "Día 5",
-      "snapshots": {
-        "p1": {
-          "lolDelta": 224,
-          "valDelta": 110
-        },
-        "p2": {
-          "lolDelta": 165,
-          "valDelta": 148
-        },
-        "p3": {
-          "lolDelta": 30,
-          "valDelta": 152
-        },
-        "p4": {
-          "lolDelta": 10,
-          "valDelta": 65
-        }
-      }
-    },
-    {
-      "timestamp": "2026-12-06T21:41:18.234Z",
-      "label": "Día 6",
-      "snapshots": {
-        "p1": {
-          "lolDelta": 298,
-          "valDelta": 92
-        },
-        "p2": {
-          "lolDelta": 210,
-          "valDelta": 210
-        },
-        "p3": {
-          "lolDelta": 76,
-          "valDelta": 194
-        },
-        "p4": {
-          "lolDelta": 52,
-          "valDelta": 48
-        }
-      }
-    },
-    {
-      "timestamp": "2026-12-07T21:41:18.234Z",
-      "label": "Día 7",
-      "snapshots": {
-        "p1": {
-          "lolDelta": 280,
-          "valDelta": 134
-        },
-        "p2": {
-          "lolDelta": 248,
-          "valDelta": 258
-        },
-        "p3": {
-          "lolDelta": 118,
-          "valDelta": 175
-        },
-        "p4": {
-          "lolDelta": 94,
-          "valDelta": 86
-        }
-      }
-    },
-    {
-      "timestamp": "2026-12-08T21:41:18.234Z",
-      "label": "Día 8",
-      "snapshots": {
-        "p1": {
-          "lolDelta": 355,
-          "valDelta": 176
-        },
-        "p2": {
-          "lolDelta": 226,
-          "valDelta": 302
-        },
-        "p3": {
-          "lolDelta": 162,
-          "valDelta": 156
-        },
-        "p4": {
-          "lolDelta": 132,
-          "valDelta": 112
-        }
-      }
-    },
-    {
-      "timestamp": "2026-12-09T21:41:18.234Z",
-      "label": "Día 9",
-      "snapshots": {
-        "p1": {
-          "lolDelta": 428,
-          "valDelta": 205
-        },
-        "p2": {
-          "lolDelta": 204,
-          "valDelta": 342
-        },
-        "p3": {
-          "lolDelta": 198,
-          "valDelta": 192
-        },
-        "p4": {
-          "lolDelta": 115,
-          "valDelta": 94
-        }
-      }
-    },
-    {
-      "timestamp": "2026-12-10T21:41:18.234Z",
-      "label": "Día 10",
-      "snapshots": {
-        "p1": {
-          "lolDelta": 492,
-          "valDelta": 238
-        },
-        "p2": {
-          "lolDelta": 245,
-          "valDelta": 378
-        },
-        "p3": {
-          "lolDelta": 214,
-          "valDelta": 224
-        },
-        "p4": {
-          "lolDelta": 148,
-          "valDelta": 128
-        }
-      }
-    },
-    {
-      "timestamp": "2026-12-11T21:41:18.234Z",
-      "label": "Hoy",
-      "snapshots": {
-        "p1": {
-          "lolDelta": 548,
-          "valDelta": 264
-        },
-        "p2": {
-          "lolDelta": 272,
-          "valDelta": 405
-        },
-        "p3": {
-          "lolDelta": 186,
-          "valDelta": 248
-        },
-        "p4": {
-          "lolDelta": 174,
-          "valDelta": 110
-        }
-      }
-    },
-    {
-      "timestamp": "2026-12-11T21:41:21.293Z",
-      "label": "11 de dic",
-      "snapshots": {
-        "p1": {
-          "lolDelta": 0,
-          "valDelta": 264
-        },
-        "p2": {
-          "lolDelta": 0,
-          "valDelta": 405
-        },
-        "p3": {
-          "lolDelta": 50,
-          "valDelta": 248
-        },
-        "p4": {
-          "lolDelta": 0,
-          "valDelta": 110
         }
       }
     }
   ],
-  "matches": [
-    {
-      "id": "lol_LA1_1747242822_p3",
-      "playerId": "p3",
-      "game": "lol",
-      "character": "Leona",
-      "win": false,
-      "kda": "0 / 7 / 11",
-      "delta": -136,
-      "detail": "SoloQ · 32m",
-      "timestamp": "2026-09-08T17:36:28.375Z",
-      "source": "riot_api"
-    },
-    {
-      "id": "lol_LA1_1747239270_p3",
-      "playerId": "p3",
-      "game": "lol",
-      "character": "Karma",
-      "win": false,
-      "kda": "1 / 6 / 8",
-      "delta": null,
-      "detail": "SoloQ · 28m",
-      "timestamp": "2026-09-08T16:51:05.021Z",
-      "source": "riot_api"
-    },
-    {
-      "id": "lol_LA1_1745501845_p3",
-      "playerId": "p3",
-      "game": "lol",
-      "character": "JarvanIV",
-      "win": false,
-      "kda": "9 / 6 / 9",
-      "delta": null,
-      "detail": "SoloQ · 32m",
-      "timestamp": "2026-09-01T06:05:47.695Z",
-      "source": "riot_api"
-    }
-  ],
-  "lastGlobalSyncAt": "2026-12-11T21:44:50.484Z"
+  "matches": [],
+  "lastGlobalSyncAt": "2026-12-11T21:57:29.386Z",
+  "syncStatus": {
+    "source": "OP.GG MCP",
+    "endpoint": "https://mcp-api.op.gg/mcp",
+    "lastAttemptAt": "2026-12-11T21:57:19.591Z",
+    "lastSuccessAt": "2026-12-11T21:57:29.386Z",
+    "error": null
+  }
 }
