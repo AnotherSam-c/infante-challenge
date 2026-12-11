@@ -52,7 +52,7 @@ function createSeedData() {
       createEmptyPlayer({
         id: 'p1',
         name: 'Rafa',
-        riotId: 'Râfa#LAN',
+        riotId: 'rafiñan12#LAN',
         avatar: 'assets/avatar-rafa.jpg',
         color: '#E5B85C',
         roleTag: 'Mid / Duelista'
@@ -60,7 +60,7 @@ function createSeedData() {
       createEmptyPlayer({
         id: 'p2',
         name: 'Infante',
-        riotId: 'infante#LAN',
+        riotId: 'AnotherSamuel#GGwp',
         avatar: 'assets/avatar-infante.jpg',
         color: '#FF4655',
         roleTag: 'Jungla / Iniciador'
@@ -68,7 +68,7 @@ function createSeedData() {
       createEmptyPlayer({
         id: 'p3',
         name: 'Menor',
-        riotId: 'Menor#LAN',
+        riotId: 'МИНОР эп#BWC',
         avatar: 'assets/avatar-menor.jpg',
         color: '#34D399',
         roleTag: 'ADC / Controlador'
@@ -76,7 +76,7 @@ function createSeedData() {
       createEmptyPlayer({
         id: 'p4',
         name: 'Godie',
-        riotId: 'Godie#LAN',
+        riotId: 'ELN Godie#SAPO',
         avatar: 'assets/avatar-godie.jpg',
         color: '#38BDF8',
         roleTag: 'Top / Centinela'

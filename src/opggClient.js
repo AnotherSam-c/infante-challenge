@@ -332,7 +332,8 @@ async function getValLookupTables() {
     const res = await callOpggTool('valorant_list_agents', {});
     const list = Array.isArray(res.data) ? res.data : res.data?.data || [];
     for (const a of list) {
-      if (a?.id && a?.name) valAgentsCache[String(a.id).toUpperCase()] = a.name;
+      const aid = a?.agent_id || a?.id;
+      if (aid && a?.name) valAgentsCache[String(aid).toUpperCase()] = a.name;
     }
   }
   if (!valMapsCache) {
@@ -340,7 +341,8 @@ async function getValLookupTables() {
     const res = await callOpggTool('valorant_list_maps', {});
     const list = Array.isArray(res.data) ? res.data : res.data?.data || [];
     for (const m of list) {
-      if (m?.id && m?.name) valMapsCache[String(m.id).toUpperCase()] = m.name;
+      const mid = m?.map_id || m?.id;
+      if (mid && m?.name) valMapsCache[String(mid).toUpperCase()] = m.name;
     }
   }
   return { agents: valAgentsCache, maps: valMapsCache };
