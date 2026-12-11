@@ -209,21 +209,35 @@
   }
 
   const TIER_COLORS = {
-    UNRANKED: { main: '#525b6e', accent: '#7c869b' },
-    IRON: { main: '#615957', accent: '#8e8380' },
-    BRONZE: { main: '#8c5a3c', accent: '#c0825a' },
-    SILVER: { main: '#7d92a3', accent: '#b7cad9' },
-    GOLD: { main: '#c89b3c', accent: '#f0cb75' },
-    PLATINUM: { main: '#299993', accent: '#62d9d1' },
-    EMERALD: { main: '#1f9e65', accent: '#55e09d' },
-    DIAMOND: { main: '#4678d6', accent: '#8ab4ff' },
-    ASCENDANT: { main: '#1e9c68', accent: '#6cf0b5' },
-    IMMORTAL: { main: '#c73449', accent: '#ff697d' },
-    MASTER: { main: '#b87635', accent: '#f3b76b' },
-    GRANDMASTER: { main: '#d13b47', accent: '#ff7d87' },
-    CHALLENGER: { main: '#d9a938', accent: '#7ce4ff' },
-    RADIANT: { main: '#e8c468', accent: '#fff4cc' }
+    UNRANKED: { main: '#525b6e', accent: '#8b95a9' },
+    IRON: { main: '#5c5452', accent: '#a19693' },
+    BRONZE: { main: '#8c5230', accent: '#d28a5c' },
+    SILVER: { main: '#7d92a3', accent: '#c4d8e8' },
+    GOLD: { main: '#c89b3c', accent: '#f5cf6e' },
+    PLATINUM: { main: '#249ea0', accent: '#5eead4' },
+    EMERALD: { main: '#16a34a', accent: '#4ade80' },
+    DIAMOND: { main: '#3b82f6', accent: '#93c5fd' },
+    ASCENDANT: { main: '#10b981', accent: '#6ee7b7' },
+    MASTER: { main: '#a855f7', accent: '#e879f9' },
+    GRANDMASTER: { main: '#dc2626', accent: '#f87171' },
+    IMMORTAL: { main: '#e11d48', accent: '#fb7185' },
+    CHALLENGER: { main: '#eab308', accent: '#7dd3fc' },
+    RADIANT: { main: '#fde047', accent: '#fef08a' }
   };
+
+  function tierAccentColor(tierRaw) {
+    const tier = String(tierRaw || 'UNRANKED').toUpperCase();
+    return (TIER_COLORS[tier] || TIER_COLORS.UNRANKED).accent;
+  }
+
+  function valRankToTierId(tierRaw, divisionRaw) {
+    const tier = String(tierRaw || 'UNRANKED').toUpperCase();
+    if (tier === 'RADIANT') return 27;
+    const idx = VAL_TIERS.indexOf(tier);
+    if (idx < 0 || idx > 7) return null;
+    const div = Math.max(1, Math.min(3, Number(divisionRaw || 1)));
+    return 3 + idx * 3 + (div - 1);
+  }
 
   let appState = null;
   let activeTab = 'general'; // 'general' | 'lol' | 'val'
@@ -277,10 +291,23 @@
     }, 4500);
   }
 
-  // Custom Vector Rank Shield SVG (LoL Hexagonal Crest & Valorant Tactical Diamond)
-  function renderRankSvg(tierRaw, game = 'lol') {
+  // Official LoL (OP.GG) & Valorant Rank Emblems with authentic tier glow + SVG fallback for Unranked
+  function renderRankSvg(tierRaw, game = 'lol', divisionRaw = null) {
     const tier = String(tierRaw || 'UNRANKED').toUpperCase();
     const palette = TIER_COLORS[tier] || TIER_COLORS.UNRANKED;
+
+    if (game === 'lol' && LOL_TIERS.includes(tier)) {
+      const url = `https://opgg-static.akamaized.net/images/medals_new/${tier.toLowerCase()}.png`;
+      return `<img class="rank-insignia rank-insignia-img" src="${url}" alt="${escapeHtml(tier)}" loading="lazy" style="filter:drop-shadow(0 0 6px ${palette.main}88)" />`;
+    }
+
+    if (game === 'val' && VAL_TIERS.includes(tier)) {
+      const tierId = valRankToTierId(tier, divisionRaw);
+      if (tierId) {
+        const url = `https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/${tierId}/smallicon.png`;
+        return `<img class="rank-insignia rank-insignia-img" src="${url}" alt="${escapeHtml(tier)}" loading="lazy" style="filter:drop-shadow(0 0 6px ${palette.main}88)" />`;
+      }
+    }
 
     if (game === 'val') {
       return `
@@ -581,9 +608,9 @@
           const lolCol = m.playsLol
             ? `
               <div class="rank-cell">
-                ${renderRankSvg(p.lol.current?.tier, 'lol')}
+                ${renderRankSvg(p.lol.current?.tier, 'lol', p.lol.current?.division)}
                 <div class="rank-details">
-                  <span class="rank-current">${escapeHtml(m.lolCurrentLabel)}</span>
+                  <span class="rank-current" style="color:${tierAccentColor(p.lol.current?.tier)}">${escapeHtml(m.lolCurrentLabel)}</span>
                   <span class="rank-from">Inicio: ${escapeHtml(m.lolInitialLabel)} · <strong class="${deltaClass(m.lolDelta)}">${formatDelta(m.lolDelta, 'LP')}</strong></span>
                 </div>
               </div>
@@ -593,9 +620,9 @@
           const valCol = m.playsVal
             ? `
               <div class="rank-cell">
-                ${renderRankSvg(p.val.current?.tier, 'val')}
+                ${renderRankSvg(p.val.current?.tier, 'val', p.val.current?.division)}
                 <div class="rank-details">
-                  <span class="rank-current">${escapeHtml(m.valCurrentLabel)}</span>
+                  <span class="rank-current" style="color:${tierAccentColor(p.val.current?.tier)}">${escapeHtml(m.valCurrentLabel)}</span>
                   <span class="rank-from">Inicio: ${escapeHtml(m.valInitialLabel)} · <strong class="${deltaClass(m.valDelta)}">${formatDelta(m.valDelta, 'RR')}</strong></span>
                 </div>
               </div>
@@ -696,14 +723,14 @@
             </td>
             <td>
               <div class="rank-cell">
-                ${renderRankSvg(gameData?.initial?.tier, isLol ? 'lol' : 'val')}
+                ${renderRankSvg(gameData?.initial?.tier, isLol ? 'lol' : 'val', gameData?.initial?.division)}
                 <span class="rank-from">${escapeHtml(initLabel)}</span>
               </div>
             </td>
             <td>
               <div class="rank-cell">
-                ${renderRankSvg(gameData?.current?.tier, isLol ? 'lol' : 'val')}
-                <span class="rank-current">${escapeHtml(curLabel)}</span>
+                ${renderRankSvg(gameData?.current?.tier, isLol ? 'lol' : 'val', gameData?.current?.division)}
+                <span class="rank-current" style="color:${tierAccentColor(gameData?.current?.tier)}">${escapeHtml(curLabel)}</span>
               </div>
             </td>
             <td><span class="rank-from">${escapeHtml(peakLabel)}</span></td>
@@ -994,9 +1021,9 @@
             <span class="delta-pill ${deltaClass(m.lolDelta)}">${formatDelta(m.lolDelta, 'LP')}</span>
           </div>
           <div class="rank-cell" style="margin-bottom:12px">
-            ${renderRankSvg(p.lol.current?.tier, 'lol')}
+            ${renderRankSvg(p.lol.current?.tier, 'lol', p.lol.current?.division)}
             <div class="rank-details">
-              <span class="rank-current">${escapeHtml(m.lolCurrentLabel)}</span>
+              <span class="rank-current" style="color:${tierAccentColor(p.lol.current?.tier)}">${escapeHtml(m.lolCurrentLabel)}</span>
               <span class="rank-from">Campeón principal: ${escapeHtml(p.lol.mainChamp || '—')}</span>
             </div>
           </div>
@@ -1011,9 +1038,9 @@
             <span class="delta-pill ${deltaClass(m.valDelta)}">${formatDelta(m.valDelta, 'RR')}</span>
           </div>
           <div class="rank-cell" style="margin-bottom:12px">
-            ${renderRankSvg(p.val.current?.tier, 'val')}
+            ${renderRankSvg(p.val.current?.tier, 'val', p.val.current?.division)}
             <div class="rank-details">
-              <span class="rank-current">${escapeHtml(m.valCurrentLabel)}</span>
+              <span class="rank-current" style="color:${tierAccentColor(p.val.current?.tier)}">${escapeHtml(m.valCurrentLabel)}</span>
               <span class="rank-from">Agente principal: ${escapeHtml(p.val.mainAgent || '—')}</span>
             </div>
           </div>
