@@ -62,7 +62,7 @@
         "losses": 11,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2026-12-11T21:41:19.097Z",
+      "lastSyncedAt": "2026-12-11T21:44:49.209Z",
       "syncError": null,
       "puuid": "2kUBgut9RSgWw-4eX0QUf3QG7cMjRjluW5WWkqz9ToeTLrA35O3qxhDmq3oVHFsh49dqV8aORNLlIg"
     },
@@ -118,7 +118,7 @@
         "losses": 12,
         "mainAgent": "Sova"
       },
-      "lastSyncedAt": "2026-12-11T21:41:19.597Z",
+      "lastSyncedAt": "2026-12-11T21:44:49.493Z",
       "syncError": null,
       "puuid": "SjseJ7ZTCcFhI9ZLJ9ryIayzN5TH3EzoL-fic_hF7tlSArwGZCAJwQHrgWGPL5KSPfqRnQ4-mg3Y7Q"
     },
@@ -174,7 +174,7 @@
         "losses": 14,
         "mainAgent": "Omen"
       },
-      "lastSyncedAt": "2026-12-11T21:41:20.810Z",
+      "lastSyncedAt": "2026-12-11T21:44:50.012Z",
       "syncError": null,
       "puuid": "DqrZg1nzttFSRO_VNl0dxoN5AH6v65-ibKtQXrJhS7KhMpXgN4uIFd8hqYpCVqYhbX1vFDaa8VoYVg"
     },
@@ -230,7 +230,7 @@
         "losses": 15,
         "mainAgent": "Cypher"
       },
-      "lastSyncedAt": "2026-12-11T21:41:21.292Z",
+      "lastSyncedAt": "2026-12-11T21:44:50.484Z",
       "syncError": null,
       "puuid": "DkmB0kgp9TyvQkfh2rifsoPH52u9PhJaxnxV4AEjxdISl1HBa3SKCpheyYXi_8F_dk-Ku4gbdJxRlA"
     }
@@ -539,5 +539,5 @@
       "source": "riot_api"
     }
   ],
-  "lastGlobalSyncAt": "2026-12-11T21:41:21.292Z"
+  "lastGlobalSyncAt": "2026-12-11T21:44:50.484Z"
 }
