@@ -13,7 +13,7 @@
     {
       "id": "p1",
       "name": "Infante",
-      "riotId": "Infante#LAN",
+      "riotId": "infante#LAN",
       "avatar": "assets/avatar-1.jpg",
       "color": "#E5B85C",
       "gamesMode": "both",
@@ -28,9 +28,9 @@
           "lp": 24
         },
         "current": {
-          "tier": "PLATINUM",
-          "division": "I",
-          "lp": 72
+          "tier": "UNRANKED",
+          "division": "IV",
+          "lp": 0
         },
         "peak": {
           "tier": "PLATINUM",
@@ -62,19 +62,20 @@
         "losses": 11,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": null,
-      "syncError": null
+      "lastSyncedAt": "2026-12-11T21:25:57.766Z",
+      "syncError": null,
+      "puuid": "SjseJ7ZTCcFhI9ZLJ9ryIayzN5TH3EzoL-fic_hF7tlSArwGZCAJwQHrgWGPL5KSPfqRnQ4-mg3Y7Q"
     },
     {
       "id": "p2",
       "name": "Mateo",
-      "riotId": "Mateo#COL",
+      "riotId": "Mateo#Col",
       "avatar": "assets/avatar-2.jpg",
       "color": "#FF4655",
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": 3,
+      "streak": -3,
       "roleTag": "Jungla / Iniciador",
       "lol": {
         "initial": {
@@ -83,9 +84,9 @@
           "lp": 15
         },
         "current": {
-          "tier": "PLATINUM",
-          "division": "II",
-          "lp": 87
+          "tier": "UNRANKED",
+          "division": "IV",
+          "lp": 0
         },
         "peak": {
           "tier": "PLATINUM",
@@ -95,7 +96,7 @@
         "wins": 24,
         "losses": 19,
         "hotStreak": false,
-        "mainChamp": "Lee Sin"
+        "mainChamp": "Yone"
       },
       "val": {
         "initial": {
@@ -117,8 +118,9 @@
         "losses": 12,
         "mainAgent": "Sova"
       },
-      "lastSyncedAt": null,
-      "syncError": null
+      "lastSyncedAt": "2026-12-11T21:25:58.995Z",
+      "syncError": null,
+      "puuid": "4b47zcrpQx9CgV0AT9JkegLkxOV5lvS1gNjk_nlkq-Z4Jb0oNdYVRd4XLNl1JQJvJYMzlbp1ZO1byg"
     },
     {
       "id": "p3",
@@ -173,7 +175,7 @@
         "mainAgent": "Omen"
       },
       "lastSyncedAt": null,
-      "syncError": null
+      "syncError": "No se encontró la cuenta de Riot \"Santi#BOG\". Verifica el nombre y el #TAG."
     },
     {
       "id": "p4",
@@ -228,7 +230,7 @@
         "mainAgent": "Cypher"
       },
       "lastSyncedAt": null,
-      "syncError": null
+      "syncError": "No se encontró la cuenta de Riot \"Sebas#MED\". Verifica el nombre y el #TAG."
     }
   ],
   "history": [
@@ -473,105 +475,67 @@
           "valDelta": 110
         }
       }
+    },
+    {
+      "timestamp": "2026-12-11T21:25:59.198Z",
+      "label": "09:25 p. m.",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 0,
+          "valDelta": 264
+        },
+        "p2": {
+          "lolDelta": 0,
+          "valDelta": 405
+        },
+        "p3": {
+          "lolDelta": 186,
+          "valDelta": 248
+        },
+        "p4": {
+          "lolDelta": 174,
+          "valDelta": 110
+        }
+      }
     }
   ],
   "matches": [
     {
-      "id": "m1",
-      "playerId": "p1",
-      "game": "lol",
-      "character": "Sylas",
-      "win": true,
-      "kda": "11 / 3 / 9",
-      "delta": 25,
-      "detail": "SoloQ · 29m",
-      "timestamp": "2026-12-11T20:56:46.224Z",
-      "source": "demo"
-    },
-    {
-      "id": "m2",
-      "playerId": "p2",
-      "game": "val",
-      "character": "Sova",
-      "win": true,
-      "kda": "22 / 13 / 8",
-      "delta": 21,
-      "detail": "Ascent · 13-8",
-      "timestamp": "2026-12-11T20:30:46.224Z",
-      "source": "demo"
-    },
-    {
-      "id": "m3",
-      "playerId": "p3",
-      "game": "lol",
-      "character": "Kai'Sa",
-      "win": false,
-      "kda": "6 / 7 / 5",
-      "delta": -18,
-      "detail": "SoloQ · 34m",
-      "timestamp": "2026-12-11T19:49:46.224Z",
-      "source": "demo"
-    },
-    {
-      "id": "m4",
-      "playerId": "p1",
-      "game": "val",
-      "character": "Jett",
-      "win": true,
-      "kda": "26 / 15 / 4",
-      "delta": 23,
-      "detail": "Haven · 13-9",
-      "timestamp": "2026-12-11T19:04:46.224Z",
-      "source": "demo"
-    },
-    {
-      "id": "m5",
-      "playerId": "p4",
-      "game": "val",
-      "character": "Cypher",
-      "win": false,
-      "kda": "14 / 17 / 6",
-      "delta": -16,
-      "detail": "Bind · 10-13",
-      "timestamp": "2026-12-11T17:54:46.224Z",
-      "source": "demo"
-    },
-    {
-      "id": "m6",
+      "id": "lol_LA1_1751817234_p2",
       "playerId": "p2",
       "game": "lol",
-      "character": "Lee Sin",
-      "win": true,
-      "kda": "9 / 2 / 14",
-      "delta": 24,
-      "detail": "SoloQ · 26m",
-      "timestamp": "2026-12-11T16:44:46.224Z",
-      "source": "demo"
+      "character": "Yone",
+      "win": false,
+      "kda": "5 / 7 / 4",
+      "delta": -272,
+      "detail": "SoloQ · 28m",
+      "timestamp": "2026-09-28T03:37:41.514Z",
+      "source": "riot_api"
     },
     {
-      "id": "m7",
-      "playerId": "p3",
-      "game": "val",
-      "character": "Omen",
-      "win": true,
-      "kda": "19 / 12 / 11",
-      "delta": 20,
-      "detail": "Lotus · 13-7",
-      "timestamp": "2026-12-11T15:44:46.224Z",
-      "source": "demo"
-    },
-    {
-      "id": "m8",
-      "playerId": "p4",
+      "id": "lol_LA1_1751805612_p2",
+      "playerId": "p2",
       "game": "lol",
-      "character": "Aatrox",
-      "win": true,
-      "kda": "8 / 4 / 7",
-      "delta": 22,
-      "detail": "SoloQ · 31m",
-      "timestamp": "2026-12-11T14:24:46.224Z",
-      "source": "demo"
+      "character": "Sett",
+      "win": false,
+      "kda": "2 / 1 / 2",
+      "delta": null,
+      "detail": "SoloQ · 20m",
+      "timestamp": "2026-09-28T03:03:31.477Z",
+      "source": "riot_api"
+    },
+    {
+      "id": "lol_LA1_1751792913_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Teemo",
+      "win": false,
+      "kda": "1 / 8 / 1",
+      "delta": null,
+      "detail": "SoloQ · 25m",
+      "timestamp": "2026-09-28T02:38:38.701Z",
+      "source": "riot_api"
     }
   ],
-  "lastGlobalSyncAt": null
+  "lastGlobalSyncAt": "2026-12-11T21:25:59.198Z"
 }
