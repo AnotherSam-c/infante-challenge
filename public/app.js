@@ -23,8 +23,41 @@
   };
 
   const LOCAL_STORAGE_KEY = 'infante_challenge_opgg_v2';
+  const GH_TOKEN_STORAGE_KEY = 'infante_challenge_gh_token_v1';
+  const GITHUB_REPO = 'AnotherSam-c/infante-challenge';
+  const GITHUB_WORKFLOW = 'deploy-pages.yml';
   let isStaticHost = false;
   let staticDb = null;
+
+  // Allow 1-click activation via URL hash (#sync_token=github_pat_...) without leaking to query logs
+  try {
+    if (window.location.hash && window.location.hash.includes('sync_token=')) {
+      const m = window.location.hash.match(/sync_token=([^&]+)/);
+      if (m && m[1]) {
+        localStorage.setItem(GH_TOKEN_STORAGE_KEY, decodeURIComponent(m[1]).trim());
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+
+  function getGhToken() {
+    try {
+      return (localStorage.getItem(GH_TOKEN_STORAGE_KEY) || '').trim();
+    } catch {
+      return '';
+    }
+  }
+
+  function setGhToken(token) {
+    try {
+      if (token) localStorage.setItem(GH_TOKEN_STORAGE_KEY, token.trim());
+      else localStorage.removeItem(GH_TOKEN_STORAGE_KEY);
+    } catch {
+      // ignore storage errors
+    }
+  }
 
   function clientLolPts(r) {
     if (!r || !r.tier || r.tier === 'UNRANKED') return null;
@@ -418,6 +451,11 @@
     if (apiStatus.isStaticPages) {
       serverBox.hidden = true;
       ghPagesBox.hidden = false;
+      const hasToken = Boolean(getGhToken());
+      const configuredBox = document.getElementById('gh-token-configured-box');
+      const tokenForm = document.getElementById('gh-token-form');
+      if (configuredBox) configuredBox.hidden = !hasToken;
+      if (tokenForm) tokenForm.hidden = hasToken;
     } else {
       serverBox.hidden = false;
       ghPagesBox.hidden = true;
@@ -1216,9 +1254,12 @@
       </div>
 
       <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap">
-        <button type="button" class="btn btn-secondary" id="btn-export-json" title="Descarga data/challenge.json con los 4 perfiles actuales para subirlo a GitHub">
-          Exportar challenge.json
-        </button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-secondary" id="btn-export-json" title="Descarga data/challenge.json con los 4 perfiles actuales">
+            Exportar JSON
+          </button>
+          ${appState.apiStatus.isStaticPages ? `<button type="button" class="btn btn-secondary" id="btn-publish-global" title="Guarda los cambios en GitHub para que los vean los 4 amigos">Publicar para todos</button>` : ''}
+        </div>
         <button type="submit" class="btn btn-primary" id="btn-save-player">
           Guardar Cambios de ${escapeHtml(p.name)}
         </button>
@@ -1232,6 +1273,57 @@
         document.getElementById('pe-avatar-val').value = btn.dataset.avatar;
       };
     });
+
+    const publishGlobalBtn = document.getElementById('btn-publish-global');
+    if (publishGlobalBtn) {
+      publishGlobalBtn.onclick = async () => {
+        const token = getGhToken();
+        if (!token) {
+          openQuickKeyModal();
+          showToast('Pega primero tu Token de GitHub para publicar cambios para todos.', 'info');
+          return;
+        }
+        publishGlobalBtn.disabled = true;
+        publishGlobalBtn.textContent = 'Publicando…';
+        try {
+          const payload = {
+            challenge: appState.challenge,
+            players: appState.players.map(({ metrics, ...rest }) => rest),
+            history: appState.history,
+            matches: appState.matches,
+            lastGlobalSyncAt: appState.lastGlobalSyncAt,
+            syncStatus: appState.syncStatus
+          };
+          const headers = {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          };
+          const getRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/data/challenge.json`, { headers });
+          if (!getRes.ok) throw new Error(`GitHub rechazó la lectura (HTTP ${getRes.status}). Verifica el permiso Contents.`);
+          const fileMeta = await getRes.json();
+          const jsonStr = JSON.stringify(payload, null, 2) + '\n';
+          const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+          const putRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/data/challenge.json`, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify({
+              message: 'chore: actualizar configuración/jugadores desde la web',
+              content: b64,
+              sha: fileMeta.sha,
+              branch: 'main'
+            })
+          });
+          if (!putRes.ok) throw new Error(`GitHub rechazó el guardado (HTTP ${putRes.status}). Verifica el permiso Contents: Read & write.`);
+          showToast('¡Cambios publicados en GitHub! Se desplegarán para todos en ~25s.', 'success');
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          publishGlobalBtn.disabled = false;
+          publishGlobalBtn.textContent = 'Publicar para todos';
+        }
+      };
+    }
 
     document.getElementById('btn-export-json').onclick = () => {
       const exportPayload = {
@@ -1439,11 +1531,102 @@
     document.getElementById('feed-game-filter').addEventListener('change', renderMatchesFeed);
     document.getElementById('feed-player-filter').addEventListener('change', renderMatchesFeed);
 
-    // Sync Now Button (OP.GG MCP)
+    // Sync Now Button (OP.GG MCP — Local Server OR Global GitHub Pages Workflow Dispatch)
+    async function triggerGitHubGlobalSync(btnEl) {
+      const token = getGhToken();
+      if (!token) {
+        openQuickKeyModal();
+        showToast('Configura el Token de GitHub una sola vez para sincronizar para todos desde la página.', 'info');
+        return;
+      }
+
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.classList.add('spinning');
+      }
+      const syncText = document.getElementById('sync-btn-text');
+      const setLabel = (txt) => { if (syncText) syncText.textContent = txt; };
+
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      try {
+        setLabel('Iniciando sync…');
+        const dispatchTime = Date.now() - 5000;
+        const dispatchRes = await fetch(
+          `https://api.github.com/repos/${GITHUB_REPO}/actions/workflows/${GITHUB_WORKFLOW}/dispatches`,
+          {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ ref: 'main' })
+          }
+        );
+
+        if (dispatchRes.status === 401 || dispatchRes.status === 403) {
+          throw new Error('Token sin permisos de Actions (Read & write) o expirado. Revisa el token en "OP.GG MCP Activo".');
+        }
+        if (!dispatchRes.ok) {
+          throw new Error(`No se pudo iniciar el sync en GitHub (HTTP ${dispatchRes.status}).`);
+        }
+
+        showToast('Sync OP.GG iniciado para todos (~25-35s)…', 'info');
+        setLabel('Sincronizando OP.GG…');
+
+        // Poll GitHub Actions run until completion (max ~95s)
+        let completed = false;
+        let conclusion = null;
+        for (let attempt = 0; attempt < 24; attempt++) {
+          await new Promise((r) => setTimeout(r, 4000));
+          const runsRes = await fetch(
+            `https://api.github.com/repos/${GITHUB_REPO}/actions/workflows/${GITHUB_WORKFLOW}/runs?per_page=3`,
+            { headers }
+          );
+          if (!runsRes.ok) continue;
+          const runsJson = await runsRes.json();
+          const run = (runsJson.workflow_runs || []).find(
+            (r) => new Date(r.created_at).getTime() >= dispatchTime
+          );
+          if (!run) continue;
+          if (run.status === 'in_progress') {
+            setLabel('Publicando para todos…');
+          }
+          if (run.status === 'completed') {
+            completed = true;
+            conclusion = run.conclusion;
+            break;
+          }
+        }
+
+        if (completed && conclusion === 'success') {
+          // Wait briefly for GitHub Pages CDN to serve the fresh JSON
+          await new Promise((r) => setTimeout(r, 2500));
+          staticDb = null;
+          try { localStorage.removeItem(LOCAL_STORAGE_KEY); } catch {}
+          appState = await apiRequest('/api/state');
+          renderAll();
+          showToast('¡Listo! Rangos de OP.GG actualizados y publicados para los 4 amigos.', 'success');
+        } else if (completed) {
+          throw new Error(`El workflow terminó con estado: ${conclusion || 'error'}.`);
+        } else {
+          showToast('El sync sigue ejecutándose en GitHub; recarga en unos segundos para ver los cambios.', 'info');
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.classList.remove('spinning');
+        }
+        setLabel('Sincronizar OP.GG');
+      }
+    }
+
     async function triggerOpggSync(btnEl) {
       if (appState.apiStatus.isStaticPages) {
-        openQuickKeyModal();
-        return;
+        return triggerGitHubGlobalSync(btnEl);
       }
       if (btnEl) {
         btnEl.disabled = true;
@@ -1485,6 +1668,38 @@
       quickSyncBtn.addEventListener('click', async () => {
         document.getElementById('quick-key-modal').hidden = true;
         await triggerOpggSync(document.getElementById('btn-sync-now'));
+      });
+    }
+
+    const ghTokenForm = document.getElementById('gh-token-form');
+    if (ghTokenForm) {
+      ghTokenForm.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const input = document.getElementById('gh-sync-token-input');
+        const val = input.value.trim();
+        if (!val) return;
+        setGhToken(val);
+        input.value = '';
+        document.getElementById('quick-key-modal').hidden = true;
+        showToast('Token guardado en este navegador. Iniciando sincronización para todos…', 'success');
+        await triggerGitHubGlobalSync(document.getElementById('btn-sync-now'));
+      });
+    }
+
+    const btnClearGhToken = document.getElementById('btn-clear-gh-token');
+    if (btnClearGhToken) {
+      btnClearGhToken.addEventListener('click', () => {
+        setGhToken('');
+        openQuickKeyModal();
+        showToast('Token eliminado de este navegador.', 'info');
+      });
+    }
+
+    const btnGhSyncNow = document.getElementById('btn-gh-sync-now');
+    if (btnGhSyncNow) {
+      btnGhSyncNow.addEventListener('click', async () => {
+        document.getElementById('quick-key-modal').hidden = true;
+        await triggerGitHubGlobalSync(document.getElementById('btn-sync-now'));
       });
     }
 

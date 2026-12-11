@@ -513,17 +513,65 @@
 
       <div id="quick-key-ghpages" class="modal-body form-stack" hidden>
         <div class="info-callout">
-          En <strong>GitHub Pages</strong>, GitHub Actions consulta <strong>OP.GG MCP</strong> automáticamente cada 30 minutos y actualiza los rangos para los 4 amigos sin necesidad de API Keys.
+          <strong>Actualización para los 4 amigos:</strong> Al pulsar <strong>Sincronizar OP.GG</strong>, la página ejecuta el sync real en GitHub y publica los nuevos rangos para todos (~25 segundos).
         </div>
+
+        <div id="gh-token-configured-box" hidden class="form-stack">
+          <div class="stat-kv-row">
+            <span>Botón «Sincronizar OP.GG»</span>
+            <strong style="color:var(--green-bright)">Activo para todos ✓</strong>
+          </div>
+          <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap">
+            <button type="button" class="btn btn-secondary" id="btn-clear-gh-token">
+              Quitar token
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-gh-sync-now">
+              Sincronizar ahora para todos
+            </button>
+          </div>
+        </div>
+
+        <form id="gh-token-form" class="form-stack">
+          <label class="field-label">
+            <span>Token de GitHub para activar el botón «Sincronizar OP.GG» (solo se pega 1 vez)</span>
+            <input
+              type="password"
+              id="gh-sync-token-input"
+              class="input-control mono"
+              placeholder="github_pat_..."
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+            <small class="field-hint">
+              Permisos requeridos solo para <code>infante-challenge</code>: <strong>Actions (Read &amp; write)</strong> y <strong>Contents (Read &amp; write)</strong>.
+            </small>
+          </label>
+
+          <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap">
+            <a
+              href="https://github.com/settings/personal-access-tokens/new"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-secondary"
+              style="text-decoration:none"
+            >
+              Crear token en GitHub ↗
+            </a>
+            <button type="submit" class="btn btn-primary" id="btn-save-gh-token">
+              Activar Sync en la Página
+            </button>
+          </div>
+        </form>
 
         <a
           href="https://github.com/AnotherSam-c/infante-challenge/actions/workflows/deploy-pages.yml"
           target="_blank"
           rel="noopener"
-          class="btn btn-primary"
+          class="btn btn-secondary"
           style="width:100%;justify-content:center;text-decoration:none"
         >
-          <span>Actualizar rangos ahora (Run workflow) ↗</span>
+          <span>O abrir GitHub Actions manualmente ↗</span>
         </a>
       </div>
     </div>
