@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InfanteChallenge — Clasificación SoloQ LoL &amp; Valorant Competitivo</title>
+  <meta
+    name="description"
+    content="InfanteChallenge: tabla de clasificación en tiempo real entre 4 amigos compitiendo por subir de rango en League of Legends SoloQ y Valorant Competitivo con sincronización automática de Riot Games API."
+  />
+  <link rel="icon" type="image/jpeg" href="assets/emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle tactile SVG grain texture to give surfaces authentic depth -->
+  <svg class="noise-overlay" aria-hidden="true">
+    <filter id="surface-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#surface-noise)" />
+  </svg>
+
+  <div class="ambient-glow ambient-gold" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-crimson" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="site-header">
+      <div class="brand-cluster">
+        <img
+          src="assets/emblem.jpg"
+          alt="Emblema oficial de InfanteChallenge"
+          class="brand-emblem"
+          width="56"
+          height="56"
+        />
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1 id="challenge-title">InfanteChallenge</h1>
+            <span class="season-tag" id="demo-badge" hidden>MODO DEMO</span>
+          </div>
+          <p class="brand-subtitle" id="challenge-subtitle">
+            Split Entre Amigos · LoL SoloQ &amp; Valorant Competitivo
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="btn-api-status"
+          class="api-status-btn"
+          title="Configurar conexión automática con Riot Games API"
+        >
+          <span class="status-dot" id="api-status-dot"></span>
+          <span id="api-status-label">Verificando API…</span>
+        </button>
+
+        <button type="button" id="btn-log-match" class="btn btn-secondary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+          </svg>
+          <span>Registrar Partida</span>
+        </button>
+
+        <button type="button" id="btn-open-settings" class="btn btn-secondary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Configurar</span>
+        </button>
+
+        <button type="button" id="btn-sync-now" class="btn btn-primary">
+          <svg class="sync-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 12a9 9 0 0 0-15.36-6.36L3 8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M3 12a9 9 0 0 0 15.36 6.36L21 16" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M16 16h5v5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="sync-btn-text">Sincronizar Riot API</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Competitive Summary Strip -->
+    <section class="summary-strip" aria-label="Resumen competitivo del reto">
+      <div class="summary-cell">
+        <span class="summary-kicker">Líder General</span>
+        <div class="summary-main" id="stat-leader">—</div>
+        <span class="summary-sub" id="stat-leader-sub">—</span>
+      </div>
+      <div class="summary-cell">
+        <span class="summary-kicker">Rey de SoloQ (LoL)</span>
+        <div class="summary-main" id="stat-lol-leader">—</div>
+        <span class="summary-sub" id="stat-lol-sub">—</span>
+      </div>
+      <div class="summary-cell">
+        <span class="summary-kicker">Rey Competitivo (Valorant)</span>
+        <div class="summary-main" id="stat-val-leader">—</div>
+        <span class="summary-sub" id="stat-val-sub">—</span>
+      </div>
+      <div class="summary-cell">
+        <span class="summary-kicker">Cierre del Reto</span>
+        <div class="summary-main mono" id="stat-countdown">—</div>
+        <span class="summary-sub" id="stat-prize">—</span>
+      </div>
+    </section>
+
+    <!-- Main Leaderboard Section -->
+    <main class="main-content">
+      <section class="leaderboard-panel" aria-labelledby="leaderboard-heading">
+        <div class="panel-toolbar">
+          <div class="tabs-bar" role="tablist" aria-label="Vistas de clasificación">
+            <button
+              type="button"
+              role="tab"
+              id="tab-general"
+              aria-selected="true"
+              class="tab-btn active"
+              data-tab="general"
+            >
+              Clasificación General
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-lol"
+              aria-selected="false"
+              class="tab-btn tab-lol"
+              data-tab="lol"
+            >
+              <span class="game-dot dot-lol"></span>
+              League of Legends
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-val"
+              aria-selected="false"
+              class="tab-btn tab-val"
+              data-tab="val"
+            >
+              <span class="game-dot dot-val"></span>
+              Valorant
+            </button>
+          </div>
+
+          <div class="toolbar-meta">
+            <div class="scoring-switch" id="scoring-switch-wrap">
+              <span class="meta-label">Fórmula:</span>
+              <button
+                type="button"
+                id="btn-mode-combined"
+                class="mode-chip active"
+                data-mode="combined"
+                title="Suma los LP subidos en LoL + los RR subidos en Valorant"
+              >
+                Suma LP + RR
+              </button>
+              <button
+                type="button"
+                id="btn-mode-best"
+                class="mode-chip"
+                data-mode="best_game"
+                title="Toma la mayor subida individual entre LoL o Valorant"
+              >
+                Mejor Juego
+              </button>
+            </div>
+            <span class="last-sync-text" id="last-sync-label">Último sync: Demo</span>
+          </div>
+        </div>
+
+        <h2 id="leaderboard-heading" class="sr-only">Tabla de posiciones de InfanteChallenge</h2>
+
+        <div class="table-scroll">
+          <table class="leaderboard-table" id="leaderboard-table">
+            <thead id="leaderboard-thead"></thead>
+            <tbody id="leaderboard-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Lower Split: Progression Chart + Live Match Activity -->
+      <div class="lower-grid">
+        <!-- Climb Progression Race Chart -->
+        <section class="surface-panel chart-panel" aria-labelledby="chart-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="chart-heading" class="panel-title">Carrera de Escalada</h2>
+              <p class="panel-desc" id="chart-subtitle">
+                Evolución histórica de puntos netos ganados desde el rango inicial
+              </p>
+            </div>
+            <div class="chart-metric-pills" role="group" aria-label="Métrica de gráfica">
+              <button type="button" id="chart-pill-general" class="mini-pill active" data-metric="general">
+                Total PTS
+              </button>
+              <button type="button" id="chart-pill-lol" class="mini-pill" data-metric="lol">
+                LoL (LP)
+              </button>
+              <button type="button" id="chart-pill-val" class="mini-pill" data-metric="val">
+                Valorant (RR)
+              </button>
+            </div>
+          </div>
+
+          <div class="player-legend" id="chart-legend"></div>
+
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="climb-canvas"></canvas>
+            <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+          </div>
+        </section>
+
+        <!-- Recent Matches Feed -->
+        <section class="surface-panel feed-panel" aria-labelledby="feed-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="feed-heading" class="panel-title">Actividad Reciente</h2>
+              <p class="panel-desc">Últimas partidas clasificatorias registradas</p>
+            </div>
+            <div class="feed-filters">
+              <select id="feed-game-filter" class="compact-select" aria-label="Filtrar por juego">
+                <option value="all">Ambos juegos</option>
+                <option value="lol">Solo LoL</option>
+                <option value="val">Solo Valorant</option>
+              </select>
+              <select id="feed-player-filter" class="compact-select" aria-label="Filtrar por jugador">
+                <option value="all">Los 4 amigos</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="matches-list" id="matches-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Player Detail Modal -->
+  <div class="modal-backdrop" id="player-modal" hidden>
+    <div class="modal-dialog modal-md" role="dialog" aria-modal="true" aria-labelledby="player-modal-name">
+      <div class="modal-header">
+        <div class="player-modal-hero" id="player-modal-hero"></div>
+        <button type="button" class="icon-close-btn" id="btn-close-player-modal" aria-label="Cerrar detalle">
+          ✕
+        </button>
+      </div>
+      <div class="modal-body" id="player-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Quick Manual Match Modal -->
+  <div class="modal-backdrop" id="match-modal" hidden>
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="match-modal-title">
+      <div class="modal-header">
+        <h2 id="match-modal-title" class="modal-title">Registrar Partida / Ajuste Rápido</h2>
+        <button type="button" class="icon-close-btn" id="btn-close-match-modal" aria-label="Cerrar">
+          ✕
+        </button>
+      </div>
+      <form id="manual-match-form" class="modal-body form-stack">
+        <p class="helper-note">
+          Útil para anotar una partida al instante o actualizar RR de Valorant si solo usas clave personal de Riot.
+        </p>
+        <div class="form-row-2">
+          <label class="field-label">
+            <span>Jugador</span>
+            <select id="mm-player" class="input-control" required></select>
+          </label>
+          <label class="field-label">
+            <span>Juego</span>
+            <select id="mm-game" class="input-control" required>
+              <option value="lol">League of Legends (SoloQ)</option>
+              <option value="val">Valorant (Competitivo)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field-label">
+            <span>Resultado</span>
+            <select id="mm-win" class="input-control">
+              <option value="true">Victoria (+LP / +RR)</option>
+              <option value="false">Derrota (-LP / -RR)</option>
+            </select>
+          </label>
+          <label class="field-label">
+            <span>Cambio Neto (LP o RR)</span>
+            <input type="number" id="mm-delta" class="input-control" value="22" min="-100" max="100" required />
+          </label>
+        </div>
+
+        <div class="form-row-3">
+          <label class="field-label">
+            <span>Campeón / Agente</span>
+            <input type="text" id="mm-character" class="input-control" placeholder="Ej. Sylas / Jett" required />
+          </label>
+          <label class="field-label">
+            <span>K / D / A</span>
+            <input type="text" id="mm-kda" class="input-control" placeholder="10 / 3 / 8" />
+          </label>
+          <label class="field-label">
+            <span>Detalle / Mapa</span>
+            <input type="text" id="mm-detail" class="input-control" placeholder="Ascent 13-9 o 28m" />
+          </label>
+        </div>
+
+        <div class="rank-override-box">
+          <span class="subsection-title">Nuevo Rango Actual tras la partida</span>
+          <div class="form-row-3">
+            <label class="field-label">
+              <span>Liga</span>
+              <select id="mm-tier" class="input-control"></select>
+            </label>
+            <label class="field-label">
+              <span>División</span>
+              <select id="mm-division" class="input-control"></select>
+            </label>
+            <label class="field-label">
+              <span id="mm-points-label">LP Actuales</span>
+              <input type="number" id="mm-points" class="input-control" min="0" max="2000" value="50" />
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-match">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-match">Guardar Partida</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full Configuration Modal (4 Friends + Riot API + Challenge Rules) -->
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="settings-modal-title" class="modal-title">Configuración de InfanteChallenge</h2>
+          <p class="modal-subtitle">Personaliza los 4 amigos, conecta la API de Riot Games y ajusta las reglas</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="btn-close-settings-modal" aria-label="Cerrar configuración">
+          ✕
+        </button>
+      </div>
+
+      <div class="settings-tabs">
+        <button type="button" id="stab-players" class="stab-btn active" data-stab="players">
+          1. Los 4 Amigos &amp; Rangos
+        </button>
+        <button type="button" id="stab-api" class="stab-btn" data-stab="api">
+          2. Riot Games API (Auto-Sync)
+        </button>
+        <button type="button" id="stab-rules" class="stab-btn" data-stab="rules">
+          3. Reglas y Temporada
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1: Edit the 4 Friends -->
+        <div id="spanel-players" class="stab-panel">
+          <div class="player-selector-bar" id="settings-player-tabs"></div>
+          <form id="player-edit-form" class="form-stack"></form>
+        </div>
+
+        <!-- Tab 2: Riot Games API Configuration -->
+        <div id="spanel-api" class="stab-panel" hidden>
+          <form id="api-keys-form" class="form-stack">
+            <div class="info-callout">
+              <strong>Cómo funciona la sincronización automática:</strong>
+              <ul>
+                <li>
+                  <strong>League of Legends + Riot ID:</strong> Usa tu <code>RIOT_API_KEY</code> oficial
+                  (<code>RGAPI-...</code>) desde
+                  <a href="https://developer.riotgames.com" target="_blank" rel="noopener">developer.riotgames.com</a>.
+                  Consulta automáticamente PUUID, rango SoloQ, LP, victorias/derrotas y últimas partidas clasificatorias.
+                </li>
+                <li>
+                  <strong>Valorant Competitivo:</strong> Las claves personales de Riot no exponen el MMR de Valorant.
+                  Para sincronizar rango, RR y partidas de Valorant automáticamente con el mismo Riot ID, puedes añadir
+                  opcionalmente una clave gratuita de HenrikDev (<code>HDEV-...</code>).
+                </li>
+              </ul>
+            </div>
+
+            <label class="field-label">
+              <span>Riot Games API Key (<code>RGAPI-...</code>)</span>
+              <input
+                type="password"
+                id="input-riot-key"
+                class="input-control mono"
+                placeholder="RGAPI-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                autocomplete="off"
+              />
+              <small class="field-hint" id="riot-key-current-hint">Estado: Sin configurar</small>
+            </label>
+
+            <label class="field-label">
+              <span>HenrikDev Valorant API Key Opcional (<code>HDEV-...</code>)</span>
+              <input
+                type="password"
+                id="input-henrik-key"
+                class="input-control mono"
+                placeholder="HDEV-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx (opcional para Valorant)"
+                autocomplete="off"
+              />
+              <small class="field-hint" id="henrik-key-current-hint">Estado: Sin configurar</small>
+            </label>
+
+            <div class="modal-footer">
+              <button type="submit" id="btn-save-api-keys" class="btn btn-primary">
+                Guardar y Verificar Claves API
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 3: Challenge Rules & Reset -->
+        <div id="spanel-rules" class="stab-panel" hidden>
+          <form id="challenge-rules-form" class="form-stack">
+            <div class="form-row-2">
+              <label class="field-label">
+                <span>Nombre del Reto</span>
+                <input type="text" id="rule-name" class="input-control" required />
+              </label>
+              <label class="field-label">
+                <span>Subtítulo</span>
+                <input type="text" id="rule-subtitle" class="input-control" />
+              </label>
+            </div>
+
+            <div class="form-row-3">
+              <label class="field-label">
+                <span>Fecha de Inicio</span>
+                <input type="date" id="rule-start" class="input-control" required />
+              </label>
+              <label class="field-label">
+                <span>Fecha de Cierre</span>
+                <input type="date" id="rule-end" class="input-control" required />
+              </label>
+              <label class="field-label">
+                <span>Auto-Sync API (minutos)</span>
+                <input type="number" id="rule-autosync" class="input-control" min="1" max="60" value="5" />
+              </label>
+            </div>
+
+            <div class="form-row-2">
+              <label class="field-label">
+                <span>Fórmula del Ranking General</span>
+                <select id="rule-scoring" class="input-control">
+                  <option value="combined">Suma Combinada (LP subidos en LoL + RR subidos en Valorant)</option>
+                  <option value="best_game">Mejor Juego (Toma la mayor subida entre LoL o Valorant)</option>
+                </select>
+              </label>
+              <label class="field-label">
+                <span>Premio / Castigo entre los 4</span>
+                <input type="text" id="rule-prize" class="input-control" placeholder="Ej. Cena gratis para el #1" />
+              </label>
+            </div>
+
+            <div class="danger-zone">
+              <div>
+                <strong>Iniciar Reto desde Día 0 con Rangos Actuales</strong>
+                <p>
+                  Fija el rango actual de los 4 jugadores como su Rango Inicial (0 PTS) y limpia las partidas de demostración.
+                  Ideal justo después de poner sus Riot IDs reales y sincronizar por primera vez.
+                </p>
+              </div>
+              <button type="button" id="btn-reset-day-zero" class="btn btn-danger">
+                Fijar Día 0 y Reiniciar Historial
+              </button>
+            </div>
+
+            <div class="modal-footer">
+              <button type="submit" id="btn-save-rules" class="btn btn-primary">Guardar Reglas</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

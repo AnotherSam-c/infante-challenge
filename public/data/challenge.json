@@ -1,0 +1,577 @@
+{
+  "challenge": {
+    "name": "InfanteChallenge",
+    "subtitle": "Split Entre Amigos · LoL SoloQ & Valorant Competitivo",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "scoringMode": "combined",
+    "autoSyncMinutes": 5,
+    "prizePool": "Cena gratis al #1 · Castigo al #4",
+    "isDemoData": true
+  },
+  "players": [
+    {
+      "id": "p1",
+      "name": "Infante",
+      "riotId": "Infante#LAN",
+      "avatar": "assets/avatar-1.jpg",
+      "color": "#E5B85C",
+      "gamesMode": "both",
+      "lolPlatform": "la1",
+      "valRegion": "latam",
+      "streak": 4,
+      "roleTag": "Mid / Duelista",
+      "lol": {
+        "initial": {
+          "tier": "GOLD",
+          "division": "II",
+          "lp": 24
+        },
+        "current": {
+          "tier": "PLATINUM",
+          "division": "I",
+          "lp": 72
+        },
+        "peak": {
+          "tier": "PLATINUM",
+          "division": "I",
+          "lp": 72
+        },
+        "wins": 28,
+        "losses": 17,
+        "hotStreak": true,
+        "mainChamp": "Sylas"
+      },
+      "val": {
+        "initial": {
+          "tier": "PLATINUM",
+          "division": 1,
+          "rr": 30
+        },
+        "current": {
+          "tier": "PLATINUM",
+          "division": 3,
+          "rr": 94
+        },
+        "peak": {
+          "tier": "PLATINUM",
+          "division": 3,
+          "rr": 94
+        },
+        "wins": 19,
+        "losses": 11,
+        "mainAgent": "Jett"
+      },
+      "lastSyncedAt": null,
+      "syncError": null
+    },
+    {
+      "id": "p2",
+      "name": "Mateo",
+      "riotId": "Mateo#COL",
+      "avatar": "assets/avatar-2.jpg",
+      "color": "#FF4655",
+      "gamesMode": "both",
+      "lolPlatform": "la1",
+      "valRegion": "latam",
+      "streak": 3,
+      "roleTag": "Jungla / Iniciador",
+      "lol": {
+        "initial": {
+          "tier": "PLATINUM",
+          "division": "IV",
+          "lp": 15
+        },
+        "current": {
+          "tier": "PLATINUM",
+          "division": "II",
+          "lp": 87
+        },
+        "peak": {
+          "tier": "PLATINUM",
+          "division": "I",
+          "lp": 12
+        },
+        "wins": 24,
+        "losses": 19,
+        "hotStreak": false,
+        "mainChamp": "Lee Sin"
+      },
+      "val": {
+        "initial": {
+          "tier": "GOLD",
+          "division": 3,
+          "rr": 40
+        },
+        "current": {
+          "tier": "DIAMOND",
+          "division": 1,
+          "rr": 45
+        },
+        "peak": {
+          "tier": "DIAMOND",
+          "division": 1,
+          "rr": 45
+        },
+        "wins": 23,
+        "losses": 12,
+        "mainAgent": "Sova"
+      },
+      "lastSyncedAt": null,
+      "syncError": null
+    },
+    {
+      "id": "p3",
+      "name": "Santi",
+      "riotId": "Santi#BOG",
+      "avatar": "assets/avatar-3.jpg",
+      "color": "#34D399",
+      "gamesMode": "both",
+      "lolPlatform": "la1",
+      "valRegion": "latam",
+      "streak": -2,
+      "roleTag": "ADC / Controlador",
+      "lol": {
+        "initial": {
+          "tier": "SILVER",
+          "division": "I",
+          "lp": 50
+        },
+        "current": {
+          "tier": "GOLD",
+          "division": "III",
+          "lp": 36
+        },
+        "peak": {
+          "tier": "GOLD",
+          "division": "III",
+          "lp": 64
+        },
+        "wins": 21,
+        "losses": 18,
+        "hotStreak": false,
+        "mainChamp": "Kai'Sa"
+      },
+      "val": {
+        "initial": {
+          "tier": "GOLD",
+          "division": 2,
+          "rr": 18
+        },
+        "current": {
+          "tier": "PLATINUM",
+          "division": 1,
+          "rr": 66
+        },
+        "peak": {
+          "tier": "PLATINUM",
+          "division": 1,
+          "rr": 66
+        },
+        "wins": 20,
+        "losses": 14,
+        "mainAgent": "Omen"
+      },
+      "lastSyncedAt": null,
+      "syncError": null
+    },
+    {
+      "id": "p4",
+      "name": "Sebas",
+      "riotId": "Sebas#MED",
+      "avatar": "assets/avatar-4.jpg",
+      "color": "#38BDF8",
+      "gamesMode": "both",
+      "lolPlatform": "la1",
+      "valRegion": "latam",
+      "streak": -1,
+      "roleTag": "Top / Centinela",
+      "lol": {
+        "initial": {
+          "tier": "GOLD",
+          "division": "IV",
+          "lp": 10
+        },
+        "current": {
+          "tier": "GOLD",
+          "division": "III",
+          "lp": 84
+        },
+        "peak": {
+          "tier": "GOLD",
+          "division": "III",
+          "lp": 98
+        },
+        "wins": 19,
+        "losses": 17,
+        "hotStreak": false,
+        "mainChamp": "Aatrox"
+      },
+      "val": {
+        "initial": {
+          "tier": "SILVER",
+          "division": 3,
+          "rr": 55
+        },
+        "current": {
+          "tier": "GOLD",
+          "division": 1,
+          "rr": 65
+        },
+        "peak": {
+          "tier": "GOLD",
+          "division": 1,
+          "rr": 83
+        },
+        "wins": 16,
+        "losses": 15,
+        "mainAgent": "Cypher"
+      },
+      "lastSyncedAt": null,
+      "syncError": null
+    }
+  ],
+  "history": [
+    {
+      "timestamp": "2026-12-01T21:24:46.224Z",
+      "label": "Día 1",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 0,
+          "valDelta": 0
+        },
+        "p2": {
+          "lolDelta": 0,
+          "valDelta": 0
+        },
+        "p3": {
+          "lolDelta": 0,
+          "valDelta": 0
+        },
+        "p4": {
+          "lolDelta": 0,
+          "valDelta": 0
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-02T21:24:46.224Z",
+      "label": "Día 2",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 44,
+          "valDelta": 19
+        },
+        "p2": {
+          "lolDelta": 32,
+          "valDelta": -16
+        },
+        "p3": {
+          "lolDelta": -18,
+          "valDelta": 22
+        },
+        "p4": {
+          "lolDelta": 20,
+          "valDelta": 18
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-03T21:24:46.224Z",
+      "label": "Día 3",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 98,
+          "valDelta": 42
+        },
+        "p2": {
+          "lolDelta": 74,
+          "valDelta": 28
+        },
+        "p3": {
+          "lolDelta": 15,
+          "valDelta": 64
+        },
+        "p4": {
+          "lolDelta": -12,
+          "valDelta": 40
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-04T21:24:46.224Z",
+      "label": "Día 4",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 165,
+          "valDelta": 85
+        },
+        "p2": {
+          "lolDelta": 128,
+          "valDelta": 84
+        },
+        "p3": {
+          "lolDelta": 48,
+          "valDelta": 108
+        },
+        "p4": {
+          "lolDelta": -34,
+          "valDelta": 22
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-05T21:24:46.224Z",
+      "label": "Día 5",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 224,
+          "valDelta": 110
+        },
+        "p2": {
+          "lolDelta": 165,
+          "valDelta": 148
+        },
+        "p3": {
+          "lolDelta": 30,
+          "valDelta": 152
+        },
+        "p4": {
+          "lolDelta": 10,
+          "valDelta": 65
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-06T21:24:46.224Z",
+      "label": "Día 6",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 298,
+          "valDelta": 92
+        },
+        "p2": {
+          "lolDelta": 210,
+          "valDelta": 210
+        },
+        "p3": {
+          "lolDelta": 76,
+          "valDelta": 194
+        },
+        "p4": {
+          "lolDelta": 52,
+          "valDelta": 48
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-07T21:24:46.224Z",
+      "label": "Día 7",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 280,
+          "valDelta": 134
+        },
+        "p2": {
+          "lolDelta": 248,
+          "valDelta": 258
+        },
+        "p3": {
+          "lolDelta": 118,
+          "valDelta": 175
+        },
+        "p4": {
+          "lolDelta": 94,
+          "valDelta": 86
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-08T21:24:46.224Z",
+      "label": "Día 8",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 355,
+          "valDelta": 176
+        },
+        "p2": {
+          "lolDelta": 226,
+          "valDelta": 302
+        },
+        "p3": {
+          "lolDelta": 162,
+          "valDelta": 156
+        },
+        "p4": {
+          "lolDelta": 132,
+          "valDelta": 112
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-09T21:24:46.224Z",
+      "label": "Día 9",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 428,
+          "valDelta": 205
+        },
+        "p2": {
+          "lolDelta": 204,
+          "valDelta": 342
+        },
+        "p3": {
+          "lolDelta": 198,
+          "valDelta": 192
+        },
+        "p4": {
+          "lolDelta": 115,
+          "valDelta": 94
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-10T21:24:46.224Z",
+      "label": "Día 10",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 492,
+          "valDelta": 238
+        },
+        "p2": {
+          "lolDelta": 245,
+          "valDelta": 378
+        },
+        "p3": {
+          "lolDelta": 214,
+          "valDelta": 224
+        },
+        "p4": {
+          "lolDelta": 148,
+          "valDelta": 128
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T21:24:46.224Z",
+      "label": "Hoy",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 548,
+          "valDelta": 264
+        },
+        "p2": {
+          "lolDelta": 272,
+          "valDelta": 405
+        },
+        "p3": {
+          "lolDelta": 186,
+          "valDelta": 248
+        },
+        "p4": {
+          "lolDelta": 174,
+          "valDelta": 110
+        }
+      }
+    }
+  ],
+  "matches": [
+    {
+      "id": "m1",
+      "playerId": "p1",
+      "game": "lol",
+      "character": "Sylas",
+      "win": true,
+      "kda": "11 / 3 / 9",
+      "delta": 25,
+      "detail": "SoloQ · 29m",
+      "timestamp": "2026-12-11T20:56:46.224Z",
+      "source": "demo"
+    },
+    {
+      "id": "m2",
+      "playerId": "p2",
+      "game": "val",
+      "character": "Sova",
+      "win": true,
+      "kda": "22 / 13 / 8",
+      "delta": 21,
+      "detail": "Ascent · 13-8",
+      "timestamp": "2026-12-11T20:30:46.224Z",
+      "source": "demo"
+    },
+    {
+      "id": "m3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Kai'Sa",
+      "win": false,
+      "kda": "6 / 7 / 5",
+      "delta": -18,
+      "detail": "SoloQ · 34m",
+      "timestamp": "2026-12-11T19:49:46.224Z",
+      "source": "demo"
+    },
+    {
+      "id": "m4",
+      "playerId": "p1",
+      "game": "val",
+      "character": "Jett",
+      "win": true,
+      "kda": "26 / 15 / 4",
+      "delta": 23,
+      "detail": "Haven · 13-9",
+      "timestamp": "2026-12-11T19:04:46.224Z",
+      "source": "demo"
+    },
+    {
+      "id": "m5",
+      "playerId": "p4",
+      "game": "val",
+      "character": "Cypher",
+      "win": false,
+      "kda": "14 / 17 / 6",
+      "delta": -16,
+      "detail": "Bind · 10-13",
+      "timestamp": "2026-12-11T17:54:46.224Z",
+      "source": "demo"
+    },
+    {
+      "id": "m6",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Lee Sin",
+      "win": true,
+      "kda": "9 / 2 / 14",
+      "delta": 24,
+      "detail": "SoloQ · 26m",
+      "timestamp": "2026-12-11T16:44:46.224Z",
+      "source": "demo"
+    },
+    {
+      "id": "m7",
+      "playerId": "p3",
+      "game": "val",
+      "character": "Omen",
+      "win": true,
+      "kda": "19 / 12 / 11",
+      "delta": 20,
+      "detail": "Lotus · 13-7",
+      "timestamp": "2026-12-11T15:44:46.224Z",
+      "source": "demo"
+    },
+    {
+      "id": "m8",
+      "playerId": "p4",
+      "game": "lol",
+      "character": "Aatrox",
+      "win": true,
+      "kda": "8 / 4 / 7",
+      "delta": 22,
+      "detail": "SoloQ · 31m",
+      "timestamp": "2026-12-11T14:24:46.224Z",
+      "source": "demo"
+    }
+  ],
+  "lastGlobalSyncAt": null
+}
