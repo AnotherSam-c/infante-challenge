@@ -32,7 +32,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 function getApiKeys() {
   return {
     riotApiKey: (process.env.RIOT_API_KEY || '').trim(),
-    henrikApiKey: (process.env.HENRIK_API_KEY || '').trim()
+    henrikApiKey: (process.env.HENRIK_API_KEY || '').trim(),
+    riotKeyUpdatedAt: (process.env.RIOT_KEY_UPDATED_AT || '').trim() || null
   };
 }
 
@@ -103,8 +104,11 @@ function recordHistorySnapshot(labelOverride = null) {
 }
 
 function buildStatePayload() {
-  const { riotApiKey, henrikApiKey } = getApiKeys();
+  const { riotApiKey, henrikApiKey, riotKeyUpdatedAt } = getApiKeys();
   const scoringMode = db.challenge.scoringMode || 'combined';
+  const riotKeyExpiresAt = riotKeyUpdatedAt
+    ? new Date(new Date(riotKeyUpdatedAt).getTime() + 24 * 60 * 60 * 1000).toISOString()
+    : null;
 
   const enrichedPlayers = db.players.map((p) => ({
     ...p,
@@ -151,6 +155,8 @@ function buildStatePayload() {
     apiStatus: {
       hasRiotKey: Boolean(riotApiKey),
       maskedRiotKey: maskKey(riotApiKey),
+      riotKeyUpdatedAt,
+      riotKeyExpiresAt,
       hasHenrikKey: Boolean(henrikApiKey),
       maskedHenrikKey: maskKey(henrikApiKey),
       syncInProgress,
@@ -354,7 +360,7 @@ app.post('/api/matches/manual', (req, res) => {
 });
 
 app.post('/api/settings/keys', async (req, res) => {
-  const { riotApiKey, henrikApiKey } = req.body || {};
+  const { riotApiKey, henrikApiKey, syncNow } = req.body || {};
   const current = getApiKeys();
 
   const nextRiot =
@@ -363,7 +369,9 @@ app.post('/api/settings/keys', async (req, res) => {
     typeof henrikApiKey === 'string' ? henrikApiKey.trim() : current.henrikApiKey;
 
   let verificationMessage = 'Configuración guardada.';
-  if (nextRiot && nextRiot !== current.riotApiKey) {
+  let nextUpdatedAt = current.riotKeyUpdatedAt;
+
+  if (typeof riotApiKey === 'string' && riotApiKey.trim()) {
     const check = await verifyRiotApiKey(nextRiot);
     if (!check.valid) {
       return res.status(400).json({
@@ -371,20 +379,29 @@ app.post('/api/settings/keys', async (req, res) => {
         error: check.error
       });
     }
-    verificationMessage = 'Riot API Key verificada correctamente con los servidores de Riot Games.';
+    nextUpdatedAt = new Date().toISOString();
+    verificationMessage = 'Riot API Key del día verificada y activada por 24 horas.';
   }
 
   process.env.RIOT_API_KEY = nextRiot;
   process.env.HENRIK_API_KEY = nextHenrik;
+  if (nextUpdatedAt) process.env.RIOT_KEY_UPDATED_AT = nextUpdatedAt;
 
   const lines = [];
   if (nextRiot) lines.push(`RIOT_API_KEY=${nextRiot}`);
   if (nextHenrik) lines.push(`HENRIK_API_KEY=${nextHenrik}`);
+  if (nextUpdatedAt) lines.push(`RIOT_KEY_UPDATED_AT=${nextUpdatedAt}`);
   fs.writeFileSync(ENV_LOCAL_PATH, lines.join('\n') + '\n', { mode: 0o600 });
+
+  let syncSummary = null;
+  if (syncNow && (nextRiot || nextHenrik)) {
+    syncSummary = await runSync(null);
+  }
 
   res.json({
     ok: true,
     message: verificationMessage,
+    syncSummary,
     state: buildStatePayload()
   });
 });

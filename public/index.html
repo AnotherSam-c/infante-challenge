@@ -56,10 +56,13 @@
           type="button"
           id="btn-api-status"
           class="api-status-btn"
-          title="Configurar conexión automática con Riot Games API"
+          title="Cambiar o renovar la Riot API Key diaria (24h) en un clic"
         >
           <span class="status-dot" id="api-status-dot"></span>
-          <span id="api-status-label">Verificando API…</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="api-status-label">Cambiar API Key (24h)</span>
         </button>
 
         <button type="button" id="btn-log-match" class="btn btn-secondary">
@@ -485,6 +488,98 @@
             </div>
           </form>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick 1-Click Daily API Key Renewal Modal (24h) -->
+  <div class="modal-backdrop" id="quick-key-modal" hidden>
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="quick-key-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="quick-key-title" class="modal-title">Cambiar Riot API Key Diaria (24h)</h2>
+          <p class="modal-subtitle" id="quick-key-expiry-text">
+            Las claves de desarrollo de Riot caducan cada 24 horas. Renuévala aquí en segundos.
+          </p>
+        </div>
+        <button type="button" class="icon-close-btn" id="btn-close-quick-key" aria-label="Cerrar">
+          ✕
+        </button>
+      </div>
+
+      <!-- Mode A: Direct Server Paste & Sync (Local / Render / Railway) -->
+      <form id="quick-key-form" class="modal-body form-stack">
+        <div class="quick-steps-bar">
+          <a
+            href="https://developer.riotgames.com/"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-secondary"
+            style="width:100%;text-decoration:none"
+          >
+            1. Abrir developer.riotgames.com y copiar nueva RGAPI ↗
+          </a>
+        </div>
+
+        <label class="field-label">
+          <span>2. Pega aquí la nueva clave del día (<code>RGAPI-...</code>)</span>
+          <input
+            type="text"
+            id="quick-riot-key-input"
+            class="input-control mono"
+            placeholder="RGAPI-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+          <small class="field-hint" id="quick-key-active-hint">Clave actual: Sin configurar</small>
+        </label>
+
+        <div class="modal-footer" style="justify-content:space-between">
+          <button type="button" class="btn btn-secondary" id="btn-quick-more-api">
+            Opciones avanzadas (Valorant)
+          </button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-quick-key">
+            Guardar y Sincronizar Ahora
+          </button>
+        </div>
+      </form>
+
+      <!-- Mode B: Direct 1-Click Links when hosted statically on GitHub Pages -->
+      <div id="quick-key-ghpages" class="modal-body form-stack" hidden>
+        <div class="info-callout">
+          En la versión pública de <strong>GitHub Pages</strong>, la clave diaria se guarda cifrada en tu repositorio para que nadie pueda verla en el navegador. Renuévala en 3 clics directos:
+        </div>
+
+        <a
+          href="https://developer.riotgames.com/"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-secondary"
+          style="width:100%;justify-content:flex-start;text-decoration:none"
+        >
+          <span>1. Regenerar y copiar clave de 24h en Riot Portal ↗</span>
+        </a>
+
+        <a
+          href="https://github.com/AnotherSam-c/infante-challenge/settings/secrets/actions/RIOT_API_KEY"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+          style="width:100%;justify-content:flex-start;text-decoration:none"
+        >
+          <span>2. Pegar nueva clave directo en GitHub (RIOT_API_KEY) ↗</span>
+        </a>
+
+        <a
+          href="https://github.com/AnotherSam-c/infante-challenge/actions/workflows/deploy-pages.yml"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-secondary"
+          style="width:100%;justify-content:flex-start;text-decoration:none"
+        >
+          <span>3. Actualizar rangos ahora (Run workflow) ↗</span>
+        </a>
       </div>
     </div>
   </div>

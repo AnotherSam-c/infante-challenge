@@ -7,14 +7,14 @@
     "scoringMode": "combined",
     "autoSyncMinutes": 5,
     "prizePool": "Cena gratis al #1 · Castigo al #4",
-    "isDemoData": true
+    "isDemoData": false
   },
   "players": [
     {
       "id": "p1",
-      "name": "Infante",
-      "riotId": "infante#LAN",
-      "avatar": "assets/avatar-1.jpg",
+      "name": "Rafa",
+      "riotId": "Râfa#LAN",
+      "avatar": "assets/avatar-rafa.jpg",
       "color": "#E5B85C",
       "gamesMode": "both",
       "lolPlatform": "la1",
@@ -62,20 +62,20 @@
         "losses": 11,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2026-12-11T21:25:57.766Z",
+      "lastSyncedAt": "2026-12-11T21:41:19.097Z",
       "syncError": null,
-      "puuid": "SjseJ7ZTCcFhI9ZLJ9ryIayzN5TH3EzoL-fic_hF7tlSArwGZCAJwQHrgWGPL5KSPfqRnQ4-mg3Y7Q"
+      "puuid": "2kUBgut9RSgWw-4eX0QUf3QG7cMjRjluW5WWkqz9ToeTLrA35O3qxhDmq3oVHFsh49dqV8aORNLlIg"
     },
     {
       "id": "p2",
-      "name": "Mateo",
-      "riotId": "Mateo#Col",
-      "avatar": "assets/avatar-2.jpg",
+      "name": "Infante",
+      "riotId": "infante#LAN",
+      "avatar": "assets/avatar-infante.jpg",
       "color": "#FF4655",
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": -3,
+      "streak": 3,
       "roleTag": "Jungla / Iniciador",
       "lol": {
         "initial": {
@@ -96,7 +96,7 @@
         "wins": 24,
         "losses": 19,
         "hotStreak": false,
-        "mainChamp": "Yone"
+        "mainChamp": "Lee Sin"
       },
       "val": {
         "initial": {
@@ -118,20 +118,20 @@
         "losses": 12,
         "mainAgent": "Sova"
       },
-      "lastSyncedAt": "2026-12-11T21:25:58.995Z",
+      "lastSyncedAt": "2026-12-11T21:41:19.597Z",
       "syncError": null,
-      "puuid": "4b47zcrpQx9CgV0AT9JkegLkxOV5lvS1gNjk_nlkq-Z4Jb0oNdYVRd4XLNl1JQJvJYMzlbp1ZO1byg"
+      "puuid": "SjseJ7ZTCcFhI9ZLJ9ryIayzN5TH3EzoL-fic_hF7tlSArwGZCAJwQHrgWGPL5KSPfqRnQ4-mg3Y7Q"
     },
     {
       "id": "p3",
-      "name": "Santi",
-      "riotId": "Santi#BOG",
-      "avatar": "assets/avatar-3.jpg",
+      "name": "Menor",
+      "riotId": "Menor#LAN",
+      "avatar": "assets/avatar-menor.jpg",
       "color": "#34D399",
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": -2,
+      "streak": -3,
       "roleTag": "ADC / Controlador",
       "lol": {
         "initial": {
@@ -141,18 +141,18 @@
         },
         "current": {
           "tier": "GOLD",
-          "division": "III",
-          "lp": 36
+          "division": "IV",
+          "lp": 0
         },
         "peak": {
           "tier": "GOLD",
           "division": "III",
           "lp": 64
         },
-        "wins": 21,
-        "losses": 18,
+        "wins": 18,
+        "losses": 30,
         "hotStreak": false,
-        "mainChamp": "Kai'Sa"
+        "mainChamp": "Leona"
       },
       "val": {
         "initial": {
@@ -174,14 +174,15 @@
         "losses": 14,
         "mainAgent": "Omen"
       },
-      "lastSyncedAt": null,
-      "syncError": "No se encontró la cuenta de Riot \"Santi#BOG\". Verifica el nombre y el #TAG."
+      "lastSyncedAt": "2026-12-11T21:41:20.810Z",
+      "syncError": null,
+      "puuid": "DqrZg1nzttFSRO_VNl0dxoN5AH6v65-ibKtQXrJhS7KhMpXgN4uIFd8hqYpCVqYhbX1vFDaa8VoYVg"
     },
     {
       "id": "p4",
-      "name": "Sebas",
-      "riotId": "Sebas#MED",
-      "avatar": "assets/avatar-4.jpg",
+      "name": "Godie",
+      "riotId": "Godie#LAN",
+      "avatar": "assets/avatar-godie.jpg",
       "color": "#38BDF8",
       "gamesMode": "both",
       "lolPlatform": "la1",
@@ -195,9 +196,9 @@
           "lp": 10
         },
         "current": {
-          "tier": "GOLD",
-          "division": "III",
-          "lp": 84
+          "tier": "UNRANKED",
+          "division": "IV",
+          "lp": 0
         },
         "peak": {
           "tier": "GOLD",
@@ -229,13 +230,14 @@
         "losses": 15,
         "mainAgent": "Cypher"
       },
-      "lastSyncedAt": null,
-      "syncError": "No se encontró la cuenta de Riot \"Sebas#MED\". Verifica el nombre y el #TAG."
+      "lastSyncedAt": "2026-12-11T21:41:21.292Z",
+      "syncError": null,
+      "puuid": "DkmB0kgp9TyvQkfh2rifsoPH52u9PhJaxnxV4AEjxdISl1HBa3SKCpheyYXi_8F_dk-Ku4gbdJxRlA"
     }
   ],
   "history": [
     {
-      "timestamp": "2026-12-01T21:24:46.224Z",
+      "timestamp": "2026-12-01T21:41:18.234Z",
       "label": "Día 1",
       "snapshots": {
         "p1": {
@@ -257,7 +259,7 @@
       }
     },
     {
-      "timestamp": "2026-12-02T21:24:46.224Z",
+      "timestamp": "2026-12-02T21:41:18.234Z",
       "label": "Día 2",
       "snapshots": {
         "p1": {
@@ -279,7 +281,7 @@
       }
     },
     {
-      "timestamp": "2026-12-03T21:24:46.224Z",
+      "timestamp": "2026-12-03T21:41:18.234Z",
       "label": "Día 3",
       "snapshots": {
         "p1": {
@@ -301,7 +303,7 @@
       }
     },
     {
-      "timestamp": "2026-12-04T21:24:46.224Z",
+      "timestamp": "2026-12-04T21:41:18.234Z",
       "label": "Día 4",
       "snapshots": {
         "p1": {
@@ -323,7 +325,7 @@
       }
     },
     {
-      "timestamp": "2026-12-05T21:24:46.224Z",
+      "timestamp": "2026-12-05T21:41:18.234Z",
       "label": "Día 5",
       "snapshots": {
         "p1": {
@@ -345,7 +347,7 @@
       }
     },
     {
-      "timestamp": "2026-12-06T21:24:46.224Z",
+      "timestamp": "2026-12-06T21:41:18.234Z",
       "label": "Día 6",
       "snapshots": {
         "p1": {
@@ -367,7 +369,7 @@
       }
     },
     {
-      "timestamp": "2026-12-07T21:24:46.224Z",
+      "timestamp": "2026-12-07T21:41:18.234Z",
       "label": "Día 7",
       "snapshots": {
         "p1": {
@@ -389,7 +391,7 @@
       }
     },
     {
-      "timestamp": "2026-12-08T21:24:46.224Z",
+      "timestamp": "2026-12-08T21:41:18.234Z",
       "label": "Día 8",
       "snapshots": {
         "p1": {
@@ -411,7 +413,7 @@
       }
     },
     {
-      "timestamp": "2026-12-09T21:24:46.224Z",
+      "timestamp": "2026-12-09T21:41:18.234Z",
       "label": "Día 9",
       "snapshots": {
         "p1": {
@@ -433,7 +435,7 @@
       }
     },
     {
-      "timestamp": "2026-12-10T21:24:46.224Z",
+      "timestamp": "2026-12-10T21:41:18.234Z",
       "label": "Día 10",
       "snapshots": {
         "p1": {
@@ -455,7 +457,7 @@
       }
     },
     {
-      "timestamp": "2026-12-11T21:24:46.224Z",
+      "timestamp": "2026-12-11T21:41:18.234Z",
       "label": "Hoy",
       "snapshots": {
         "p1": {
@@ -477,8 +479,8 @@
       }
     },
     {
-      "timestamp": "2026-12-11T21:25:59.198Z",
-      "label": "09:25 p. m.",
+      "timestamp": "2026-12-11T21:41:21.293Z",
+      "label": "11 de dic",
       "snapshots": {
         "p1": {
           "lolDelta": 0,
@@ -489,11 +491,11 @@
           "valDelta": 405
         },
         "p3": {
-          "lolDelta": 186,
+          "lolDelta": 50,
           "valDelta": 248
         },
         "p4": {
-          "lolDelta": 174,
+          "lolDelta": 0,
           "valDelta": 110
         }
       }
@@ -501,41 +503,41 @@
   ],
   "matches": [
     {
-      "id": "lol_LA1_1751817234_p2",
-      "playerId": "p2",
+      "id": "lol_LA1_1747242822_p3",
+      "playerId": "p3",
       "game": "lol",
-      "character": "Yone",
+      "character": "Leona",
       "win": false,
-      "kda": "5 / 7 / 4",
-      "delta": -272,
+      "kda": "0 / 7 / 11",
+      "delta": -136,
+      "detail": "SoloQ · 32m",
+      "timestamp": "2026-09-08T17:36:28.375Z",
+      "source": "riot_api"
+    },
+    {
+      "id": "lol_LA1_1747239270_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Karma",
+      "win": false,
+      "kda": "1 / 6 / 8",
+      "delta": null,
       "detail": "SoloQ · 28m",
-      "timestamp": "2026-09-28T03:37:41.514Z",
+      "timestamp": "2026-09-08T16:51:05.021Z",
       "source": "riot_api"
     },
     {
-      "id": "lol_LA1_1751805612_p2",
-      "playerId": "p2",
+      "id": "lol_LA1_1745501845_p3",
+      "playerId": "p3",
       "game": "lol",
-      "character": "Sett",
+      "character": "JarvanIV",
       "win": false,
-      "kda": "2 / 1 / 2",
+      "kda": "9 / 6 / 9",
       "delta": null,
-      "detail": "SoloQ · 20m",
-      "timestamp": "2026-09-28T03:03:31.477Z",
-      "source": "riot_api"
-    },
-    {
-      "id": "lol_LA1_1751792913_p2",
-      "playerId": "p2",
-      "game": "lol",
-      "character": "Teemo",
-      "win": false,
-      "kda": "1 / 8 / 1",
-      "delta": null,
-      "detail": "SoloQ · 25m",
-      "timestamp": "2026-09-28T02:38:38.701Z",
+      "detail": "SoloQ · 32m",
+      "timestamp": "2026-09-01T06:05:47.695Z",
       "source": "riot_api"
     }
   ],
-  "lastGlobalSyncAt": "2026-12-11T21:25:59.198Z"
+  "lastGlobalSyncAt": "2026-12-11T21:41:21.292Z"
 }

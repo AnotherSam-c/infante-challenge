@@ -2,10 +2,10 @@
   'use strict';
 
   const AVATAR_PRESETS = [
-    'assets/avatar-1.jpg',
-    'assets/avatar-2.jpg',
-    'assets/avatar-3.jpg',
-    'assets/avatar-4.jpg'
+    'assets/avatar-rafa.jpg',
+    'assets/avatar-infante.jpg',
+    'assets/avatar-menor.jpg',
+    'assets/avatar-godie.jpg'
   ];
 
   const LOL_TIERS = ['IRON', 'BRONZE', 'SILVER', 'GOLD', 'PLATINUM', 'EMERALD', 'DIAMOND', 'MASTER', 'GRANDMASTER', 'CHALLENGER'];
@@ -109,7 +109,7 @@
     const mode = db.challenge.scoringMode || 'combined';
     const enriched = db.players.map((p) => ({
       ...p,
-      avatar: String(p.avatar || 'assets/avatar-1.jpg').replace(/^\//, ''),
+      avatar: String(p.avatar || 'assets/avatar-rafa.jpg').replace(/^\//, ''),
       metrics: clientComputeMetrics(p, mode)
     }));
     const general = [...enriched].sort((a, b) => b.metrics.totalClimb - a.metrics.totalClimb || b.metrics.totalWinrate - a.metrics.totalWinrate);
@@ -403,6 +403,40 @@
     }
   }
 
+  function formatKeyRemaining(expiresIso) {
+    if (!expiresIso) return null;
+    const diffMs = new Date(expiresIso).getTime() - Date.now();
+    if (diffMs <= 0) return { expired: true, text: 'Clave 24h vencida · Cambiar' };
+    const hrs = Math.floor(diffMs / (1000 * 60 * 60));
+    const mins = Math.floor((diffMs / (1000 * 60)) % 60);
+    return { expired: false, text: `API Key (${hrs}h ${String(mins).padStart(2, '0')}m) · Cambiar` };
+  }
+
+  function openQuickKeyModal() {
+    const { apiStatus } = appState;
+    const serverForm = document.getElementById('quick-key-form');
+    const ghPagesBox = document.getElementById('quick-key-ghpages');
+    const expirySubtitle = document.getElementById('quick-key-expiry-text');
+
+    if (apiStatus.isStaticPages) {
+      serverForm.hidden = true;
+      ghPagesBox.hidden = false;
+      expirySubtitle.textContent =
+        'Renueva la clave diaria de 24h de Riot para mantener actualizada la web pública.';
+    } else {
+      serverForm.hidden = false;
+      ghPagesBox.hidden = true;
+      const rem = formatKeyRemaining(apiStatus.riotKeyExpiresAt);
+      document.getElementById('quick-key-active-hint').textContent = apiStatus.hasRiotKey
+        ? `Clave actual: ${apiStatus.maskedRiotKey}${rem ? (rem.expired ? ' (Expirada — pega una nueva)' : ` · Vence en ${rem.text.split('(')[1]?.split(')')[0]}`) : ''}`
+        : 'Clave actual: Sin configurar';
+    }
+    document.getElementById('quick-key-modal').hidden = false;
+    if (!apiStatus.isStaticPages) {
+      setTimeout(() => document.getElementById('quick-riot-key-input')?.focus(), 40);
+    }
+  }
+
   // Render Header & Summary Strip
   function renderHeaderAndSummary() {
     const { challenge, players, leaderboards, apiStatus, lastGlobalSyncAt } = appState;
@@ -418,16 +452,22 @@
     const statusLabel = document.getElementById('api-status-label');
     if (apiStatus.isStaticPages) {
       statusDot.classList.add('connected');
-      statusLabel.textContent = 'GitHub Pages · Sync por Actions';
-    } else if (apiStatus.hasRiotKey && apiStatus.hasHenrikKey) {
-      statusDot.classList.add('connected');
-      statusLabel.textContent = `Riot + Valorant API activas (${apiStatus.autoSyncMinutes}m)`;
+      statusLabel.textContent = 'Cambiar API Key (24h)';
     } else if (apiStatus.hasRiotKey) {
-      statusDot.classList.add('connected');
-      statusLabel.textContent = `Riot API conectada (${apiStatus.autoSyncMinutes}m)`;
+      const rem = formatKeyRemaining(apiStatus.riotKeyExpiresAt);
+      if (rem && rem.expired) {
+        statusDot.classList.remove('connected');
+        statusLabel.textContent = rem.text;
+      } else if (rem) {
+        statusDot.classList.add('connected');
+        statusLabel.textContent = rem.text;
+      } else {
+        statusDot.classList.add('connected');
+        statusLabel.textContent = 'API Key Activa · Cambiar';
+      }
     } else {
       statusDot.classList.remove('connected');
-      statusLabel.textContent = 'Conectar Riot API Key';
+      statusLabel.textContent = 'Pegar API Key (24h)';
     }
 
     document.getElementById('last-sync-label').textContent = lastGlobalSyncAt
@@ -1454,8 +1494,42 @@
 
     // Header Modals Open/Close
     document.getElementById('btn-open-settings').addEventListener('click', () => openSettingsModal('players'));
-    document.getElementById('btn-api-status').addEventListener('click', () => openSettingsModal('api'));
+    document.getElementById('btn-api-status').addEventListener('click', openQuickKeyModal);
     document.getElementById('btn-log-match').addEventListener('click', openManualMatchModal);
+
+    document.getElementById('btn-close-quick-key').onclick = () => {
+      document.getElementById('quick-key-modal').hidden = true;
+    };
+    document.getElementById('btn-quick-more-api').onclick = () => {
+      document.getElementById('quick-key-modal').hidden = true;
+      openSettingsModal('api');
+    };
+    document.getElementById('quick-key-form').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const input = document.getElementById('quick-riot-key-input');
+      const riotVal = input.value.trim();
+      if (!riotVal) return;
+
+      const submitBtn = document.getElementById('btn-submit-quick-key');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Verificando y sincronizando…';
+      try {
+        const res = await apiRequest('/api/settings/keys', {
+          method: 'POST',
+          body: JSON.stringify({ riotApiKey: riotVal, syncNow: true })
+        });
+        appState = res.state;
+        input.value = '';
+        document.getElementById('quick-key-modal').hidden = true;
+        renderAll();
+        showToast('¡API Key diaria actualizada y perfiles sincronizados!', 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Guardar y Sincronizar Ahora';
+      }
+    });
 
     document.getElementById('btn-close-player-modal').onclick = () => {
       document.getElementById('player-modal').hidden = true;
@@ -1471,7 +1545,7 @@
     };
 
     // Close modals when clicking backdrop
-    ['player-modal', 'settings-modal', 'match-modal'].forEach((id) => {
+    ['player-modal', 'settings-modal', 'match-modal', 'quick-key-modal'].forEach((id) => {
       const backdrop = document.getElementById(id);
       backdrop.addEventListener('click', (ev) => {
         if (ev.target === backdrop) backdrop.hidden = true;
