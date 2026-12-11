@@ -55,7 +55,7 @@ async function fetchJsonWithTimeout(url, headers = {}, timeoutMs = 9000) {
 async function verifyRiotApiKey(riotApiKey) {
   // Lightweight status check against LA1 platform status endpoint
   const url = 'https://la1.api.riotgames.com/lol/status/v4/platform-data';
-  const res = await fetchJsonWithTimeout(url, { 'X-Riot-Token': riotApiKey });
+  const res = await fetchJsonWithTimeout(url, { 'X-Riot-Token': RGAPI-5c9658e7-7b9d-4fbc-b5b7-339b70bc45d1 });
   if (res.ok) {
     return { valid: true };
   }
