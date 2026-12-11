@@ -378,7 +378,7 @@ async function runSync(targetPlayerId = null) {
 
     for (const player of targets) {
       const prevMetrics = computePlayerMetrics(player, db.challenge.scoringMode);
-      const outcome = await syncPlayerFromOpgg(player);
+      const outcome = await syncPlayerFromOpgg(player, { startDate: db.challenge.startDate });
       const nextMetrics = computePlayerMetrics(player, db.challenge.scoringMode);
 
       if (Array.isArray(outcome.discoveredMatches)) {

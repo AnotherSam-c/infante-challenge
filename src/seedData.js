@@ -41,7 +41,7 @@ function createSeedData() {
     challenge: {
       name: 'InfanteChallenge',
       subtitle: 'Split Entre Amigos · LoL SoloQ & Valorant Competitivo',
-      startDate: '2026-12-01',
+      startDate: '2026-11-27',
       endDate: '2026-12-31',
       scoringMode: 'combined', // 'combined' | 'best_game'
       autoSyncMinutes: 5,

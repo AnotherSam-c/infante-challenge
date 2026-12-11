@@ -348,7 +348,7 @@ async function getValLookupTables() {
   return { agents: valAgentsCache, maps: valMapsCache };
 }
 
-async function syncPlayerFromOpgg(player) {
+async function syncPlayerFromOpgg(player, options = {}) {
   const parsed = parseRiotId(player.riotId);
   if (!parsed) {
     return {
@@ -362,12 +362,15 @@ async function syncPlayerFromOpgg(player) {
   const opggRegion = PLATFORM_TO_OPGG_REGION[platform] || 'LAN';
   const playsLol = player.gamesMode === 'both' || player.gamesMode === 'lol';
   const playsVal = player.gamesMode === 'both' || player.gamesMode === 'val';
+  const startMs = options.startDate ? new Date(`${options.startDate}T00:00:00Z`).getTime() : 0;
 
   const updates = {
     lolUpdated: false,
     valUpdated: false,
     warnings: [],
-    discoveredMatches: []
+    discoveredMatches: [],
+    lolHistoryPoints: [],
+    valHistoryPoints: []
   };
 
   // 1. League of Legends via OP.GG MCP
@@ -377,7 +380,7 @@ async function syncPlayerFromOpgg(player) {
       tag_line: tagLine,
       region: opggRegion,
       desired_output_fields: [
-        'data.summoner.{game_name,tagline,level,puuid,updated_at}',
+        'data.summoner.{game_name,tagline,level,puuid,updated_at,lp_histories}',
         'data.summoner.league_stats[].tier_info.{division,lp,tier}',
         'data.summoner.league_stats[].{game_type,win,lose,is_hot_streak,updated_at}',
         'data.summoner.most_champions.champion_stats[].{champion_name,play,win,lose}'
@@ -390,6 +393,23 @@ async function syncPlayerFromOpgg(player) {
       if (summoner.game_name && summoner.tagline) {
         player.riotId = `${summoner.game_name}#${summoner.tagline}`;
       }
+
+      // Extract real OP.GG LP history points within the challenge window
+      const rawLpHist = Array.isArray(summoner.lp_histories) ? summoner.lp_histories : [];
+      const parsedLpHist = rawLpHist
+        .filter((h) => h?.tier_info?.tier && h?.created_at)
+        .map((h) => ({
+          timestamp: new Date(h.created_at).toISOString(),
+          rank: {
+            tier: String(h.tier_info.tier).toUpperCase(),
+            division: NUM_TO_LOL_DIV[h.tier_info.division] || 'IV',
+            lp: Number(h.tier_info.lp || 0)
+          }
+        }))
+        .filter((h) => !startMs || new Date(h.timestamp).getTime() >= startMs)
+        .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+
+      updates.lolHistoryPoints = parsedLpHist;
 
       const leagueStats = Array.isArray(summoner.league_stats) ? summoner.league_stats : [];
       const soloQ = leagueStats.find((s) => String(s.game_type || '').toUpperCase() === 'SOLORANKED');
@@ -405,15 +425,19 @@ async function syncPlayerFromOpgg(player) {
         player.lol.losses = Number(soloQ.lose || 0);
         player.lol.hotStreak = Boolean(soloQ.is_hot_streak);
 
-        // Lock baseline automatically on first real ranked sync if UNRANKED
+        // Lock baseline automatically on first real ranked sync:
+        // prefer the earliest OP.GG lp_histories snapshot inside the challenge window
         if (!player.lol.initial || player.lol.initial.tier === 'UNRANKED') {
-          player.lol.initial = { ...newCurrent };
+          player.lol.initial = parsedLpHist.length > 0 ? { ...parsedLpHist[0].rank } : { ...newCurrent };
         }
 
-        const currentPts = lolToPoints(newCurrent);
-        const peakPts = lolToPoints(player.lol.peak);
-        if (currentPts !== null && (peakPts === null || currentPts > peakPts)) {
-          player.lol.peak = { ...newCurrent };
+        // Compute peak across current rank + lp_histories
+        for (const candidate of [...parsedLpHist.map((h) => h.rank), newCurrent]) {
+          const pts = lolToPoints(candidate);
+          const peakPts = lolToPoints(player.lol.peak);
+          if (pts !== null && (peakPts === null || pts > peakPts)) {
+            player.lol.peak = { ...candidate };
+          }
         }
         updates.lolUpdated = true;
       } else {
@@ -430,12 +454,12 @@ async function syncPlayerFromOpgg(player) {
         player.lol.mainChamp = champStats[0].champion_name;
       }
 
-      // Recent SoloQ matches from OP.GG MCP
+      // Recent SoloQ matches from OP.GG MCP (up to 20)
       const matchesRes = await callOpggTool('lol_list_summoner_matches', {
         game_name: gameName,
         tag_line: tagLine,
         region: opggRegion,
-        limit: 10,
+        limit: 20,
         desired_output_fields: [
           'data.game_history[].{created_at,game_length_second,game_type,id}',
           'data.game_history[].participants[].summoner.{game_name,tagline}',
@@ -510,29 +534,48 @@ async function syncPlayerFromOpgg(player) {
     });
 
     if (valRes.ok && Array.isArray(valRes.data) && valRes.data.length > 0) {
-      const compMatches = valRes.data.filter(
-        (m) => String(m.queueId || '').toLowerCase() === 'competitive'
-      );
+      const compMatches = valRes.data.filter((m) => {
+        if (String(m.queueId || '').toLowerCase() !== 'competitive') return false;
+        if (startMs && m.gameStartDateTime && new Date(m.gameStartDateTime).getTime() < startMs) return false;
+        return true;
+      });
 
       if (compMatches.length > 0) {
         const { agents, maps } = await getValLookupTables();
         const latest = compMatches[0];
-        const tierMapped = VAL_TIER_ID_MAP[Number(latest.tierId)];
+        const oldest = compMatches[compMatches.length - 1];
+        const latestTier = VAL_TIER_ID_MAP[Number(latest.tierId)];
+        const oldestTier = VAL_TIER_ID_MAP[Number(oldest.tierId)] || latestTier;
 
-        if (tierMapped) {
+        // Build chronological Valorant tier points for chart
+        updates.valHistoryPoints = [...compMatches]
+          .reverse()
+          .filter((m) => VAL_TIER_ID_MAP[Number(m.tierId)] && m.gameStartDateTime)
+          .map((m) => ({
+            timestamp: new Date(m.gameStartDateTime).toISOString(),
+            rank: { ...VAL_TIER_ID_MAP[Number(m.tierId)], rr: 0 }
+          }));
+
+        if (latestTier) {
           const newValCurrent = {
-            tier: tierMapped.tier,
-            division: tierMapped.division,
+            tier: latestTier.tier,
+            division: latestTier.division,
             rr: Number(player.val?.current?.rr || 0)
           };
           player.val.current = newValCurrent;
           if (!player.val.initial || player.val.initial.tier === 'UNRANKED') {
-            player.val.initial = { ...newValCurrent };
+            player.val.initial = {
+              tier: oldestTier.tier,
+              division: oldestTier.division,
+              rr: 0
+            };
           }
-          const curValPts = valToPoints(newValCurrent);
-          const peakValPts = valToPoints(player.val.peak);
-          if (curValPts !== null && (peakValPts === null || curValPts > peakValPts)) {
-            player.val.peak = { ...newValCurrent };
+          for (const candidate of [...updates.valHistoryPoints.map((h) => h.rank), newValCurrent]) {
+            const pts = valToPoints(candidate);
+            const peakPts = valToPoints(player.val.peak);
+            if (pts !== null && (peakPts === null || pts > peakPts)) {
+              player.val.peak = { ...candidate };
+            }
           }
         }
 
