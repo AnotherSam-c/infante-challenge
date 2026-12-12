@@ -62,7 +62,7 @@
         "losses": 2,
         "mainAgent": "Fade"
       },
-      "lastSyncedAt": "2026-12-11T22:18:34.464Z",
+      "lastSyncedAt": "2026-12-12T11:22:01.360Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -79,7 +79,7 @@
       "lolPlatform": "la1",
       "valRegion": "latam",
       "streak": 2,
-      "roleTag": "Jungla / Iniciador",
+      "roleTag": "Mid / Centinela",
       "lol": {
         "initial": {
           "tier": "DIAMOND",
@@ -121,7 +121,7 @@
         "losses": 8,
         "mainAgent": "Chamber"
       },
-      "lastSyncedAt": "2026-12-11T22:18:37.919Z",
+      "lastSyncedAt": "2026-12-12T11:22:04.384Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -135,7 +135,7 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": -1,
+      "streak": 2,
       "roleTag": "ADC / Controlador",
       "lol": {
         "initial": {
@@ -145,15 +145,15 @@
         },
         "current": {
           "tier": "GOLD",
-          "division": "II",
-          "lp": 71
+          "division": "I",
+          "lp": 12
         },
         "peak": {
           "tier": "GOLD",
-          "division": "II",
-          "lp": 71
+          "division": "I",
+          "lp": 12
         },
-        "wins": 312,
+        "wins": 314,
         "losses": 303,
         "hotStreak": false,
         "mainChamp": "Ekko"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2026-12-11T22:18:40.877Z",
+      "lastSyncedAt": "2026-12-12T11:22:07.099Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -192,7 +192,7 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": -1,
+      "streak": 2,
       "roleTag": "Top / Centinela",
       "lol": {
         "initial": {
@@ -203,17 +203,17 @@
         "current": {
           "tier": "BRONZE",
           "division": "I",
-          "lp": 0
+          "lp": 13
         },
         "peak": {
           "tier": "BRONZE",
           "division": "I",
-          "lp": 0
+          "lp": 13
         },
-        "wins": 11,
-        "losses": 11,
+        "wins": 12,
+        "losses": 13,
         "hotStreak": false,
-        "mainChamp": "Volibear"
+        "mainChamp": "Kai'Sa"
       },
       "val": {
         "initial": {
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-11T22:18:43.684Z",
+      "lastSyncedAt": "2026-12-12T11:22:10.005Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -441,9 +441,43 @@
           "valDelta": 0
         }
       }
+    },
+    {
+      "timestamp": "2026-12-12T11:22:10.006Z",
+      "label": "12 de dic",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 0,
+          "valDelta": 0
+        },
+        "p2": {
+          "lolDelta": 119,
+          "valDelta": -100
+        },
+        "p3": {
+          "lolDelta": 204,
+          "valDelta": 0
+        },
+        "p4": {
+          "lolDelta": 13,
+          "valDelta": 0
+        }
+      }
     }
   ],
   "matches": [
+    {
+      "id": "lol_opgg_YyfXz-4rKZ5TcK_mnrVBBFgPQ8DpLPpLf_kypeODJ0A=_p4",
+      "playerId": "p4",
+      "game": "lol",
+      "character": "Jinx",
+      "win": false,
+      "kda": "4 / 3 / 0",
+      "delta": null,
+      "detail": "SoloQ · 14m",
+      "timestamp": "2026-12-11T22:18:08.000Z",
+      "source": "opgg_mcp"
+    },
     {
       "id": "lol_opgg_YyfXz-4rKZ46VRSRu4-qWCebiYJmRAatFL-2K-N6crc=_p4",
       "playerId": "p4",
@@ -721,18 +755,6 @@
       "source": "opgg_mcp"
     },
     {
-      "id": "lol_opgg_YyfXz-4rKZ5TO_XFCLamRdzjTFePNq6cySmZL-e0tFw=_p2",
-      "playerId": "p2",
-      "game": "lol",
-      "character": "Darius",
-      "win": true,
-      "kda": "7 / 6 / 6",
-      "delta": null,
-      "detail": "SoloQ · 27m",
-      "timestamp": "2026-12-11T03:17:31.000Z",
-      "source": "opgg_mcp"
-    },
-    {
       "id": "val_opgg_28787f9c-6333-406f-926f-0654bb18319a_p1",
       "playerId": "p1",
       "game": "val",
@@ -790,6 +812,18 @@
       "delta": null,
       "detail": "Sunset · 13-10",
       "timestamp": "2026-12-07T23:09:26.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ5TO_XFCLamRdzjTFePNq6cySmZL-e0tFw=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Darius",
+      "win": true,
+      "kda": "7 / 6 / 6",
+      "delta": null,
+      "detail": "SoloQ · 27m",
+      "timestamp": "2026-12-11T03:17:31.000Z",
       "source": "opgg_mcp"
     },
     {
@@ -874,42 +908,6 @@
       "delta": null,
       "detail": "SoloQ · 32m",
       "timestamp": "2026-12-10T02:18:21.000Z",
-      "source": "opgg_mcp"
-    },
-    {
-      "id": "lol_opgg_YyfXz-4rKZ5ia-WXqo6x06GAsWXyec0NnhiF6bLebw8=_p2",
-      "playerId": "p2",
-      "game": "lol",
-      "character": "Pyke",
-      "win": true,
-      "kda": "16 / 8 / 12",
-      "delta": null,
-      "detail": "SoloQ · 30m",
-      "timestamp": "2026-12-10T01:27:37.000Z",
-      "source": "opgg_mcp"
-    },
-    {
-      "id": "lol_opgg_YyfXz-4rKZ4UQH5XqoNfyKS1Gu5u50NXVq3RixmAnuI=_p2",
-      "playerId": "p2",
-      "game": "lol",
-      "character": "Pyke",
-      "win": true,
-      "kda": "9 / 3 / 5",
-      "delta": null,
-      "detail": "SoloQ · 27m",
-      "timestamp": "2026-12-10T00:50:36.000Z",
-      "source": "opgg_mcp"
-    },
-    {
-      "id": "lol_opgg_YyfXz-4rKZ5_lsCsq8c6iJKAiAUehF6mB_oxyEw6NSE=_p2",
-      "playerId": "p2",
-      "game": "lol",
-      "character": "Pyke",
-      "win": true,
-      "kda": "14 / 9 / 3",
-      "delta": null,
-      "detail": "SoloQ · 32m",
-      "timestamp": "2026-12-10T00:15:20.000Z",
       "source": "opgg_mcp"
     },
     {
@@ -1033,6 +1031,30 @@
       "source": "opgg_mcp"
     },
     {
+      "id": "lol_opgg_YyfXz-4rKZ6-Go0PJIOZcKTQP59vblahB1TW4_dobmw=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Ekko",
+      "win": true,
+      "kda": "8 / 13 / 9",
+      "delta": null,
+      "detail": "SoloQ · 52m",
+      "timestamp": "2026-12-12T07:10:59.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ7NhOLrVwNcZVSwtetWYQGJiqjkMQAzqG4=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Ekko",
+      "win": true,
+      "kda": "12 / 4 / 11",
+      "delta": null,
+      "detail": "SoloQ · 36m",
+      "timestamp": "2026-12-12T06:00:54.000Z",
+      "source": "opgg_mcp"
+    },
+    {
       "id": "lol_opgg_YyfXz-4rKZ736USoxeCJyPuRFxVuPxZZWbm6EJ_WxSI=_p3",
       "playerId": "p3",
       "game": "lol",
@@ -1102,78 +1124,6 @@
       "delta": null,
       "detail": "SoloQ · 30m",
       "timestamp": "2026-12-09T01:05:34.000Z",
-      "source": "opgg_mcp"
-    },
-    {
-      "id": "lol_opgg_YyfXz-4rKZ7JGtQ-DYvr1tEm1c6DaY0lLW3O_Qm_JuY=_p3",
-      "playerId": "p3",
-      "game": "lol",
-      "character": "Ekko",
-      "win": false,
-      "kda": "7 / 6 / 5",
-      "delta": null,
-      "detail": "SoloQ · 28m",
-      "timestamp": "2026-12-09T00:14:20.000Z",
-      "source": "opgg_mcp"
-    },
-    {
-      "id": "lol_opgg_YyfXz-4rKZ7SRkx1wYS5jDw0cRTi3ttj5j5soPbVqH4=_p3",
-      "playerId": "p3",
-      "game": "lol",
-      "character": "Ekko",
-      "win": true,
-      "kda": "8 / 4 / 7",
-      "delta": null,
-      "detail": "SoloQ · 33m",
-      "timestamp": "2026-12-08T23:14:31.000Z",
-      "source": "opgg_mcp"
-    },
-    {
-      "id": "lol_opgg_YyfXz-4rKZ4GsGGedp0t-ErguBTduDyIsWDAhXV10zA=_p3",
-      "playerId": "p3",
-      "game": "lol",
-      "character": "Ekko",
-      "win": true,
-      "kda": "17 / 8 / 11",
-      "delta": null,
-      "detail": "SoloQ · 39m",
-      "timestamp": "2026-12-08T20:46:27.000Z",
-      "source": "opgg_mcp"
-    },
-    {
-      "id": "lol_opgg_YyfXz-4rKZ6Mj1qKX2KTtcQ-QqsogRlfzJ95SOUUR50=_p3",
-      "playerId": "p3",
-      "game": "lol",
-      "character": "Ekko",
-      "win": false,
-      "kda": "6 / 6 / 4",
-      "delta": null,
-      "detail": "SoloQ · 29m",
-      "timestamp": "2026-12-08T08:00:26.000Z",
-      "source": "opgg_mcp"
-    },
-    {
-      "id": "lol_opgg_YyfXz-4rKZ7wKs8P1J5oS5yUD68CpSjEJGRV0C77OUw=_p3",
-      "playerId": "p3",
-      "game": "lol",
-      "character": "Ekko",
-      "win": true,
-      "kda": "10 / 4 / 17",
-      "delta": null,
-      "detail": "SoloQ · 31m",
-      "timestamp": "2026-12-08T07:12:43.000Z",
-      "source": "opgg_mcp"
-    },
-    {
-      "id": "lol_opgg_YyfXz-4rKZ4ejnlO53EOprkn_JWkSpRfNr0ldn1Ozfg=_p3",
-      "playerId": "p3",
-      "game": "lol",
-      "character": "Ekko",
-      "win": false,
-      "kda": "5 / 3 / 8",
-      "delta": null,
-      "detail": "SoloQ · 32m",
-      "timestamp": "2026-12-08T06:29:13.000Z",
       "source": "opgg_mcp"
     },
     {
@@ -1297,6 +1247,42 @@
       "source": "opgg_mcp"
     },
     {
+      "id": "lol_opgg_YyfXz-4rKZ6h7SLv7pEcn0EwgPuv5ZftzEyHIDkUce0=_p4",
+      "playerId": "p4",
+      "game": "lol",
+      "character": "Kai'Sa",
+      "win": true,
+      "kda": "8 / 3 / 5",
+      "delta": null,
+      "detail": "SoloQ · 28m",
+      "timestamp": "2026-12-12T04:55:09.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ56rQ1JBN6qJXCpkEPEnf_tOswToYRVjv8=_p4",
+      "playerId": "p4",
+      "game": "lol",
+      "character": "Jinx",
+      "win": true,
+      "kda": "18 / 7 / 9",
+      "delta": null,
+      "detail": "SoloQ · 32m",
+      "timestamp": "2026-12-11T23:19:56.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ5qrfRPqA-bCjnJ0NtbJaMMw4CXppk_OEU=_p4",
+      "playerId": "p4",
+      "game": "lol",
+      "character": "Jinx",
+      "win": false,
+      "kda": "0 / 5 / 6",
+      "delta": null,
+      "detail": "SoloQ · 16m",
+      "timestamp": "2026-12-11T22:40:49.000Z",
+      "source": "opgg_mcp"
+    },
+    {
       "id": "lol_opgg_YyfXz-4rKZ4l-Hn7NI0FaNN_4xA0TP6jyJKk5qmJ7zE=_p4",
       "playerId": "p4",
       "game": "lol",
@@ -1331,86 +1317,14 @@
       "detail": "SoloQ · 6m",
       "timestamp": "2026-12-08T22:44:09.000Z",
       "source": "opgg_mcp"
-    },
-    {
-      "id": "lol_opgg_YyfXz-4rKZ7ruaxXWt57AkNsy2HdyZ92Gwh76MH6mrc=_p4",
-      "playerId": "p4",
-      "game": "lol",
-      "character": "Malphite",
-      "win": true,
-      "kda": "8 / 9 / 10",
-      "delta": null,
-      "detail": "SoloQ · 33m",
-      "timestamp": "2026-12-08T18:09:02.000Z",
-      "source": "opgg_mcp"
-    },
-    {
-      "id": "lol_opgg_YyfXz-4rKZ6b1QRwhs5cAClD_eu7Qrz6xDtLw0Qa4xw=_p4",
-      "playerId": "p4",
-      "game": "lol",
-      "character": "Cho'Gath",
-      "win": false,
-      "kda": "4 / 8 / 6",
-      "delta": null,
-      "detail": "SoloQ · 22m",
-      "timestamp": "2026-12-08T05:55:31.000Z",
-      "source": "opgg_mcp"
-    },
-    {
-      "id": "lol_opgg_YyfXz-4rKZ5MmBPQ0JFZDxCwxTyL6YEGhdTk1bLn67I=_p4",
-      "playerId": "p4",
-      "game": "lol",
-      "character": "Wukong",
-      "win": false,
-      "kda": "1 / 6 / 3",
-      "delta": null,
-      "detail": "SoloQ · 27m",
-      "timestamp": "2026-12-08T05:19:51.000Z",
-      "source": "opgg_mcp"
-    },
-    {
-      "id": "lol_opgg_YyfXz-4rKZ79w0syjgGYTMoGdt6yqRqCzXYiU7aV2q4=_p4",
-      "playerId": "p4",
-      "game": "lol",
-      "character": "Wukong",
-      "win": true,
-      "kda": "10 / 6 / 10",
-      "delta": null,
-      "detail": "SoloQ · 31m",
-      "timestamp": "2026-12-08T00:48:37.000Z",
-      "source": "opgg_mcp"
-    },
-    {
-      "id": "lol_opgg_YyfXz-4rKZ7KxRTNBM0pfH35qqcEbFco_IzeHfDIDXw=_p4",
-      "playerId": "p4",
-      "game": "lol",
-      "character": "Nasus",
-      "win": false,
-      "kda": "1 / 2 / 0",
-      "delta": null,
-      "detail": "SoloQ · 25m",
-      "timestamp": "2026-12-07T04:24:02.000Z",
-      "source": "opgg_mcp"
-    },
-    {
-      "id": "lol_opgg_YyfXz-4rKZ6UACZmHQi7ZFiQhjgJELVGgZzKabnAadE=_p4",
-      "playerId": "p4",
-      "game": "lol",
-      "character": "Nasus",
-      "win": true,
-      "kda": "1 / 0 / 1",
-      "delta": null,
-      "detail": "SoloQ · 12m",
-      "timestamp": "2026-12-07T03:52:56.000Z",
-      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2026-12-11T22:18:43.685Z",
+  "lastGlobalSyncAt": "2026-12-12T11:22:10.006Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2026-12-11T22:18:31.804Z",
-    "lastSuccessAt": "2026-12-11T22:18:43.685Z",
+    "lastAttemptAt": "2026-12-12T11:21:54.094Z",
+    "lastSuccessAt": "2026-12-12T11:22:10.006Z",
     "error": null
   }
 }
