@@ -240,11 +240,44 @@
   }
 
   let appState = null;
-  let activeTab = 'general'; // 'general' | 'lol' | 'val'
+  let activeTab = 'general'; // 'general' | 'lol' | 'val' | 'h2h'
   let chartMetric = 'general'; // 'general' | 'lol' | 'val'
   let isolatedPlayerId = null;
   let selectedSettingsPlayerId = 'p1';
+  let h2hLeftId = null;
+  let h2hRightId = null;
   let chartHitPoints = [];
+
+  function computeRecentMatchStats(playerId, matches) {
+    const list = (matches || []).filter((m) => m.playerId === playerId);
+    let wins = 0;
+    let kills = 0;
+    let deaths = 0;
+    let assists = 0;
+    let parsedKda = 0;
+
+    for (const m of list) {
+      if (m.win) wins++;
+      if (typeof m.kda === 'string') {
+        const parts = m.kda.split('/').map((s) => Number(s.trim()));
+        if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
+          kills += parts[0];
+          deaths += parts[1];
+          assists += parts[2];
+          parsedKda++;
+        }
+      }
+    }
+
+    const count = list.length;
+    return {
+      count,
+      wins,
+      losses: count - wins,
+      recentWr: count > 0 ? Math.round((wins / count) * 100) : null,
+      kdaRatio: parsedKda > 0 ? (kills + assists) / Math.max(1, deaths) : null
+    };
+  }
 
   // Helpers
   function escapeHtml(str) {
@@ -575,14 +608,26 @@
     el.textContent = `${days}d ${String(hours).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m`;
   }
 
-  // Render Leaderboard Table (General / LoL / Valorant)
+  // Render Leaderboard Table (General / LoL / Valorant / H2H)
   function renderLeaderboard() {
     const thead = document.getElementById('leaderboard-thead');
     const tbody = document.getElementById('leaderboard-tbody');
     const scoringWrap = document.getElementById('scoring-switch-wrap');
+    const tableScroll = document.getElementById('table-scroll');
+    const h2hView = document.getElementById('h2h-view');
     const byId = Object.fromEntries(appState.players.map((p) => [p.id, p]));
 
     scoringWrap.style.display = activeTab === 'general' ? 'inline-flex' : 'none';
+
+    if (activeTab === 'h2h') {
+      if (tableScroll) tableScroll.hidden = true;
+      if (h2hView) h2hView.hidden = false;
+      renderHeadToHead();
+      return;
+    }
+
+    if (tableScroll) tableScroll.hidden = false;
+    if (h2hView) h2hView.hidden = true;
 
     if (activeTab === 'general') {
       thead.innerHTML = `
@@ -756,6 +801,594 @@
         `;
       })
       .join('');
+  }
+
+  // Automatic Challenge Awards Strip (4 live cards)
+  function renderAwards() {
+    const container = document.getElementById('awards-strip');
+    if (!container || !appState?.players?.length) return;
+
+    const byId = Object.fromEntries(appState.players.map((p) => [p.id, p]));
+    const generalIds = appState.leaderboards.general || appState.players.map((p) => p.id);
+
+    // 1. MVP de Escalada (#1)
+    const mvp = byId[generalIds[0]] || appState.players[0];
+
+    // 2. Mejor KDA Reciente
+    let kdaWinner = null;
+    let bestKdaStats = null;
+    let bestKdaScore = -1;
+    for (const p of appState.players) {
+      const st = computeRecentMatchStats(p.id, appState.matches);
+      if (st.count >= 1 && st.kdaRatio !== null && st.kdaRatio > bestKdaScore) {
+        bestKdaScore = st.kdaRatio;
+        kdaWinner = p;
+        bestKdaStats = st;
+      }
+    }
+    if (!kdaWinner) {
+      kdaWinner = [...appState.players].sort((a, b) => b.metrics.totalWinrate - a.metrics.totalWinrate)[0];
+      bestKdaStats = computeRecentMatchStats(kdaWinner.id, appState.matches);
+    }
+
+    // 3. En Llamas (mejor racha o mejor winrate)
+    let hotWinner = [...appState.players]
+      .filter((p) => Number(p.streak || 0) > 0)
+      .sort((a, b) => Number(b.streak || 0) - Number(a.streak || 0))[0];
+    let hotIsStreak = true;
+    if (!hotWinner) {
+      hotIsStreak = false;
+      hotWinner =
+        [...appState.players]
+          .filter((p) => p.metrics.totalGames > 0)
+          .sort((a, b) => b.metrics.totalWinrate - a.metrics.totalWinrate)[0] || mvp;
+    }
+
+    // 4. Alerta Castigo (#4)
+    const lastId = generalIds[generalIds.length - 1];
+    const thirdId = generalIds[Math.max(0, generalIds.length - 2)];
+    const lastPlayer = byId[lastId] || appState.players[appState.players.length - 1];
+    const thirdPlayer = byId[thirdId] || lastPlayer;
+    const gapToThird = Math.max(0, (thirdPlayer?.metrics?.totalClimb || 0) - (lastPlayer?.metrics?.totalClimb || 0));
+
+    const cards = [
+      {
+        cls: 'award-mvp',
+        player: mvp,
+        kicker: 'MVP de Escalada',
+        stat: formatDelta(mvp.metrics.totalClimb, 'PTS'),
+        sub: `LoL ${formatDelta(mvp.metrics.lolDelta, 'LP')} · Val ${formatDelta(mvp.metrics.valDelta, 'RR')}`
+      },
+      {
+        cls: 'award-kda',
+        player: kdaWinner,
+        kicker: 'Mejor KDA Reciente',
+        stat: bestKdaStats?.kdaRatio !== null ? `${bestKdaStats.kdaRatio.toFixed(2)} KDA` : `${kdaWinner.metrics.totalWinrate}% WR`,
+        sub:
+          bestKdaStats?.count > 0
+            ? `${bestKdaStats.wins}V - ${bestKdaStats.losses}D en ${bestKdaStats.count} recientes`
+            : `${kdaWinner.metrics.totalWins}V - ${kdaWinner.metrics.totalLosses}D globales`
+      },
+      {
+        cls: 'award-hot',
+        player: hotWinner,
+        kicker: hotIsStreak ? 'En Llamas (Racha)' : 'Mejor Winrate',
+        stat: hotIsStreak ? `▲ ${hotWinner.streak}W` : `${hotWinner.metrics.totalWinrate}% WR`,
+        sub: hotIsStreak
+          ? `${hotWinner.lol.mainChamp || hotWinner.val.mainAgent || 'SoloQ'} · ${hotWinner.metrics.totalWinrate}% WR`
+          : `${hotWinner.metrics.totalWins}V - ${hotWinner.metrics.totalLosses}D en total`
+      },
+      {
+        cls: 'award-danger',
+        player: lastPlayer,
+        kicker: 'Alerta Castigo (#4)',
+        stat: gapToThird > 0 ? `-${gapToThird} PTS vs #3` : 'Empatado #3',
+        sub: appState.challenge?.prizePool || 'En zona de castigo'
+      }
+    ];
+
+    container.innerHTML = cards
+      .map(
+        (c) => `
+        <button type="button" class="award-card ${c.cls}" data-award-player="${escapeHtml(c.player.id)}">
+          <img class="award-avatar" src="${escapeHtml(c.player.avatar)}" alt="${escapeHtml(c.player.name)}" />
+          <div class="award-meta">
+            <span class="award-kicker">${escapeHtml(c.kicker)}</span>
+            <div class="award-title">
+              <span>${escapeHtml(c.player.name)}</span>
+              <span class="award-stat">${escapeHtml(c.stat)}</span>
+            </div>
+            <span class="award-sub">${escapeHtml(c.sub)}</span>
+          </div>
+        </button>
+      `
+      )
+      .join('');
+
+    container.querySelectorAll('[data-award-player]').forEach((btn) => {
+      btn.onclick = () => openPlayerModal(btn.dataset.awardPlayer);
+    });
+  }
+
+  // Head-to-Head (1v1) Interactive Comparator
+  function renderHeadToHead() {
+    const container = document.getElementById('h2h-view');
+    if (!container || !appState?.players?.length) return;
+
+    const byId = Object.fromEntries(appState.players.map((p) => [p.id, p]));
+    const generalIds = appState.leaderboards.general || appState.players.map((p) => p.id);
+
+    if (!h2hLeftId || !byId[h2hLeftId]) h2hLeftId = generalIds[0];
+    if (!h2hRightId || !byId[h2hRightId] || h2hRightId === h2hLeftId) {
+      h2hRightId = generalIds.find((id) => id !== h2hLeftId) || generalIds[0];
+    }
+
+    const left = byId[h2hLeftId];
+    const right = byId[h2hRightId];
+    if (!left || !right) return;
+
+    const leftStats = computeRecentMatchStats(left.id, appState.matches);
+    const rightStats = computeRecentMatchStats(right.id, appState.matches);
+
+    const diff = left.metrics.totalClimb - right.metrics.totalClimb;
+    const winsNeeded = Math.max(1, Math.ceil(Math.abs(diff) / 20));
+    let verdictHtml = '';
+    if (diff > 0) {
+      verdictHtml = `<span><strong>${escapeHtml(left.name)}</strong> domina el duelo sobre <strong>${escapeHtml(right.name)}</strong></span><span class="h2h-verdict-gap">+${diff} PTS de ventaja (~${winsNeeded} victoria${winsNeeded === 1 ? '' : 's'} neta${winsNeeded === 1 ? '' : 's'} para empatar)</span>`;
+    } else if (diff < 0) {
+      verdictHtml = `<span><strong>${escapeHtml(right.name)}</strong> domina el duelo sobre <strong>${escapeHtml(left.name)}</strong></span><span class="h2h-verdict-gap">+${Math.abs(diff)} PTS de ventaja (~${winsNeeded} victoria${winsNeeded === 1 ? '' : 's'} neta${winsNeeded === 1 ? '' : 's'} para empatar)</span>`;
+    } else {
+      verdictHtml = `<span><strong>${escapeHtml(left.name)}</strong> y <strong>${escapeHtml(right.name)}</strong> están empatados</span><span class="h2h-verdict-gap">0 PTS de diferencia · La próxima partida define</span>`;
+    }
+
+    const buildOptions = (selectedId) =>
+      appState.players
+        .map(
+          (p) =>
+            `<option value="${escapeHtml(p.id)}" ${p.id === selectedId ? 'selected' : ''}>${escapeHtml(p.name)} (${escapeHtml(p.riotId)})</option>`
+        )
+        .join('');
+
+    const buildDuelCard = (p, isLeading) => {
+      const m = p.metrics;
+      return `
+        <div class="h2h-card ${isLeading ? 'leading' : ''}">
+          <div class="h2h-card-head">
+            <div class="h2h-player-id">
+              <img class="h2h-avatar" src="${escapeHtml(p.avatar)}" alt="${escapeHtml(p.name)}" style="border-color:${escapeHtml(p.color)}" />
+              <div>
+                <div class="h2h-player-name">
+                  <span>${escapeHtml(p.name)}</span>
+                  ${isLeading ? '<span class="h2h-leader-tag">Arriba</span>' : ''}
+                </div>
+                <div class="riot-tag">${escapeHtml(p.riotId)} · ${escapeHtml(p.roleTag || 'Competidor')}</div>
+              </div>
+            </div>
+            <span class="delta-pill ${deltaClass(m.totalClimb)}">${formatDelta(m.totalClimb, 'PTS')}</span>
+          </div>
+
+          <div class="h2h-ranks-grid">
+            <div class="h2h-rank-row">
+              <div class="rank-cell">
+                ${renderRankSvg(p.lol.current?.tier, 'lol', p.lol.current?.division)}
+                <div class="rank-details">
+                  <span class="rank-current" style="color:${tierAccentColor(p.lol.current?.tier)}">${escapeHtml(m.lolCurrentLabel)}</span>
+                  <span class="rank-from">LoL Inicio: ${escapeHtml(m.lolInitialLabel)}</span>
+                </div>
+              </div>
+              <strong class="${deltaClass(m.lolDelta)} mono">${formatDelta(m.lolDelta, 'LP')}</strong>
+            </div>
+
+            <div class="h2h-rank-row">
+              <div class="rank-cell">
+                ${renderRankSvg(p.val.current?.tier, 'val', p.val.current?.division)}
+                <div class="rank-details">
+                  <span class="rank-current" style="color:${tierAccentColor(p.val.current?.tier)}">${escapeHtml(m.valCurrentLabel)}</span>
+                  <span class="rank-from">Val Inicio: ${escapeHtml(m.valInitialLabel)}</span>
+                </div>
+              </div>
+              <strong class="${deltaClass(m.valDelta)} mono">${formatDelta(m.valDelta, 'RR')}</strong>
+            </div>
+          </div>
+        </div>
+      `;
+    };
+
+    const barMetrics = [
+      {
+        title: 'Subida Total (PTS)',
+        a: left.metrics.totalClimb,
+        b: right.metrics.totalClimb,
+        fmtA: formatDelta(left.metrics.totalClimb, 'PTS'),
+        fmtB: formatDelta(right.metrics.totalClimb, 'PTS')
+      },
+      {
+        title: 'Subida LoL (LP)',
+        a: left.metrics.lolDelta,
+        b: right.metrics.lolDelta,
+        fmtA: formatDelta(left.metrics.lolDelta, 'LP'),
+        fmtB: formatDelta(right.metrics.lolDelta, 'LP')
+      },
+      {
+        title: 'Subida Valorant (RR)',
+        a: left.metrics.valDelta,
+        b: right.metrics.valDelta,
+        fmtA: formatDelta(left.metrics.valDelta, 'RR'),
+        fmtB: formatDelta(right.metrics.valDelta, 'RR')
+      },
+      {
+        title: 'Winrate Combinado',
+        a: left.metrics.totalWinrate,
+        b: right.metrics.totalWinrate,
+        fmtA: `${left.metrics.totalWinrate}% (${left.metrics.totalGames}P)`,
+        fmtB: `${right.metrics.totalWinrate}% (${right.metrics.totalGames}P)`
+      },
+      {
+        title: 'KDA Reciente',
+        a: leftStats.kdaRatio ?? 0,
+        b: rightStats.kdaRatio ?? 0,
+        fmtA: leftStats.kdaRatio !== null ? `${leftStats.kdaRatio.toFixed(2)}` : '—',
+        fmtB: rightStats.kdaRatio !== null ? `${rightStats.kdaRatio.toFixed(2)}` : '—'
+      }
+    ];
+
+    const barsHtml = barMetrics
+      .map((row) => {
+        const minV = Math.min(row.a, row.b);
+        const offset = minV < 0 ? Math.abs(minV) + 10 : 0;
+        const adjA = Math.max(0, row.a + offset);
+        const adjB = Math.max(0, row.b + offset);
+        const sum = adjA + adjB;
+        let pctA = sum > 0 ? Math.round((adjA / sum) * 100) : 50;
+        pctA = Math.max(12, Math.min(88, pctA));
+        const pctB = 100 - pctA;
+
+        return `
+          <div class="h2h-bar-row">
+            <div class="h2h-bar-labels">
+              <span class="h2h-bar-val-left">${escapeHtml(row.fmtA)}</span>
+              <span class="h2h-bar-title">${escapeHtml(row.title)}</span>
+              <span class="h2h-bar-val-right">${escapeHtml(row.fmtB)}</span>
+            </div>
+            <div class="h2h-bar-track">
+              <div class="h2h-bar-fill-left" style="width:${pctA}%;background:${escapeHtml(left.color)}"></div>
+              <div class="h2h-bar-fill-right" style="width:${pctB}%;background:${escapeHtml(right.color)}"></div>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    container.innerHTML = `
+      <div class="h2h-controls">
+        <div class="h2h-select-wrap">
+          <select id="h2h-select-left" class="input-control" aria-label="Primer competidor">
+            ${buildOptions(left.id)}
+          </select>
+        </div>
+        <span class="h2h-vs-badge">VS</span>
+        <div class="h2h-select-wrap">
+          <select id="h2h-select-right" class="input-control" aria-label="Segundo competidor">
+            ${buildOptions(right.id)}
+          </select>
+        </div>
+        <button type="button" id="h2h-swap-btn" class="btn btn-secondary h2h-swap-btn" title="Intercambiar lados">
+          ⇄ Invertir
+        </button>
+      </div>
+
+      <div class="h2h-verdict">${verdictHtml}</div>
+
+      <div class="h2h-arena">
+        ${buildDuelCard(left, diff > 0)}
+        ${buildDuelCard(right, diff < 0)}
+      </div>
+
+      <div class="h2h-bars">${barsHtml}</div>
+    `;
+
+    document.getElementById('h2h-select-left').addEventListener('change', (ev) => {
+      const val = ev.target.value;
+      if (val === h2hRightId) h2hRightId = h2hLeftId;
+      h2hLeftId = val;
+      renderHeadToHead();
+    });
+
+    document.getElementById('h2h-select-right').addEventListener('change', (ev) => {
+      const val = ev.target.value;
+      if (val === h2hLeftId) h2hLeftId = h2hRightId;
+      h2hRightId = val;
+      renderHeadToHead();
+    });
+
+    document.getElementById('h2h-swap-btn').addEventListener('click', () => {
+      const tmp = h2hLeftId;
+      h2hLeftId = h2hRightId;
+      h2hRightId = tmp;
+      renderHeadToHead();
+    });
+  }
+
+  // Export High-Resolution Shareable PNG Card (Same-origin assets only -> CORS-safe toBlob)
+  function loadImageSafe(src) {
+    return new Promise((resolve) => {
+      if (!src) return resolve(null);
+      const img = new Image();
+      const timer = setTimeout(() => resolve(null), 3500);
+      img.onload = () => {
+        clearTimeout(timer);
+        resolve(img);
+      };
+      img.onerror = () => {
+        clearTimeout(timer);
+        resolve(null);
+      };
+      img.src = src;
+    });
+  }
+
+  function drawRoundedRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  async function exportShareCardPng() {
+    if (!appState?.players?.length) return;
+
+    const btn = document.getElementById('btn-share-card');
+    if (btn) btn.disabled = true;
+
+    try {
+      const W = 1200;
+      const H = 675;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Dark esports background
+      ctx.fillStyle = '#0c1018';
+      ctx.fillRect(0, 0, W, H);
+
+      const goldGlow = ctx.createRadialGradient(140, 80, 10, 140, 80, 460);
+      goldGlow.addColorStop(0, 'rgba(200, 155, 60, 0.19)');
+      goldGlow.addColorStop(1, 'rgba(200, 155, 60, 0)');
+      ctx.fillStyle = goldGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      const crimsonGlow = ctx.createRadialGradient(1060, 610, 10, 1060, 610, 440);
+      crimsonGlow.addColorStop(0, 'rgba(235, 58, 76, 0.16)');
+      crimsonGlow.addColorStop(1, 'rgba(235, 58, 76, 0)');
+      ctx.fillStyle = crimsonGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Load local same-origin images (emblem + 4 avatars)
+      const [emblemImg, ...avatarImgs] = await Promise.all([
+        loadImageSafe('assets/emblem.jpg'),
+        ...appState.players.map((p) => loadImageSafe(p.avatar))
+      ]);
+      const avatarMap = {};
+      appState.players.forEach((p, idx) => {
+        avatarMap[p.id] = avatarImgs[idx];
+      });
+
+      // Header
+      if (emblemImg) {
+        ctx.save();
+        drawRoundedRectPath(ctx, 48, 36, 58, 58, 12);
+        ctx.clip();
+        ctx.drawImage(emblemImg, 48, 36, 58, 58);
+        ctx.restore();
+        drawRoundedRectPath(ctx, 48, 36, 58, 58, 12);
+        ctx.strokeStyle = 'rgba(200, 155, 60, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#f5f2eb';
+      ctx.font = '700 32px "Space Grotesk", system-ui, sans-serif';
+      ctx.fillText(appState.challenge?.name || 'InfanteChallenge', 124, 62);
+
+      ctx.fillStyle = '#9ea7b8';
+      ctx.font = '500 15px "Inter", system-ui, sans-serif';
+      ctx.fillText(appState.challenge?.subtitle || 'SoloQ LoL & Valorant Competitivo', 124, 86);
+
+      // Right pill: prize + countdown
+      const countdownEl = document.getElementById('stat-countdown');
+      const prizeText = `${countdownEl?.textContent || ''} · ${appState.challenge?.prizePool || ''}`.replace(/^ · /, '');
+      ctx.font = '600 14px "JetBrains Mono", monospace';
+      const pillW = Math.min(480, ctx.measureText(prizeText).width + 32);
+      drawRoundedRectPath(ctx, W - 48 - pillW, 44, pillW, 40, 20);
+      ctx.fillStyle = 'rgba(200, 155, 60, 0.14)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(200, 155, 60, 0.42)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = '#f0cb75';
+      ctx.textAlign = 'center';
+      ctx.fillText(prizeText, W - 48 - pillW / 2, 69);
+      ctx.textAlign = 'left';
+
+      // Player Leaderboard Rows (#1 -> #4)
+      const byId = Object.fromEntries(appState.players.map((p) => [p.id, p]));
+      const ordered = (appState.leaderboards.general || appState.players.map((p) => p.id)).map((id) => byId[id]);
+
+      const startY = 122;
+      const rowH = 114;
+      const gapY = 14;
+
+      ordered.forEach((p, idx) => {
+        const y = startY + idx * (rowH + gapY);
+        const m = p.metrics;
+        const pos = idx + 1;
+
+        drawRoundedRectPath(ctx, 48, y, W - 96, rowH, 16);
+        ctx.fillStyle = pos === 1 ? 'rgba(30, 35, 48, 0.96)' : 'rgba(20, 25, 35, 0.94)';
+        ctx.fill();
+        ctx.strokeStyle =
+          pos === 1
+            ? 'rgba(240, 203, 117, 0.52)'
+            : pos === ordered.length
+              ? 'rgba(235, 58, 76, 0.40)'
+              : 'rgba(220, 230, 255, 0.11)';
+        ctx.lineWidth = pos === 1 ? 2 : 1.2;
+        ctx.stroke();
+
+        // Rank position #1..#4
+        ctx.font = '700 28px "Space Grotesk", system-ui, sans-serif';
+        ctx.fillStyle = pos === 1 ? '#f5cf6e' : pos === 2 ? '#c4d8e8' : pos === 3 ? '#d28a5c' : '#f87171';
+        ctx.fillText(`#${pos}`, 74, y + 66);
+
+        // Circular avatar
+        const avX = 144;
+        const avY = y + 23;
+        const avSize = 68;
+        const avImg = avatarMap[p.id];
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(avX + avSize / 2, avY + avSize / 2, avSize / 2, 0, Math.PI * 2);
+        ctx.clip();
+        if (avImg) {
+          ctx.drawImage(avImg, avX, avY, avSize, avSize);
+        } else {
+          ctx.fillStyle = '#252c3b';
+          ctx.fillRect(avX, avY, avSize, avSize);
+        }
+        ctx.restore();
+        ctx.beginPath();
+        ctx.arc(avX + avSize / 2, avY + avSize / 2, avSize / 2, 0, Math.PI * 2);
+        ctx.strokeStyle = p.color || '#c89b3c';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Name & Riot ID & Tag
+        ctx.fillStyle = '#f5f2eb';
+        ctx.font = '700 23px "Space Grotesk", system-ui, sans-serif';
+        ctx.fillText(p.name, 232, y + 48);
+        const nameW = ctx.measureText(p.name).width;
+
+        if (pos === 1 || pos === ordered.length) {
+          const badgeTxt = pos === 1 ? 'LÍDER #1' : 'CASTIGO #4';
+          const bx = 244 + nameW;
+          ctx.font = '700 11px "Inter", system-ui, sans-serif';
+          const bw = ctx.measureText(badgeTxt).width + 16;
+          drawRoundedRectPath(ctx, bx, y + 31, bw, 21, 10);
+          ctx.fillStyle = pos === 1 ? 'rgba(245, 207, 110, 0.16)' : 'rgba(248, 113, 113, 0.16)';
+          ctx.fill();
+          ctx.fillStyle = pos === 1 ? '#f5cf6e' : '#f87171';
+          ctx.fillText(badgeTxt, bx + 8, y + 45);
+        }
+
+        ctx.fillStyle = '#8b95a9';
+        ctx.font = '500 13px "JetBrains Mono", monospace';
+        ctx.fillText(`${p.riotId} · ${p.roleTag || 'Competidor'}`, 232, y + 73);
+
+        // LoL Rank block
+        const lolColor = tierAccentColor(p.lol.current?.tier);
+        ctx.fillStyle = '#7c869b';
+        ctx.font = '700 11px "Inter", system-ui, sans-serif';
+        ctx.fillText('LOL SOLOQ', 530, y + 36);
+        ctx.beginPath();
+        ctx.arc(536, y + 54, 5, 0, Math.PI * 2);
+        ctx.fillStyle = lolColor;
+        ctx.fill();
+        ctx.fillStyle = lolColor;
+        ctx.font = '700 17px "Space Grotesk", system-ui, sans-serif';
+        ctx.fillText(m.lolCurrentLabel, 548, y + 60);
+        ctx.fillStyle = m.lolDelta > 0 ? '#4ade80' : m.lolDelta < 0 ? '#f87171' : '#8b95a9';
+        ctx.font = '600 13px "JetBrains Mono", monospace';
+        ctx.fillText(formatDelta(m.lolDelta, 'LP'), 530, y + 83);
+
+        // Valorant Rank block
+        const valColor = tierAccentColor(p.val.current?.tier);
+        ctx.fillStyle = '#7c869b';
+        ctx.font = '700 11px "Inter", system-ui, sans-serif';
+        ctx.fillText('VALORANT', 785, y + 36);
+        ctx.beginPath();
+        ctx.arc(791, y + 54, 5, 0, Math.PI * 2);
+        ctx.fillStyle = valColor;
+        ctx.fill();
+        ctx.fillStyle = valColor;
+        ctx.font = '700 17px "Space Grotesk", system-ui, sans-serif';
+        ctx.fillText(m.valCurrentLabel, 803, y + 60);
+        ctx.fillStyle = m.valDelta > 0 ? '#4ade80' : m.valDelta < 0 ? '#f87171' : '#8b95a9';
+        ctx.font = '600 13px "JetBrains Mono", monospace';
+        ctx.fillText(formatDelta(m.valDelta, 'RR'), 785, y + 83);
+
+        // Right-aligned Total Climb pill
+        const totalStr = formatDelta(m.totalClimb, 'PTS');
+        drawRoundedRectPath(ctx, W - 210, y + 29, 138, 56, 12);
+        ctx.fillStyle =
+          m.totalClimb > 0
+            ? 'rgba(52, 211, 153, 0.14)'
+            : m.totalClimb < 0
+              ? 'rgba(248, 113, 113, 0.14)'
+              : 'rgba(139, 149, 169, 0.10)';
+        ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = m.totalClimb > 0 ? '#4ade80' : m.totalClimb < 0 ? '#f87171' : '#cbd5e1';
+        ctx.font = '700 21px "JetBrains Mono", monospace';
+        ctx.fillText(totalStr, W - 141, y + 65);
+        ctx.textAlign = 'left';
+      });
+
+      // Footer
+      ctx.fillStyle = '#6f7a8e';
+      ctx.font = '500 13px "JetBrains Mono", monospace';
+      const nowStr = new Date().toLocaleDateString('es-CO', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      ctx.fillText(`Sincronizado vía OP.GG MCP · ${nowStr}`, 48, H - 24);
+      ctx.textAlign = 'right';
+      ctx.fillText('anothersam-c.github.io/infante-challenge', W - 48, H - 24);
+      ctx.textAlign = 'left';
+
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('No se pudo generar la imagen PNG.');
+
+      // Download PNG
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'InfanteChallenge-ranking.png';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      // Try copying to clipboard for instant paste in WhatsApp/Discord
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+
+      showToast(
+        copied
+          ? '¡Imagen PNG descargada y copiada al portapapeles! Lista para pegar en Discord o WhatsApp.'
+          : '¡Imagen PNG descargada (InfanteChallenge-ranking.png)! Lista para compartir.',
+        'success'
+      );
+    } catch (err) {
+      showToast(`No se pudo generar el PNG: ${err.message}`, 'error');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   }
 
   // Interactive Multi-Line Progression Chart on Canvas
@@ -1434,6 +2067,7 @@
     if (!appState) return;
     renderHeaderAndSummary();
     renderLeaderboard();
+    renderAwards();
     renderChartLegend();
     drawClimbChart();
     renderMatchesFeed();
@@ -1449,13 +2083,15 @@
           b.classList.toggle('active', b === btn);
           b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
         });
-        // Sync chart metric automatically with active tab
-        chartMetric = activeTab;
-        document.querySelectorAll('[data-metric]').forEach((pill) => {
-          pill.classList.toggle('active', pill.dataset.metric === chartMetric);
-        });
+        // Sync chart metric only when tab matches a chart series (general / lol / val)
+        if (['general', 'lol', 'val'].includes(activeTab)) {
+          chartMetric = activeTab;
+          document.querySelectorAll('[data-metric]').forEach((pill) => {
+            pill.classList.toggle('active', pill.dataset.metric === chartMetric);
+          });
+          drawClimbChart();
+        }
         renderLeaderboard();
-        drawClimbChart();
       });
     });
 
@@ -1682,7 +2318,8 @@
       triggerOpggSync(ev.currentTarget);
     });
 
-    // Header Modals Open/Close
+    // Header Modals Open/Close & PNG Share
+    document.getElementById('btn-share-card').addEventListener('click', exportShareCardPng);
     document.getElementById('btn-open-settings').addEventListener('click', () => openSettingsModal('players'));
     document.getElementById('btn-api-status').addEventListener('click', openQuickKeyModal);
     document.getElementById('btn-log-match').addEventListener('click', openManualMatchModal);

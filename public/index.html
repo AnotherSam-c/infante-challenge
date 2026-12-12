@@ -65,6 +65,14 @@
           <span id="api-status-label">OP.GG MCP Activo</span>
         </button>
 
+        <button type="button" id="btn-share-card" class="btn btn-secondary" title="Generar imagen PNG con el ranking para compartir en Discord o WhatsApp">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+          <span>Compartir PNG</span>
+        </button>
+
         <button type="button" id="btn-log-match" class="btn btn-secondary">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 5v14M5 12h14" stroke-linecap="round" />
@@ -153,6 +161,16 @@
               <span class="game-dot dot-val"></span>
               Valorant
             </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-h2h"
+              aria-selected="false"
+              class="tab-btn tab-h2h"
+              data-tab="h2h"
+            >
+              Cara a Cara (1v1)
+            </button>
           </div>
 
           <div class="toolbar-meta">
@@ -183,13 +201,18 @@
 
         <h2 id="leaderboard-heading" class="sr-only">Tabla de posiciones de InfanteChallenge</h2>
 
-        <div class="table-scroll">
+        <div class="table-scroll" id="table-scroll">
           <table class="leaderboard-table" id="leaderboard-table">
             <thead id="leaderboard-thead"></thead>
             <tbody id="leaderboard-tbody"></tbody>
           </table>
         </div>
+
+        <div id="h2h-view" class="h2h-view" hidden></div>
       </section>
+
+      <!-- Automatic Challenge Awards Strip -->
+      <section class="awards-strip" id="awards-strip" aria-label="Premios del Reto"></section>
 
       <!-- Lower Split: Progression Chart + Live Match Activity -->
       <div class="lower-grid">
@@ -272,7 +295,7 @@
       </div>
       <form id="manual-match-form" class="modal-body form-stack">
         <p class="helper-note">
-          Útil para anotar una partida al instante o actualizar RR de Valorant si solo usas clave personal de Riot.
+          Útil para anotar una partida al instante o ajustar RR de Valorant manualmente.
         </p>
         <div class="form-row-2">
           <label class="field-label">
@@ -349,7 +372,7 @@
       <div class="modal-header">
         <div>
           <h2 id="settings-modal-title" class="modal-title">Configuración de InfanteChallenge</h2>
-          <p class="modal-subtitle">Personaliza los 4 amigos, conecta la API de Riot Games y ajusta las reglas</p>
+          <p class="modal-subtitle">Personaliza los 4 amigos, revisa OP.GG MCP y ajusta las reglas</p>
         </div>
         <button type="button" class="icon-close-btn" id="btn-close-settings-modal" aria-label="Cerrar configuración">
           ✕
@@ -519,7 +542,7 @@
         <div id="gh-token-configured-box" hidden class="form-stack">
           <div class="stat-kv-row">
             <span>Botón «Sincronizar OP.GG»</span>
-            <strong style="color:var(--green-bright)">Activo para todos ✓</strong>
+            <strong style="color:var(--emerald)">Activo para todos ✓</strong>
           </div>
           <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap">
             <button type="button" class="btn btn-secondary" id="btn-clear-gh-token">
