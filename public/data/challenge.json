@@ -58,11 +58,11 @@
           "division": 1,
           "rr": 0
         },
-        "wins": 3,
-        "losses": 2,
+        "wins": 1,
+        "losses": 3,
         "mainAgent": "Fade"
       },
-      "lastSyncedAt": "2026-12-15T05:27:24.651Z",
+      "lastSyncedAt": "2026-12-16T01:27:04.693Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -121,7 +121,7 @@
         "losses": 8,
         "mainAgent": "Chamber"
       },
-      "lastSyncedAt": "2026-12-15T05:27:27.948Z",
+      "lastSyncedAt": "2026-12-16T01:27:07.505Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2026-12-15T05:27:31.525Z",
+      "lastSyncedAt": "2026-12-16T01:27:10.755Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-15T05:27:35.253Z",
+      "lastSyncedAt": "2026-12-16T01:27:13.640Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -1503,14 +1503,26 @@
       "detail": "SoloQ · 38m",
       "timestamp": "2026-12-14T20:00:47.000Z",
       "source": "opgg_mcp"
+    },
+    {
+      "id": "val_opgg_96042d88-2085-4afd-b71f-412aa3489b6c_p1",
+      "playerId": "p1",
+      "game": "val",
+      "character": "Fade",
+      "win": false,
+      "kda": "13 / 19 / 7",
+      "delta": null,
+      "detail": "Bind · 7-13",
+      "timestamp": "2026-12-08T16:57:11.000Z",
+      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2026-12-15T05:27:35.253Z",
+  "lastGlobalSyncAt": "2026-12-16T01:27:13.640Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2026-12-15T05:27:21.548Z",
-    "lastSuccessAt": "2026-12-15T05:27:35.253Z",
+    "lastAttemptAt": "2026-12-16T01:27:01.561Z",
+    "lastSuccessAt": "2026-12-16T01:27:13.640Z",
     "error": null
   }
 }
