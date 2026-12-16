@@ -62,7 +62,7 @@
         "losses": 3,
         "mainAgent": "Fade"
       },
-      "lastSyncedAt": "2026-12-16T12:43:37.805Z",
+      "lastSyncedAt": "2026-12-16T21:28:56.733Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -78,7 +78,7 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": 2,
+      "streak": -1,
       "roleTag": "Mid / Centinela",
       "lol": {
         "initial": {
@@ -97,9 +97,9 @@
           "lp": 6
         },
         "wins": 350,
-        "losses": 344,
+        "losses": 345,
         "hotStreak": false,
-        "mainChamp": "Pyke"
+        "mainChamp": "Sylas"
       },
       "val": {
         "initial": {
@@ -121,7 +121,7 @@
         "losses": 8,
         "mainAgent": "Chamber"
       },
-      "lastSyncedAt": "2026-12-16T12:43:41.421Z",
+      "lastSyncedAt": "2026-12-16T21:29:00.171Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2026-12-16T12:43:44.684Z",
+      "lastSyncedAt": "2026-12-16T21:29:03.207Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-16T12:43:47.980Z",
+      "lastSyncedAt": "2026-12-16T21:29:06.114Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -1515,14 +1515,26 @@
       "detail": "Bind · 7-13",
       "timestamp": "2026-12-08T16:57:11.000Z",
       "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ6yD8gNgKRaAUK4NzUPAPthhM35PA-fuXc=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Sylas",
+      "win": false,
+      "kda": "2 / 3 / 0",
+      "delta": null,
+      "detail": "SoloQ · 11m",
+      "timestamp": "2026-12-16T21:09:42.000Z",
+      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2026-12-16T12:43:47.980Z",
+  "lastGlobalSyncAt": "2026-12-16T21:29:06.114Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2026-12-16T12:43:33.038Z",
-    "lastSuccessAt": "2026-12-16T12:43:47.980Z",
+    "lastAttemptAt": "2026-12-16T21:28:52.577Z",
+    "lastSuccessAt": "2026-12-16T21:29:06.114Z",
     "error": null
   }
 }
