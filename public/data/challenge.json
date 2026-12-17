@@ -62,7 +62,7 @@
         "losses": 3,
         "mainAgent": "Fade"
       },
-      "lastSyncedAt": "2026-12-17T07:57:34.124Z",
+      "lastSyncedAt": "2026-12-17T14:53:08.894Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -121,7 +121,7 @@
         "losses": 8,
         "mainAgent": "Chamber"
       },
-      "lastSyncedAt": "2026-12-17T07:57:37.821Z",
+      "lastSyncedAt": "2026-12-17T14:53:12.245Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2026-12-17T07:57:40.795Z",
+      "lastSyncedAt": "2026-12-17T14:53:16.023Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -192,7 +192,7 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": -2,
+      "streak": -3,
       "roleTag": "Top / Centinela",
       "lol": {
         "initial": {
@@ -203,7 +203,7 @@
         "current": {
           "tier": "BRONZE",
           "division": "I",
-          "lp": 27
+          "lp": 12
         },
         "peak": {
           "tier": "BRONZE",
@@ -211,9 +211,9 @@
           "lp": 27
         },
         "wins": 13,
-        "losses": 14,
+        "losses": 16,
         "hotStreak": false,
-        "mainChamp": "Jinx"
+        "mainChamp": "Lissandra"
       },
       "val": {
         "initial": {
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-17T07:57:43.460Z",
+      "lastSyncedAt": "2026-12-17T14:53:18.764Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -548,6 +548,28 @@
         },
         "p4": {
           "lolDelta": 27,
+          "valDelta": 0
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-17T14:53:18.764Z",
+      "label": "17 de dic",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 0,
+          "valDelta": 0
+        },
+        "p2": {
+          "lolDelta": 149,
+          "valDelta": -100
+        },
+        "p3": {
+          "lolDelta": 317,
+          "valDelta": 0
+        },
+        "p4": {
+          "lolDelta": 12,
           "valDelta": 0
         }
       }
@@ -1597,14 +1619,26 @@
       "detail": "SoloQ · 28m",
       "timestamp": "2026-12-17T02:36:17.000Z",
       "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ5CUholX-v2icPU3O8DiiCfS0smgEkPWZo=_p4",
+      "playerId": "p4",
+      "game": "lol",
+      "character": "Lissandra",
+      "win": false,
+      "kda": "4 / 6 / 6",
+      "delta": -15,
+      "detail": "SoloQ · 31m",
+      "timestamp": "2026-12-17T06:44:28.000Z",
+      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2026-12-17T07:57:43.461Z",
+  "lastGlobalSyncAt": "2026-12-17T14:53:18.764Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2026-12-17T07:57:31.486Z",
-    "lastSuccessAt": "2026-12-17T07:57:43.461Z",
+    "lastAttemptAt": "2026-12-17T14:53:06.140Z",
+    "lastSuccessAt": "2026-12-17T14:53:18.764Z",
     "error": null
   }
 }
