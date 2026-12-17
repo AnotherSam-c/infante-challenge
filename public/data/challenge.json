@@ -62,7 +62,7 @@
         "losses": 3,
         "mainAgent": "Fade"
       },
-      "lastSyncedAt": "2026-12-16T21:28:56.733Z",
+      "lastSyncedAt": "2026-12-17T01:52:57.025Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -78,7 +78,7 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": -1,
+      "streak": 1,
       "roleTag": "Mid / Centinela",
       "lol": {
         "initial": {
@@ -89,17 +89,17 @@
         "current": {
           "tier": "MASTER",
           "division": "I",
-          "lp": 6
+          "lp": 36
         },
         "peak": {
           "tier": "MASTER",
           "division": "I",
-          "lp": 6
+          "lp": 36
         },
-        "wins": 350,
-        "losses": 345,
+        "wins": 352,
+        "losses": 346,
         "hotStreak": false,
-        "mainChamp": "Sylas"
+        "mainChamp": "Pyke"
       },
       "val": {
         "initial": {
@@ -121,7 +121,7 @@
         "losses": 8,
         "mainAgent": "Chamber"
       },
-      "lastSyncedAt": "2026-12-16T21:29:00.171Z",
+      "lastSyncedAt": "2026-12-17T01:53:00.333Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2026-12-16T21:29:03.207Z",
+      "lastSyncedAt": "2026-12-17T01:53:03.066Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-16T21:29:06.114Z",
+      "lastSyncedAt": "2026-12-17T01:53:06.153Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -518,6 +518,28 @@
         },
         "p2": {
           "lolDelta": 119,
+          "valDelta": -100
+        },
+        "p3": {
+          "lolDelta": 317,
+          "valDelta": 0
+        },
+        "p4": {
+          "lolDelta": 27,
+          "valDelta": 0
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-17T01:53:06.154Z",
+      "label": "17 de dic",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 0,
+          "valDelta": 0
+        },
+        "p2": {
+          "lolDelta": 149,
           "valDelta": -100
         },
         "p3": {
@@ -1527,14 +1549,50 @@
       "detail": "SoloQ · 11m",
       "timestamp": "2026-12-16T21:09:42.000Z",
       "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ6IIpbqeW7DbfLBjICThccNSCtaTtWrmv4=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Pyke",
+      "win": true,
+      "kda": "7 / 4 / 2",
+      "delta": null,
+      "detail": "SoloQ · 20m",
+      "timestamp": "2026-12-16T22:44:22.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ6eEtRusv2RfH9oScCkWcSDJPJnOvtUBm0=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Ezreal",
+      "win": false,
+      "kda": "2 / 10 / 2",
+      "delta": null,
+      "detail": "SoloQ · 25m",
+      "timestamp": "2026-12-16T22:09:58.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ5M6HRIF8BxbzmJ-bVYcoS4AKptq7E37uw=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Gangplank",
+      "win": true,
+      "kda": "4 / 2 / 2",
+      "delta": null,
+      "detail": "SoloQ · 13m",
+      "timestamp": "2026-12-16T21:29:00.000Z",
+      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2026-12-16T21:29:06.114Z",
+  "lastGlobalSyncAt": "2026-12-17T01:53:06.153Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2026-12-16T21:28:52.577Z",
-    "lastSuccessAt": "2026-12-16T21:29:06.114Z",
+    "lastAttemptAt": "2026-12-17T01:52:53.909Z",
+    "lastSuccessAt": "2026-12-17T01:53:06.153Z",
     "error": null
   }
 }
