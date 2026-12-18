@@ -62,7 +62,7 @@
         "losses": 3,
         "mainAgent": "Clove"
       },
-      "lastSyncedAt": "2026-12-18T14:35:24.895Z",
+      "lastSyncedAt": "2026-12-18T19:24:38.323Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -121,7 +121,7 @@
         "losses": 8,
         "mainAgent": "Chamber"
       },
-      "lastSyncedAt": "2026-12-18T14:35:27.125Z",
+      "lastSyncedAt": "2026-12-18T19:24:39.624Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2026-12-18T14:35:29.866Z",
+      "lastSyncedAt": "2026-12-18T19:24:41.610Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-18T14:35:32.641Z",
+      "lastSyncedAt": "2026-12-18T19:24:43.065Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -1819,14 +1819,26 @@
       "detail": "SoloQ · 32m",
       "timestamp": "2026-12-17T23:20:12.000Z",
       "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ7I0ba4uFZzkh3atz3h8E-VBCqpnkRwn-A=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Pyke",
+      "win": false,
+      "kda": "8 / 13 / 5",
+      "delta": null,
+      "detail": "SoloQ · 39m",
+      "timestamp": "2026-12-18T04:10:23.000Z",
+      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2026-12-18T14:35:32.641Z",
+  "lastGlobalSyncAt": "2026-12-18T19:24:43.066Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2026-12-18T14:35:22.691Z",
-    "lastSuccessAt": "2026-12-18T14:35:32.641Z",
+    "lastAttemptAt": "2026-12-18T19:24:36.621Z",
+    "lastSuccessAt": "2026-12-18T19:24:43.066Z",
     "error": null
   }
 }
