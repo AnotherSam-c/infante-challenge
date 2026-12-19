@@ -62,7 +62,7 @@
         "losses": 3,
         "mainAgent": "Clove"
       },
-      "lastSyncedAt": "2026-12-19T20:47:04.091Z",
+      "lastSyncedAt": "2026-12-19T23:40:37.371Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -121,7 +121,7 @@
         "losses": 8,
         "mainAgent": "Chamber"
       },
-      "lastSyncedAt": "2026-12-19T20:47:05.236Z",
+      "lastSyncedAt": "2026-12-19T23:40:39.098Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2026-12-19T20:47:06.704Z",
+      "lastSyncedAt": "2026-12-19T23:40:40.273Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -192,7 +192,7 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": -4,
+      "streak": -5,
       "roleTag": "Top / Centinela",
       "lol": {
         "initial": {
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-19T20:47:08.337Z",
+      "lastSyncedAt": "2026-12-19T23:40:41.764Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -1889,14 +1889,26 @@
       "detail": "SoloQ · 26m",
       "timestamp": "2026-12-18T22:35:00.000Z",
       "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ5gP_7M4NtXZQumIMiHtXzSxskx6RUwZjc=_p4",
+      "playerId": "p4",
+      "game": "lol",
+      "character": "Jinx",
+      "win": false,
+      "kda": "7 / 5 / 1",
+      "delta": null,
+      "detail": "SoloQ · 21m",
+      "timestamp": "2026-12-18T01:29:24.000Z",
+      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2026-12-19T20:47:08.337Z",
+  "lastGlobalSyncAt": "2026-12-19T23:40:41.764Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2026-12-19T20:47:02.882Z",
-    "lastSuccessAt": "2026-12-19T20:47:08.337Z",
+    "lastAttemptAt": "2026-12-19T23:40:36.063Z",
+    "lastSuccessAt": "2026-12-19T23:40:41.764Z",
     "error": null
   }
 }
