@@ -62,7 +62,7 @@
         "losses": 2,
         "mainAgent": "Clove"
       },
-      "lastSyncedAt": "2026-12-21T18:03:32.909Z",
+      "lastSyncedAt": "2026-12-22T00:55:29.599Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -78,7 +78,7 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": 1,
+      "streak": -1,
       "roleTag": "Mid / Centinela",
       "lol": {
         "initial": {
@@ -89,15 +89,15 @@
         "current": {
           "tier": "MASTER",
           "division": "I",
-          "lp": 54
+          "lp": 50
         },
         "peak": {
           "tier": "MASTER",
           "division": "I",
-          "lp": 54
+          "lp": 83
         },
-        "wins": 367,
-        "losses": 361,
+        "wins": 369,
+        "losses": 363,
         "hotStreak": false,
         "mainChamp": "Pyke"
       },
@@ -121,7 +121,7 @@
         "losses": 8,
         "mainAgent": "Chamber"
       },
-      "lastSyncedAt": "2026-12-21T18:03:36.162Z",
+      "lastSyncedAt": "2026-12-22T00:55:36.440Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2026-12-21T18:03:38.757Z",
+      "lastSyncedAt": "2026-12-22T00:55:43.102Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-21T18:03:41.549Z",
+      "lastSyncedAt": "2026-12-22T00:55:48.853Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -716,6 +716,28 @@
         },
         "p2": {
           "lolDelta": 167,
+          "valDelta": -100
+        },
+        "p3": {
+          "lolDelta": 343,
+          "valDelta": 0
+        },
+        "p4": {
+          "lolDelta": 12,
+          "valDelta": 0
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-22T00:55:48.853Z",
+      "label": "22 de dic",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 0,
+          "valDelta": 0
+        },
+        "p2": {
+          "lolDelta": 163,
           "valDelta": -100
         },
         "p3": {
@@ -2205,14 +2227,50 @@
       "detail": "SoloQ · 27m",
       "timestamp": "2026-12-21T03:58:16.000Z",
       "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ64PcxgBQLLaI93PW4XAtq1FNp6IGQjQkg=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Pyke",
+      "win": false,
+      "kda": "11 / 10 / 3",
+      "delta": null,
+      "detail": "SoloQ · 24m",
+      "timestamp": "2026-12-21T21:49:06.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ5PBoHOuCkDNC0Ok33UROeDTqbim8qNsBY=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Sylas",
+      "win": true,
+      "kda": "14 / 12 / 9",
+      "delta": null,
+      "detail": "SoloQ · 38m",
+      "timestamp": "2026-12-21T21:17:04.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ7qhSXW6PXrkznV7CNY9fNwy3zXg_wLh40=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Naafiri",
+      "win": true,
+      "kda": "8 / 4 / 5",
+      "delta": null,
+      "detail": "SoloQ · 40m",
+      "timestamp": "2026-12-19T00:18:47.000Z",
+      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2026-12-21T18:03:41.549Z",
+  "lastGlobalSyncAt": "2026-12-22T00:55:48.853Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2026-12-21T18:03:30.871Z",
-    "lastSuccessAt": "2026-12-21T18:03:41.549Z",
+    "lastAttemptAt": "2026-12-22T00:55:25.498Z",
+    "lastSuccessAt": "2026-12-22T00:55:48.853Z",
     "error": null
   }
 }
