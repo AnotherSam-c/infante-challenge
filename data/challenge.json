@@ -62,7 +62,7 @@
         "losses": 2,
         "mainAgent": "Clove"
       },
-      "lastSyncedAt": "2026-12-23T00:58:50.376Z",
+      "lastSyncedAt": "2026-12-23T06:56:42.730Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -121,7 +121,7 @@
         "losses": 8,
         "mainAgent": "Chamber"
       },
-      "lastSyncedAt": "2026-12-23T00:58:54.076Z",
+      "lastSyncedAt": "2026-12-23T06:56:45.188Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -135,7 +135,7 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": -1,
+      "streak": 3,
       "roleTag": "ADC / Controlador",
       "lol": {
         "initial": {
@@ -156,7 +156,7 @@
         "wins": 323,
         "losses": 306,
         "hotStreak": false,
-        "mainChamp": "Ekko"
+        "mainChamp": "Gangplank"
       },
       "val": {
         "initial": {
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2026-12-23T00:58:57.110Z",
+      "lastSyncedAt": "2026-12-23T06:56:47.371Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-23T00:59:00.519Z",
+      "lastSyncedAt": "2026-12-23T06:56:50.019Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -2311,14 +2311,98 @@
       "detail": "SoloQ · 33m",
       "timestamp": "2026-12-21T23:09:39.000Z",
       "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ7j1ZRkAVttJTOBX9hVxgiNiWhRJVD4ipI=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Gangplank",
+      "win": true,
+      "kda": "19 / 2 / 3",
+      "delta": null,
+      "detail": "SoloQ · 28m",
+      "timestamp": "2026-12-23T06:28:49.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ7_O0sM2mtCeZfgnKUKf9A2q2Huc3-ooMo=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Gangplank",
+      "win": true,
+      "kda": "11 / 0 / 0",
+      "delta": null,
+      "detail": "SoloQ · 19m",
+      "timestamp": "2026-12-23T04:29:18.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ6S34iCh_w2CmamBCjJVtH4PT240mI_aNw=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Zed",
+      "win": true,
+      "kda": "11 / 4 / 6",
+      "delta": null,
+      "detail": "SoloQ · 31m",
+      "timestamp": "2026-12-23T04:03:20.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ7hOjMAjeqdp_J2vCw1rBRpWJTFYYd_nhc=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Mordekaiser",
+      "win": false,
+      "kda": "8 / 11 / 4",
+      "delta": null,
+      "detail": "SoloQ · 34m",
+      "timestamp": "2026-12-23T03:26:27.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ7o1f0_gBqq3F_yJqSns-92YG3whRiVpgU=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Mordekaiser",
+      "win": true,
+      "kda": "14 / 10 / 4",
+      "delta": null,
+      "detail": "SoloQ · 36m",
+      "timestamp": "2026-12-23T02:40:22.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ6ue4yMgRh6MHwk3w5xPSEzUX1b34gAKhc=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Darius",
+      "win": true,
+      "kda": "20 / 9 / 8",
+      "delta": null,
+      "detail": "SoloQ · 36m",
+      "timestamp": "2026-12-23T01:38:43.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ5CrwpD_U5N7YvG3yS0ftYOlYeh46Ayy9M=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Gangplank",
+      "win": true,
+      "kda": "24 / 13 / 11",
+      "delta": null,
+      "detail": "SoloQ · 45m",
+      "timestamp": "2026-12-23T00:58:18.000Z",
+      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2026-12-23T00:59:00.520Z",
+  "lastGlobalSyncAt": "2026-12-23T06:56:50.019Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2026-12-23T00:58:46.612Z",
-    "lastSuccessAt": "2026-12-23T00:59:00.520Z",
+    "lastAttemptAt": "2026-12-23T06:56:40.402Z",
+    "lastSuccessAt": "2026-12-23T06:56:50.019Z",
     "error": null
   }
 }
