@@ -62,7 +62,7 @@
         "losses": 2,
         "mainAgent": "Clove"
       },
-      "lastSyncedAt": "2026-12-24T00:36:51.211Z",
+      "lastSyncedAt": "2026-12-24T06:56:57.850Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -121,7 +121,7 @@
         "losses": 8,
         "mainAgent": "Chamber"
       },
-      "lastSyncedAt": "2026-12-24T00:36:54.628Z",
+      "lastSyncedAt": "2026-12-24T06:57:01.346Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -135,7 +135,7 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": -1,
+      "streak": -2,
       "roleTag": "ADC / Controlador",
       "lol": {
         "initial": {
@@ -145,18 +145,18 @@
         },
         "current": {
           "tier": "PLATINUM",
-          "division": "II",
-          "lp": 79
+          "division": "I",
+          "lp": 31
         },
         "peak": {
           "tier": "PLATINUM",
-          "division": "II",
-          "lp": 79
+          "division": "I",
+          "lp": 31
         },
-        "wins": 336,
-        "losses": 311,
+        "wins": 339,
+        "losses": 312,
         "hotStreak": false,
-        "mainChamp": "Gangplank"
+        "mainChamp": "Ekko"
       },
       "val": {
         "initial": {
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2026-12-24T00:36:57.614Z",
+      "lastSyncedAt": "2026-12-24T06:57:05.169Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-24T00:37:00.894Z",
+      "lastSyncedAt": "2026-12-24T06:57:08.426Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -786,6 +786,28 @@
         },
         "p3": {
           "lolDelta": 571,
+          "valDelta": 0
+        },
+        "p4": {
+          "lolDelta": 12,
+          "valDelta": 0
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-24T06:57:08.426Z",
+      "label": "24 de dic",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 0,
+          "valDelta": 0
+        },
+        "p2": {
+          "lolDelta": 163,
+          "valDelta": -100
+        },
+        "p3": {
+          "lolDelta": 623,
           "valDelta": 0
         },
         "p4": {
@@ -2535,14 +2557,74 @@
       "detail": "SoloQ · 27m",
       "timestamp": "2026-12-23T19:49:19.000Z",
       "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ7U8dAPK3MEOVCnDv158aauBxxEUQ3Jq2Q=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Ekko",
+      "win": false,
+      "kda": "12 / 15 / 10",
+      "delta": null,
+      "detail": "SoloQ · 38m",
+      "timestamp": "2026-12-24T05:32:20.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ5eC9_Gbk0b-heGPrKR_SVtBnN39M4kS_I=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Volibear",
+      "win": false,
+      "kda": "7 / 12 / 2",
+      "delta": null,
+      "detail": "SoloQ · 27m",
+      "timestamp": "2026-12-24T03:06:36.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ4_goMSQ4Gdd7LLZ3ni4UP-UsBqC1f1_Z4=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Gangplank",
+      "win": true,
+      "kda": "13 / 6 / 5",
+      "delta": null,
+      "detail": "SoloQ · 25m",
+      "timestamp": "2026-12-24T02:34:16.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ4_R6aaazxLJ5CEft1pedAtZ67in-sJ4ks=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Gangplank",
+      "win": true,
+      "kda": "19 / 5 / 8",
+      "delta": null,
+      "detail": "SoloQ · 30m",
+      "timestamp": "2026-12-24T02:03:45.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ5VOylyZwiIBv8InXhmmEgbXnPCMhfmBxY=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Darius",
+      "win": true,
+      "kda": "18 / 2 / 1",
+      "delta": null,
+      "detail": "SoloQ · 24m",
+      "timestamp": "2026-12-24T01:20:50.000Z",
+      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2026-12-24T00:37:00.894Z",
+  "lastGlobalSyncAt": "2026-12-24T06:57:08.426Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2026-12-24T00:36:47.941Z",
-    "lastSuccessAt": "2026-12-24T00:37:00.894Z",
+    "lastAttemptAt": "2026-12-24T06:56:54.648Z",
+    "lastSuccessAt": "2026-12-24T06:57:08.426Z",
     "error": null
   }
 }
