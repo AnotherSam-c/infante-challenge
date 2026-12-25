@@ -62,7 +62,7 @@
         "losses": 2,
         "mainAgent": "Clove"
       },
-      "lastSyncedAt": "2026-12-25T00:30:14.658Z",
+      "lastSyncedAt": "2026-12-25T06:50:55.441Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -121,7 +121,7 @@
         "losses": 8,
         "mainAgent": "Chamber"
       },
-      "lastSyncedAt": "2026-12-25T00:30:18.466Z",
+      "lastSyncedAt": "2026-12-25T06:50:59.026Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -135,7 +135,7 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": 3,
+      "streak": 5,
       "roleTag": "ADC / Controlador",
       "lol": {
         "initial": {
@@ -144,16 +144,16 @@
           "lp": 8
         },
         "current": {
-          "tier": "PLATINUM",
-          "division": "I",
-          "lp": 75
+          "tier": "EMERALD",
+          "division": "IV",
+          "lp": 17
         },
         "peak": {
-          "tier": "PLATINUM",
-          "division": "I",
-          "lp": 75
+          "tier": "EMERALD",
+          "division": "IV",
+          "lp": 17
         },
-        "wins": 342,
+        "wins": 344,
         "losses": 315,
         "hotStreak": true,
         "mainChamp": "Sylas"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2026-12-25T00:30:21.644Z",
+      "lastSyncedAt": "2026-12-25T06:51:02.412Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-25T00:30:24.898Z",
+      "lastSyncedAt": "2026-12-25T06:51:05.646Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -830,6 +830,28 @@
         },
         "p3": {
           "lolDelta": 667,
+          "valDelta": 0
+        },
+        "p4": {
+          "lolDelta": 12,
+          "valDelta": 0
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:51:05.646Z",
+      "label": "25 de dic",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 0,
+          "valDelta": 0
+        },
+        "p2": {
+          "lolDelta": 163,
+          "valDelta": -100
+        },
+        "p3": {
+          "lolDelta": 709,
           "valDelta": 0
         },
         "p4": {
@@ -2699,14 +2721,38 @@
       "detail": "SoloQ · 32m",
       "timestamp": "2026-12-24T19:53:30.000Z",
       "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ7P39kadciEdqR8E4vTprzByo6gciKUxkE=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Sylas",
+      "win": true,
+      "kda": "17 / 5 / 12",
+      "delta": null,
+      "detail": "SoloQ · 30m",
+      "timestamp": "2026-12-25T02:23:23.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ4tcW7gB2DfznuLJHQtNVZuZpOi7uMM278=_p3",
+      "playerId": "p3",
+      "game": "lol",
+      "character": "Gangplank",
+      "win": true,
+      "kda": "8 / 2 / 2",
+      "delta": null,
+      "detail": "SoloQ · 24m",
+      "timestamp": "2026-12-25T01:49:10.000Z",
+      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2026-12-25T00:30:24.899Z",
+  "lastGlobalSyncAt": "2026-12-25T06:51:05.646Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2026-12-25T00:30:11.359Z",
-    "lastSuccessAt": "2026-12-25T00:30:24.899Z",
+    "lastAttemptAt": "2026-12-25T06:50:52.034Z",
+    "lastSuccessAt": "2026-12-25T06:51:05.646Z",
     "error": null
   }
 }
