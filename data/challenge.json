@@ -58,11 +58,11 @@
           "division": 1,
           "rr": 0
         },
-        "wins": 2,
+        "wins": 3,
         "losses": 2,
         "mainAgent": "Clove"
       },
-      "lastSyncedAt": "2026-12-27T09:08:08.739Z",
+      "lastSyncedAt": "2026-12-27T16:26:30.099Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -117,11 +117,11 @@
           "division": 3,
           "rr": 0
         },
-        "wins": 1,
-        "losses": 7,
+        "wins": 2,
+        "losses": 6,
         "mainAgent": "Chamber"
       },
-      "lastSyncedAt": "2026-12-27T09:08:12.176Z",
+      "lastSyncedAt": "2026-12-27T16:26:36.904Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2026-12-27T09:08:15.569Z",
+      "lastSyncedAt": "2026-12-27T16:26:40.563Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-27T09:08:18.881Z",
+      "lastSyncedAt": "2026-12-27T16:26:43.958Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -2791,14 +2791,38 @@
       "detail": "Corrode · 13-11",
       "timestamp": "2026-12-24T03:20:50.000Z",
       "source": "opgg_mcp"
+    },
+    {
+      "id": "val_opgg_c617e7c8-9805-4348-a5bb-c9776b8e11fb_p1",
+      "playerId": "p1",
+      "game": "val",
+      "character": "Clove",
+      "win": true,
+      "kda": "16 / 19 / 11",
+      "delta": null,
+      "detail": "Competitivo · 13-11",
+      "timestamp": "2026-12-25T08:18:19.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "val_opgg_c617e7c8-9805-4348-a5bb-c9776b8e11fb_p2",
+      "playerId": "p2",
+      "game": "val",
+      "character": "Chamber",
+      "win": true,
+      "kda": "19 / 21 / 8",
+      "delta": null,
+      "detail": "Competitivo · 13-11",
+      "timestamp": "2026-12-25T08:18:19.000Z",
+      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2026-12-27T09:08:18.881Z",
+  "lastGlobalSyncAt": "2026-12-27T16:26:43.959Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2026-12-27T09:08:05.239Z",
-    "lastSuccessAt": "2026-12-27T09:08:18.881Z",
+    "lastAttemptAt": "2026-12-27T16:26:24.316Z",
+    "lastSuccessAt": "2026-12-27T16:26:43.959Z",
     "error": null
   }
 }
