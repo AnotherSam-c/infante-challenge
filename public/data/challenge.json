@@ -62,7 +62,7 @@
         "losses": 1,
         "mainAgent": "Clove"
       },
-      "lastSyncedAt": "2026-12-30T18:37:37.854Z",
+      "lastSyncedAt": "2026-12-31T00:15:33.649Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -78,7 +78,7 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": 1,
+      "streak": -1,
       "roleTag": "Mid / Centinela",
       "lol": {
         "initial": {
@@ -99,7 +99,7 @@
         "wins": 371,
         "losses": 365,
         "hotStreak": false,
-        "mainChamp": "Sylas"
+        "mainChamp": "Pyke"
       },
       "val": {
         "initial": {
@@ -121,7 +121,7 @@
         "losses": 6,
         "mainAgent": "Yoru"
       },
-      "lastSyncedAt": "2026-12-30T18:37:41.705Z",
+      "lastSyncedAt": "2026-12-31T00:15:36.420Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2026-12-30T18:37:44.905Z",
+      "lastSyncedAt": "2026-12-31T00:15:39.197Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2026-12-30T18:37:48.060Z",
+      "lastSyncedAt": "2026-12-31T00:15:41.975Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -3079,14 +3079,26 @@
       "detail": "SoloQ · 32m",
       "timestamp": "2026-12-30T02:47:56.000Z",
       "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ4VOBhdUx-gwzCo2HEaxddcNSyDCIShGLM=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Pyke",
+      "win": false,
+      "kda": "4 / 10 / 3",
+      "delta": null,
+      "detail": "SoloQ · 29m",
+      "timestamp": "2026-12-30T21:22:08.000Z",
+      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2026-12-30T18:37:48.060Z",
+  "lastGlobalSyncAt": "2026-12-31T00:15:41.976Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2026-12-30T18:37:34.865Z",
-    "lastSuccessAt": "2026-12-30T18:37:48.060Z",
+    "lastAttemptAt": "2026-12-31T00:15:30.778Z",
+    "lastSuccessAt": "2026-12-31T00:15:41.976Z",
     "error": null
   }
 }
