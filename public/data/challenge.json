@@ -62,7 +62,7 @@
         "losses": 0,
         "mainAgent": "Clove"
       },
-      "lastSyncedAt": "2027-01-01T01:59:46.710Z",
+      "lastSyncedAt": "2027-01-01T09:31:46.119Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -89,14 +89,14 @@
         "current": {
           "tier": "MASTER",
           "division": "I",
-          "lp": 73
+          "lp": 102
         },
         "peak": {
           "tier": "MASTER",
           "division": "I",
-          "lp": 83
+          "lp": 102
         },
-        "wins": 372,
+        "wins": 373,
         "losses": 367,
         "hotStreak": false,
         "mainChamp": "Pyke"
@@ -121,7 +121,7 @@
         "losses": 6,
         "mainAgent": "Yoru"
       },
-      "lastSyncedAt": "2027-01-01T01:59:49.178Z",
+      "lastSyncedAt": "2027-01-01T09:31:49.702Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2027-01-01T01:59:51.535Z",
+      "lastSyncedAt": "2027-01-01T09:31:53.127Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2027-01-01T01:59:53.872Z",
+      "lastSyncedAt": "2027-01-01T09:31:56.598Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -1024,6 +1024,28 @@
         },
         "p2": {
           "lolDelta": 186,
+          "valDelta": 0
+        },
+        "p3": {
+          "lolDelta": 711,
+          "valDelta": 0
+        },
+        "p4": {
+          "lolDelta": 12,
+          "valDelta": 0
+        }
+      }
+    },
+    {
+      "timestamp": "2027-01-01T09:31:56.599Z",
+      "label": "1 de ene",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 0,
+          "valDelta": 0
+        },
+        "p2": {
+          "lolDelta": 215,
           "valDelta": 0
         },
         "p3": {
@@ -3139,12 +3161,12 @@
       "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2027-01-01T01:59:53.872Z",
+  "lastGlobalSyncAt": "2027-01-01T09:31:56.599Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2027-01-01T01:59:44.384Z",
-    "lastSuccessAt": "2027-01-01T01:59:53.872Z",
+    "lastAttemptAt": "2027-01-01T09:31:42.353Z",
+    "lastSuccessAt": "2027-01-01T09:31:56.599Z",
     "error": null
   }
 }
