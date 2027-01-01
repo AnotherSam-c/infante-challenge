@@ -62,7 +62,7 @@
         "losses": 0,
         "mainAgent": "Clove"
       },
-      "lastSyncedAt": "2027-01-01T17:51:57.933Z",
+      "lastSyncedAt": "2027-01-01T23:06:04.355Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -121,7 +121,7 @@
         "losses": 6,
         "mainAgent": "Yoru"
       },
-      "lastSyncedAt": "2027-01-01T17:52:01.517Z",
+      "lastSyncedAt": "2027-01-01T23:06:06.820Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2027-01-01T17:52:04.960Z",
+      "lastSyncedAt": "2027-01-01T23:06:09.318Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2027-01-01T17:52:08.276Z",
+      "lastSyncedAt": "2027-01-01T23:06:11.848Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -3173,12 +3173,12 @@
       "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2027-01-01T17:52:08.277Z",
+  "lastGlobalSyncAt": "2027-01-01T23:06:11.849Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2027-01-01T17:51:54.828Z",
-    "lastSuccessAt": "2027-01-01T17:52:08.277Z",
+    "lastAttemptAt": "2027-01-01T23:06:01.733Z",
+    "lastSuccessAt": "2027-01-01T23:06:11.849Z",
     "error": null
   }
 }
