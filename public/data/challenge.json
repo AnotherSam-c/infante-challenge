@@ -58,11 +58,11 @@
           "division": 1,
           "rr": 0
         },
-        "wins": 3,
+        "wins": 2,
         "losses": 0,
         "mainAgent": "Clove"
       },
-      "lastSyncedAt": "2027-01-02T11:00:14.188Z",
+      "lastSyncedAt": "2027-01-02T17:29:04.928Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -78,7 +78,7 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": -1,
+      "streak": 3,
       "roleTag": "Mid / Centinela",
       "lol": {
         "initial": {
@@ -89,17 +89,17 @@
         "current": {
           "tier": "MASTER",
           "division": "I",
-          "lp": 38
+          "lp": 94
         },
         "peak": {
           "tier": "MASTER",
           "division": "I",
           "lp": 102
         },
-        "wins": 374,
-        "losses": 370,
+        "wins": 377,
+        "losses": 371,
         "hotStreak": false,
-        "mainChamp": "Locke"
+        "mainChamp": "Pyke"
       },
       "val": {
         "initial": {
@@ -118,10 +118,10 @@
           "rr": 0
         },
         "wins": 2,
-        "losses": 6,
+        "losses": 5,
         "mainAgent": "Yoru"
       },
-      "lastSyncedAt": "2027-01-02T11:00:17.769Z",
+      "lastSyncedAt": "2027-01-02T17:29:08.502Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2027-01-02T11:00:21.164Z",
+      "lastSyncedAt": "2027-01-02T17:29:11.701Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2027-01-02T11:00:24.393Z",
+      "lastSyncedAt": "2027-01-02T17:29:14.875Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -1068,6 +1068,28 @@
         },
         "p2": {
           "lolDelta": 151,
+          "valDelta": 0
+        },
+        "p3": {
+          "lolDelta": 711,
+          "valDelta": 0
+        },
+        "p4": {
+          "lolDelta": 12,
+          "valDelta": 0
+        }
+      }
+    },
+    {
+      "timestamp": "2027-01-02T17:29:14.876Z",
+      "label": "2 de ene",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 0,
+          "valDelta": 0
+        },
+        "p2": {
+          "lolDelta": 207,
           "valDelta": 0
         },
         "p3": {
@@ -3229,14 +3251,50 @@
       "detail": "SoloQ · 30m",
       "timestamp": "2027-01-02T08:28:01.000Z",
       "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ7-WUjsGIWXmu-5L-siXFrlRtZ2TY4rCHY=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Pyke",
+      "win": true,
+      "kda": "16 / 5 / 2",
+      "delta": null,
+      "detail": "SoloQ · 36m",
+      "timestamp": "2027-01-02T17:05:23.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ4NQBl2ooz2Ot7JLGfy7v3wTTvG1xRB3CI=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Viktor",
+      "win": true,
+      "kda": "7 / 8 / 9",
+      "delta": null,
+      "detail": "SoloQ · 27m",
+      "timestamp": "2027-01-02T11:48:12.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ6C8RzpD4bu9lp7Kwq0LguGhXyAxC8dWrw=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Pyke",
+      "win": true,
+      "kda": "6 / 10 / 9",
+      "delta": null,
+      "detail": "SoloQ · 32m",
+      "timestamp": "2027-01-02T11:11:39.000Z",
+      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2027-01-02T11:00:24.393Z",
+  "lastGlobalSyncAt": "2027-01-02T17:29:14.876Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2027-01-02T11:00:11.183Z",
-    "lastSuccessAt": "2027-01-02T11:00:24.393Z",
+    "lastAttemptAt": "2027-01-02T17:29:02.044Z",
+    "lastSuccessAt": "2027-01-02T17:29:14.876Z",
     "error": null
   }
 }
