@@ -62,7 +62,7 @@
         "losses": 0,
         "mainAgent": "Clove"
       },
-      "lastSyncedAt": "2027-01-02T17:29:04.928Z",
+      "lastSyncedAt": "2027-01-02T21:48:14.244Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -78,7 +78,7 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": 3,
+      "streak": 4,
       "roleTag": "Mid / Centinela",
       "lol": {
         "initial": {
@@ -121,7 +121,7 @@
         "losses": 5,
         "mainAgent": "Yoru"
       },
-      "lastSyncedAt": "2027-01-02T17:29:08.502Z",
+      "lastSyncedAt": "2027-01-02T21:48:17.631Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2027-01-02T17:29:11.701Z",
+      "lastSyncedAt": "2027-01-02T21:48:20.100Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2027-01-02T17:29:14.875Z",
+      "lastSyncedAt": "2027-01-02T21:48:22.847Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -3287,14 +3287,74 @@
       "detail": "SoloQ · 32m",
       "timestamp": "2027-01-02T11:11:39.000Z",
       "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ7lEXm1qzDnOeqL1QS25dTeNRfTqovktO0=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Pyke",
+      "win": true,
+      "kda": "4 / 8 / 6",
+      "delta": null,
+      "detail": "SoloQ · 27m",
+      "timestamp": "2027-01-02T20:41:09.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ6ISwPChK15nXYe44yanO-uB85QNYI0Flc=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Gangplank",
+      "win": true,
+      "kda": "9 / 5 / 6",
+      "delta": null,
+      "detail": "SoloQ · 31m",
+      "timestamp": "2027-01-02T18:08:30.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ4G24mJ1xs9JQT4r-qoy5NFbF5h83dS_18=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Pyke",
+      "win": true,
+      "kda": "7 / 3 / 2",
+      "delta": null,
+      "detail": "SoloQ · 17m",
+      "timestamp": "2027-01-02T17:30:36.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ4VDulBLUuFF3ldUQPxIctVYzu9cvxEuq0=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Pyke",
+      "win": false,
+      "kda": "10 / 13 / 5",
+      "delta": null,
+      "detail": "SoloQ · 30m",
+      "timestamp": "2027-01-02T16:23:32.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ4xbY5t2YCRK-IWf-907TMnyO4xGVTdXyo=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Gangplank",
+      "win": false,
+      "kda": "9 / 8 / 5",
+      "delta": null,
+      "detail": "SoloQ · 35m",
+      "timestamp": "2027-01-02T09:53:05.000Z",
+      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2027-01-02T17:29:14.876Z",
+  "lastGlobalSyncAt": "2027-01-02T21:48:22.847Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2027-01-02T17:29:02.044Z",
-    "lastSuccessAt": "2027-01-02T17:29:14.876Z",
+    "lastAttemptAt": "2027-01-02T21:48:11.245Z",
+    "lastSuccessAt": "2027-01-02T21:48:22.847Z",
     "error": null
   }
 }
