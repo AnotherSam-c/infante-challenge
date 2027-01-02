@@ -62,7 +62,7 @@
         "losses": 0,
         "mainAgent": "Clove"
       },
-      "lastSyncedAt": "2027-01-02T03:35:02.910Z",
+      "lastSyncedAt": "2027-01-02T11:00:14.188Z",
       "syncError": null,
       "syncWarnings": [
         "Rafa (rafiñan12#LAN) aparece Sin Clasificar en LoL SoloQ en OP.GG (LAN)."
@@ -78,7 +78,7 @@
       "gamesMode": "both",
       "lolPlatform": "la1",
       "valRegion": "latam",
-      "streak": 2,
+      "streak": -1,
       "roleTag": "Mid / Centinela",
       "lol": {
         "initial": {
@@ -89,15 +89,15 @@
         "current": {
           "tier": "MASTER",
           "division": "I",
-          "lp": 102
+          "lp": 38
         },
         "peak": {
           "tier": "MASTER",
           "division": "I",
           "lp": 102
         },
-        "wins": 373,
-        "losses": 367,
+        "wins": 374,
+        "losses": 370,
         "hotStreak": false,
         "mainChamp": "Locke"
       },
@@ -121,7 +121,7 @@
         "losses": 6,
         "mainAgent": "Yoru"
       },
-      "lastSyncedAt": "2027-01-02T03:35:06.310Z",
+      "lastSyncedAt": "2027-01-02T11:00:17.769Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "XnCjXfw65dsmPW8sGJet6cnPgCrxbnCIe9fU4Luk712KVDzLSOuR0W7xcmMmNF99bIoWJyEzg3QNpA"
@@ -178,7 +178,7 @@
         "losses": 6,
         "mainAgent": "Jett"
       },
-      "lastSyncedAt": "2027-01-02T03:35:09.796Z",
+      "lastSyncedAt": "2027-01-02T11:00:21.164Z",
       "syncError": null,
       "syncWarnings": [],
       "puuid": "UGUV-n7CFTe1WnTGxI-YjjJttwTvmu5WpeRAFE3dW55nZewqdy7qKhDPoxW5mPmmotZtrgYQwmGu4Q"
@@ -235,7 +235,7 @@
         "losses": 0,
         "mainAgent": ""
       },
-      "lastSyncedAt": "2027-01-02T03:35:13.092Z",
+      "lastSyncedAt": "2027-01-02T11:00:24.393Z",
       "syncError": null,
       "syncWarnings": [
         "OP.GG no tiene perfil público de Valorant disponible para ELN Godie#SAPO."
@@ -1046,6 +1046,28 @@
         },
         "p2": {
           "lolDelta": 215,
+          "valDelta": 0
+        },
+        "p3": {
+          "lolDelta": 711,
+          "valDelta": 0
+        },
+        "p4": {
+          "lolDelta": 12,
+          "valDelta": 0
+        }
+      }
+    },
+    {
+      "timestamp": "2027-01-02T11:00:24.393Z",
+      "label": "2 de ene",
+      "snapshots": {
+        "p1": {
+          "lolDelta": 0,
+          "valDelta": 0
+        },
+        "p2": {
+          "lolDelta": 151,
           "valDelta": 0
         },
         "p3": {
@@ -3171,14 +3193,50 @@
       "detail": "SoloQ · 34m",
       "timestamp": "2027-01-01T06:17:51.000Z",
       "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ6LoQvQQRgUBFaFeSpbM2U_JiIyri9_XeI=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Locke",
+      "win": false,
+      "kda": "9 / 10 / 4",
+      "delta": null,
+      "detail": "SoloQ · 31m",
+      "timestamp": "2027-01-02T10:29:44.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ7dXVJNBo8mgYf-KcElhdGDoR_olAnp6RQ=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Gangplank",
+      "win": true,
+      "kda": "19 / 5 / 8",
+      "delta": null,
+      "detail": "SoloQ · 38m",
+      "timestamp": "2027-01-02T09:11:32.000Z",
+      "source": "opgg_mcp"
+    },
+    {
+      "id": "lol_opgg_YyfXz-4rKZ6qjkcgT8CSq6R7WPm4ZtPzzxyeQxSDiZ8=_p2",
+      "playerId": "p2",
+      "game": "lol",
+      "character": "Yone",
+      "win": false,
+      "kda": "7 / 8 / 3",
+      "delta": null,
+      "detail": "SoloQ · 30m",
+      "timestamp": "2027-01-02T08:28:01.000Z",
+      "source": "opgg_mcp"
     }
   ],
-  "lastGlobalSyncAt": "2027-01-02T03:35:13.092Z",
+  "lastGlobalSyncAt": "2027-01-02T11:00:24.393Z",
   "syncStatus": {
     "source": "OP.GG MCP",
     "endpoint": "https://mcp-api.op.gg/mcp",
-    "lastAttemptAt": "2027-01-02T03:34:59.753Z",
-    "lastSuccessAt": "2027-01-02T03:35:13.092Z",
+    "lastAttemptAt": "2027-01-02T11:00:11.183Z",
+    "lastSuccessAt": "2027-01-02T11:00:24.393Z",
     "error": null
   }
 }
